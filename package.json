@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",
-    "@effect/platform": "^0.97.2",
+    "@effect/platform": "^0.97.4",
     "@effect/platform-node": "^0.108.4",
     "@paulperigault/astro": "0.6.0",
     "@paulperigault/css": "0.5.0",
