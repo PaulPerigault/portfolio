@@ -2,31 +2,42 @@
   {
     "id": "wevii",
     "company": "WeVii",
-    "role": "Alternant DevOps Cloud",
+    "role": "Apprenti DevOps",
     "location": "Bordeaux (télétravail)",
     "dateStart": "2023-09",
     "dateEnd": null,
-    "description": "Développement d’applications RH en Java et Angular, R&D multicloud en Golang. Pipelines CI/CD, infrastructures Cloud AWS/GCP avec Terraform et Kubernetes. Déploiements GitOps avec ArgoCD, secrets avec Vault et SOPS, monitoring avec Prometheus et Grafana.",
-    "tags": ["Go", "Angular", "Java", "Kubernetes", "Terraform", "AWS", "GCP", "ArgoCD"]
-  },
-  {
-    "id": "42",
-    "company": "École 42",
-    "role": "Piscine : formation intensive",
-    "location": "Paris",
-    "dateStart": "2022-08",
-    "dateEnd": "2022-08",
-    "description": "Programme immersif 4 semaines : algorithmie, C, peer-learning sans encadrement.",
-    "tags": ["C", "Algorithmie", "Peer-learning", "Shell"]
-  },
-  {
-    "id": "patounes",
-    "company": "Les Patounes de Bezons",
-    "role": "Bénévole",
-    "location": "Bezons",
-    "dateStart": "2022-01",
-    "dateEnd": "2022-12",
-    "description": "Gestion de l’accueil et du bien-être des animaux abandonnés.",
-    "tags": ["Bénévolat"]
+    "description": "Alternance à distance pour l’agence de Bordeaux : 2 jours par semaine en entreprise au début, puis 2 semaines en entreprise et 2 semaines à l’école depuis septembre 2024.",
+    "highlights": [
+      {
+        "title": "WeCollab, réservation de postes de travail",
+        "text": "J’ai développé le back en Java Spring Boot et PostgreSQL (agences, étages, postes, réservations par créneau) et je l’ai raccordé à l’interface Angular. L’application est en production pour les bureaux de Bordeaux depuis avril 2026."
+      },
+      {
+        "title": "Chaîne de livraison de WeCollab",
+        "text": "Hooks Lefthook, tests et analyse des dépendances (OWASP) en CI avec GitHub Actions, détection de secrets (Gitleaks) en hook et en CI, images dans Nexus et un registre Docker, déploiement via VPN et SSH, secrets dans Vault."
+      },
+      {
+        "title": "Plateforme de développement interne",
+        "text": "J’ai écrit seul l’infrastructure as code sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), SSO Authentik, VPN Headscale, Vault et 8 documents techniques. Les services ont été choisis avec le lead tech."
+      },
+      {
+        "title": "Site vitrine",
+        "text": "Refonte en Astro, à la place d’un WordPress, hébergé sur Cloudflare, avec le référencement."
+      },
+      {
+        "title": "Première année, septembre 2023 à octobre 2024",
+        "text": "Formation puis projets de bac à sable sur Kubernetes (Helm, ArgoCD), déploiement sur Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) et API Go GetUrlCloudRun."
+      }
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "Terraform",
+      "Vault",
+      "Astro"
+    ]
   }
 ]

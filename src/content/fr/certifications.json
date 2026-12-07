@@ -5,7 +5,7 @@
   "items": [
     {
       "id": "gcp-cdl",
-      "name": "Cloud Digital Leader",
+      "name": "Google Cloud Digital Leader",
       "issuer": "Google Cloud",
       "status": "achieved",
       "date": "2024-11",
@@ -24,6 +24,7 @@
       "code": "CLF-C02",
       "status": "achieved",
       "date": "2026-11-18",
+      "dateExpires": "2029-11",
       "verifyUrl": "https://www.credly.com/badges/1aa201ac-3fde-4114-ac05-54418c2e9b84",
       "badge": {
         "src": "/image/badges/aws-cloud-practitioner.png",
@@ -36,15 +37,8 @@
       "name": "AWS Certified AI Practitioner",
       "issuer": "Amazon Web Services",
       "code": "AIF-C01",
-      "status": "planned",
+      "status": "achieved",
       "date": "2026-12-02"
-    },
-    {
-      "id": "aws-saa-c03",
-      "name": "AWS Certified Solutions Architect Associate",
-      "issuer": "Amazon Web Services",
-      "code": "SAA-C03",
-      "status": "planned"
     }
   ]
 }

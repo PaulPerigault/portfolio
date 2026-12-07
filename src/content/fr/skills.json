@@ -1,65 +1,48 @@
 [
   {
-    "category": "Cloud & DevOps",
+    "category": "Cloud et DevOps",
     "items": [
-      "AWS (EC2, S3, Lambda)",
-      "GCP (GKE, Cloud Run)",
       "Docker",
-      "Kubernetes",
-      "Terraform",
-      "Ansible",
-      "ArgoCD",
-      "Helm",
-      "GitOps",
       "GitHub Actions",
       "GitLab CI",
-      "Jenkins"
+      "OpenTofu et Terraform",
+      "Vault",
+      "Nexus",
+      "SonarQube",
+      "Authentik",
+      "Headscale",
+      "Traefik",
+      "Cloudflare (Pages, Workers)",
+      "Google Cloud (Cloud Run, Cloud Build)",
+      "AWS (projet d’école et certification)",
+      "Kubernetes (formation)",
+      "Helm (formation)",
+      "ArgoCD (formation)"
     ]
   },
   {
     "category": "Développement",
     "items": [
-      "Go / Golang",
-      "Python",
-      "Java",
-      "Angular",
+      "Shell",
+      "Go",
+      "Java (Spring Boot)",
       "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "Shell Script",
+      "Python",
       "C",
-      "PHP"
+      "Angular",
+      "Astro",
+      "Node.js",
+      "PostgreSQL",
+      "MongoDB"
     ]
   },
   {
-    "category": "Sécurité",
-    "items": [
-      "Nmap",
-      "Wireshark",
-      "Metasploit",
-      "Pentest",
-      "Vault",
-      "SOPS",
-      "Analyse de vulnérabilités",
-      "Sécurité réseau"
-    ]
+    "category": "Qualité et sécurité",
+    "items": ["Lefthook", "Gitleaks", "OWASP Dependency-Check", "Playwright", "Hurl"]
   },
   {
-    "category": "Monitoring",
-    "items": ["Prometheus", "Grafana", "ELK Stack", "Alerting"]
-  },
-  {
-    "category": "Bases de données",
-    "items": ["PostgreSQL", "MySQL", "MongoDB"]
-  },
-  {
-    "category": "Systèmes",
-    "items": [
-      "Linux / Unix",
-      "LFS (Linux From Scratch)",
-      "Windows Server",
-      "Administration réseau",
-      "VPN (WireGuard, OpenVPN)"
-    ]
+    "category": "Notions",
+    "level": "notions",
+    "items": ["Rust", "Ansible", "Nmap", "Wireshark", "Metasploit"]
   }
 ]

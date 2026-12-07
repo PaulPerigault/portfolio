@@ -1,6 +1,6 @@
 import type { Certification } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
-import type { ProjectsSnapshot } from '@/domain/project';
+import type { ProjectNote, ProjectsSnapshot } from '@/domain/project';
 import { certificationLabel } from './certifications';
 import { formatCalendarDate, formatYearMonth } from './format-date';
 import type { useTranslations } from './i18n';
@@ -28,6 +28,7 @@ export const entryLines = (
       `### ${entry.title}, ${entry.subtitle}`,
       `*${entry.period}*`,
       entry.description,
+      entry.highlights.map(({ title, text }) => `- **${title}**${colon(lang)} ${text}`).join('\n'),
       entry.tags.length > 0 ? `${technologies}${colon(lang)} ${entry.tags.join(', ')}` : '',
     ]
       .filter(Boolean)
@@ -56,6 +57,9 @@ export const inlineText = (value: string): string =>
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[\\[\]]/g, '\\$&');
+
+export const noteLine = (note: ProjectNote, lang: Lang): string =>
+  `- **${note.title}** (${note.context})${colon(lang)} ${note.description}`;
 
 export const projectLine = (project: ProjectsSnapshot['projects'][number]): string => {
   const details = [project.language, ...visibleTopics(project.topics)]

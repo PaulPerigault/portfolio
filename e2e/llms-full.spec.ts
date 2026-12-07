@@ -12,7 +12,7 @@ test.describe('llms-full.txt : généré au build depuis le contenu réel', () =
     const response = await request.get('/llms-full.txt');
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
-    expect(await response.text()).toContain('étudiant en cycle ingénieur');
+    expect(await response.text()).toContain('élève-ingénieur');
   });
 
   test('est identique au fichier de dist/ (aucune copie écrite à la main)', async ({ request }) => {

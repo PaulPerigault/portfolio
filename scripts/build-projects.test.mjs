@@ -55,7 +55,10 @@ describe('projets GitHub récupérés au build', () => {
         const page = html(outDir, lang);
         expect(page).toContain('data-state="ready"');
         expect(page).toContain('GetUrlCloudRun');
-        expect(page).toContain('Outil de démonstration Cloud Run');
+        // La description écrite dans le contenu remplace celle renvoyée par l'API.
+        const config = JSON.parse(readFileSync(`src/content/${lang}/projects-config.json`, 'utf8'));
+        expect(page).toContain(config.descriptions.GetUrlCloudRun);
+        expect(page).not.toContain(REPO.description);
         expect(page).toContain('https://demo.example.org');
         // Seuls les 4 premiers thèmes sont affichés.
         for (const topic of ['t-un', 't-deux', 't-trois', 't-quatre'])
@@ -75,7 +78,8 @@ describe('projets GitHub récupérés au build', () => {
       status = 404;
       const result = await build({ GITHUB_API_URL: baseUrl, STRICT_DATA: 'true' });
       expect(result.status).not.toBe(0);
-      expect(result.output).toContain('GetUrlCloudRun');
+      // Les appels sont concurrents : le premier dépôt en échec nomme l'erreur.
+      expect(result.output).toMatch(/design-system|portfolio|GetUrlCloudRun/);
       expect(result.output).toContain('GitHub indisponible');
     },
     BUILD_TIMEOUT_MS,

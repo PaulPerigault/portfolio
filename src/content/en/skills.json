@@ -1,65 +1,48 @@
 [
   {
-    "category": "Cloud & DevOps",
+    "category": "Cloud and DevOps",
     "items": [
-      "AWS (EC2, S3, Lambda)",
-      "GCP (GKE, Cloud Run)",
       "Docker",
-      "Kubernetes",
-      "Terraform",
-      "Ansible",
-      "ArgoCD",
-      "Helm",
-      "GitOps",
       "GitHub Actions",
       "GitLab CI",
-      "Jenkins"
+      "OpenTofu and Terraform",
+      "Vault",
+      "Nexus",
+      "SonarQube",
+      "Authentik",
+      "Headscale",
+      "Traefik",
+      "Cloudflare (Pages, Workers)",
+      "Google Cloud (Cloud Run, Cloud Build)",
+      "AWS (school project and certification)",
+      "Kubernetes (training)",
+      "Helm (training)",
+      "ArgoCD (training)"
     ]
   },
   {
     "category": "Development",
     "items": [
-      "Go / Golang",
-      "Python",
-      "Java",
-      "Angular",
+      "Shell",
+      "Go",
+      "Java (Spring Boot)",
       "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "Shell Script",
+      "Python",
       "C",
-      "PHP"
+      "Angular",
+      "Astro",
+      "Node.js",
+      "PostgreSQL",
+      "MongoDB"
     ]
   },
   {
-    "category": "Security",
-    "items": [
-      "Nmap",
-      "Wireshark",
-      "Metasploit",
-      "Pentest",
-      "Vault",
-      "SOPS",
-      "Vulnerability analysis",
-      "Network security"
-    ]
+    "category": "Quality and security",
+    "items": ["Lefthook", "Gitleaks", "OWASP Dependency-Check", "Playwright", "Hurl"]
   },
   {
-    "category": "Monitoring",
-    "items": ["Prometheus", "Grafana", "ELK Stack", "Alerting"]
-  },
-  {
-    "category": "Databases",
-    "items": ["PostgreSQL", "MySQL", "MongoDB"]
-  },
-  {
-    "category": "Systems",
-    "items": [
-      "Linux / Unix",
-      "LFS (Linux From Scratch)",
-      "Windows Server",
-      "Network administration",
-      "VPN (WireGuard, OpenVPN)"
-    ]
+    "category": "Basic knowledge",
+    "level": "notions",
+    "items": ["Rust", "Ansible", "Nmap", "Wireshark", "Metasploit"]
   }
 ]
