@@ -5,7 +5,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { downloadCv } from './lib/cv-fetch.mjs';
 
-const SOURCE = 'https://raw.githubusercontent.com/PaulPerigault/cv-latex/main/out/main.pdf';
+// Commit épinglé : la branche principale de cv-latex ne contient plus ce PDF.
+const SOURCE =
+  'https://raw.githubusercontent.com/PaulPerigault/cv-latex/3c1314bde4a04682c11ff85dc28665fe59d4e6c6/out/main.pdf';
 const TARGET = 'public/cv-paul-perigault.pdf';
 const strict = process.env.CI === 'true' || process.env.STRICT_DATA === 'true';
 
