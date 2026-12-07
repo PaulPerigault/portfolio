@@ -11,7 +11,7 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-16">
+<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-(--site-header-height)">
   <Container class="border-line py-section grid gap-6 border-t md:grid-cols-[13rem_1fr] md:gap-12">
     <Heading level={2} id={`${id}-title`} class="md:sticky md:top-24 md:self-start">
       {title}

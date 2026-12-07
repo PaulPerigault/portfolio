@@ -6,6 +6,7 @@
  */
 import Button from '@paulperigault/astro/Button.astro';
 import FormField from '@/components/ui/FormField.astro';
+import Heading from '@/components/ui/Heading.astro';
 import { FIELD_LIMITS } from '@/config/contact';
 import { SITE } from '@/config/site';
 import type { Lang } from '@/domain/lang';
@@ -47,9 +48,9 @@ const messages = {
     data-lang={lang}
     data-messages={JSON.stringify(messages)}
   >
-    <h3 id="contact-form-heading" class="text-xl font-medium">
+    <Heading level={3} size="xl" id="contact-form-heading">
       {t('contact.form.heading')}
-    </h3>
+    </Heading>
     <p class="text-muted">{t('contact.form.intro')}</p>
     <FormField
       id={id('name')}

@@ -31,13 +31,31 @@
 
 /*
  * Scène des certifications épinglée : le cadre du design system se colle en haut de l'écran, sous
- * l'en-tête fixe du site (Navbar : une rangée de contrôles, deux marges de `py-4`, un filet). Sans
+ * l'en-tête fixe du site (Navbar : une ou deux rangées, deux marges de `py-4`, un filet). Sans
  * ce décalage, le lien « Passer cette section » et le haut de la scène passent sous l'en-tête.
  */
 :root {
-  --site-header-height: calc(
+  --site-header-one-row: calc(
     var(--pp-size-control-height) + 8 * var(--pp-space-3xs) + var(--pp-size-rule)
   );
+  --site-header-two-rows: calc(
+    var(--site-header-one-row) + var(--pp-size-control-height) + 3 * var(--pp-space-3xs)
+  );
+  --site-header-height: var(--site-header-one-row);
+}
+
+/* Largeurs mesurées où l'en-tête passe sur deux rangées : très petit écran, puis début du bureau. */
+@media (width < 20.6875rem), (48rem <= width < 53.875rem) {
+  :root {
+    --site-header-height: var(--site-header-two-rows);
+  }
+}
+
+/* Les libellés anglais, plus courts, tiennent sur une rangée un peu plus tôt. */
+@media (50.3125rem <= width < 53.875rem) {
+  :root:lang(en) {
+    --site-header-height: var(--site-header-one-row);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

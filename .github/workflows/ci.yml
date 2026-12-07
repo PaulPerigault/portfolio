@@ -160,7 +160,7 @@ jobs:
         with:
           name: site
           path: dist
-      - name: Lighthouse mobile (rapport seulement, .lighthouserc.mobile.json)
+      - name: Lighthouse mobile (.lighthouserc.mobile.json)
         id: lhci
         uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
@@ -169,12 +169,13 @@ jobs:
           temporaryPublicStorage: true
           configPath: .lighthouserc.mobile.json
       - name: Résumé (scores médians par page)
+        if: always() && steps.lhci.outputs.manifest != ''
         env:
           LINKS: ${{ steps.lhci.outputs.links }}
           MANIFEST: ${{ steps.lhci.outputs.manifest }}
         run: |
           {
-            echo "### Lighthouse mobile (rapport, non bloquant)"
+            echo "### Lighthouse mobile (hors de l'agrégat ci)"
             echo
             echo "$MANIFEST" | jq -r '.[] | select(.isRepresentativeRun) | "- \(.url): perf \(.summary.performance), a11y \(.summary.accessibility), bp \(.summary["best-practices"]), seo \(.summary.seo)"'
             echo

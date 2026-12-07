@@ -11,6 +11,7 @@ interface Props {
 
 const t = useTranslations(Astro.props.lang);
 const year = new Date().getFullYear();
+const legalPath = `/${Astro.props.lang}/legal/`;
 const profiles = [
   { href: SITE.githubUrl, text: 'GitHub' },
   { href: SITE.linkedinUrl, text: 'LinkedIn' },
@@ -38,7 +39,8 @@ const profiles = [
     </ul>
     <nav aria-label={t('footer.legal')} class="flex flex-wrap gap-x-6 gap-y-2">
       <a
-        href={`/${Astro.props.lang}/legal/`}
+        href={legalPath}
+        aria-current={Astro.url.pathname === legalPath ? 'page' : undefined}
         class="hover:text-accent inline-flex min-h-(--pp-size-control-height) items-center underline underline-offset-4"
       >
         {t('footer.legal')}
