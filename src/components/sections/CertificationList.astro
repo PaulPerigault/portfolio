@@ -20,15 +20,18 @@ const t = useTranslations(lang);
     <li class="flex items-start gap-4 sm:flex-col">
       {cert.badge && (
         <span class="pp-milestones__medal pp-milestones__medal--large">
-          <img
-            class="pp-milestones__badge"
-            src={cert.badge.src}
-            alt=""
-            width={cert.badge.width}
-            height={cert.badge.height}
-            loading="lazy"
-            decoding="async"
-          />
+          {/* Sans JavaScript, la source sert le badge ; avec, `deferred-badges` pose `src`. */}
+          <picture class="contents">
+            <source media="(scripting: none)" srcset={cert.badge.src} />
+            <img
+              class="pp-milestones__badge"
+              data-badge-src={cert.badge.src}
+              alt=""
+              width={cert.badge.width}
+              height={cert.badge.height}
+              decoding="async"
+            />
+          </picture>
         </span>
       )}
       <div>
