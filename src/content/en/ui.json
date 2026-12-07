@@ -1,11 +1,11 @@
 {
   "seo": {
-    "title": "Paul Perigault | Cloud DevOps Apprentice, ESIEA Paris",
-    "description": "Paul Perigault, cloud DevOps apprentice at WeVii, engineering student (Software Engineering) at ESIEA Paris. CI/CD, Terraform, Kubernetes, ArgoCD, AWS, GCP."
+    "title": "Paul Perigault | DevOps Apprentice, ESIEA engineering student",
+    "description": "Paul Perigault, DevOps apprentice at WeVii and engineering student at ESIEA Paris. WeCollab, infrastructure as code, AWS and Google Cloud certifications."
   },
   "nav": {
     "about": "About",
-    "skills": "Tech stack",
+    "skills": "Skills",
     "experience": "Experience",
     "formation": "Education",
     "projects": "Projects",
@@ -18,22 +18,24 @@
     "lang_switch": "Change language"
   },
   "hero": {
-    "role": "Cloud DevOps Apprentice",
-    "school": "ESIEA Paris (Software Engineering major) · WeVii",
+    "role": "DevOps Apprentice",
+    "school": "Engineering student at ESIEA Paris · WeVii",
     "cta_cv": "Download CV",
     "cta_contact": "Get in touch",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
-    "summary": "I’m Paul Perigault, a cloud DevOps apprentice at WeVii and an engineering student at ESIEA Paris, Software Engineering major. I build HR applications in Java and Angular, do multicloud R&D in Go and work on CI/CD pipelines and AWS and GCP deployments."
+    "summary": "I’m Paul Perigault, a DevOps apprentice at WeVii since September 2023 and an engineering student at ESIEA Paris (graduation expected in 2027). I built the back end of WeCollab, an internal application now in production, and wrote the infrastructure as code for the company’s development platform."
   },
   "about": {
     "title": "About",
-    "body": "Apprenticed at WeVii since September 2023, alongside the engineering cycle at ESIEA Paris. I don’t speak at schools yet, and I would like to.",
-    "location": "Paris, France",
-    "location_label": "Location"
+    "body": "I am looking for a permanent position in the Paris region in cloud architecture and infrastructure, starting in September 2027.",
+    "location": "Paris, Île-de-France",
+    "location_label": "Location",
+    "english_label": "Languages",
+    "english": "French: native; English: B2"
   },
   "skills": {
-    "title": "Tech stack"
+    "title": "Skills"
   },
   "experience": {
     "title": "Experience",
@@ -48,7 +50,10 @@
     "view_site": "Project site",
     "updated": "Updated",
     "fetched_at": "GitHub data as of",
-    "empty": "No project to show."
+    "empty": "No project to show.",
+    "school_title": "School projects",
+    "personal_title": "Personal projects",
+    "personal_intro": "Personal projects designed and directed with Claude Code and Kiro."
   },
   "certifications": {
     "title": "Certifications",
@@ -67,7 +72,7 @@
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "I would like to speak at schools.",
+    "subtitle": "Write to me about a permanent position from September 2027 or about one of these projects.",
     "email_label": "Email",
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
@@ -91,7 +96,9 @@
       "challenge": "The bot check did not complete. Wait a few seconds, then send the message again.",
       "rate_limited": "Too many messages in a short time. Wait a minute before sending again.",
       "unavailable": "Sending failed. You can write to me directly at {email}."
-    }
+    },
+    "schools_title": "Engineering schools",
+    "schools_body": "In the longer term, I would also like to teach sessions at engineering schools."
   },
   "theme": {
     "light": "Light",

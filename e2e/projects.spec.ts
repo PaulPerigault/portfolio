@@ -44,10 +44,10 @@ for (const lang of ['fr', 'en'] as const) {
       const region = page.getByRole('region', { name: COPY[lang].title });
       await requireData(region);
       const { featured } = loadContent<{ featured: string[] }>(lang, 'projects-config');
-      const cards = region.locator('li', { has: page.locator('h3') });
+      const cards = region.locator('[data-state] li', { has: page.locator('h4') });
       await expect(cards).toHaveCount(featured.length);
       for (const card of await cards.all()) {
-        const link = card.locator('h3 a');
+        const link = card.locator('h4 a');
         await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\/PaulPerigault\//);
         await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
         expect(await card.locator('ul li').count()).toBeLessThanOrEqual(MAX_TOPICS);
@@ -62,10 +62,10 @@ for (const lang of ['fr', 'en'] as const) {
       await page.goto(`/${lang}/`);
       const region = page.getByRole('region', { name: COPY[lang].title });
       await requireData(region);
-      const card = region.locator('li', {
-        has: page.getByRole('heading', { level: 3, name: /design-system/ }),
+      const card = region.locator('[data-state] li', {
+        has: page.getByRole('heading', { level: 4, name: /design-system/ }),
       });
-      await expect(card.locator('h3 a')).toHaveAttribute('href', `${SITE.githubUrl}/design-system`);
+      await expect(card.locator('h4 a')).toHaveAttribute('href', `${SITE.githubUrl}/design-system`);
       await expect(card).toContainText(COPY[lang].packages);
       const site = card.getByRole('link', { name: new RegExp(COPY[lang].site) });
       await expect(site).toHaveAttribute('href', SITE.projectSites['design-system'] as string);

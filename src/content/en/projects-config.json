@@ -1,6 +1,42 @@
 {
-  "featured": ["GetUrlCloudRun", "design-system"],
+  "featured": ["design-system", "portfolio", "GetUrlCloudRun"],
   "descriptions": {
-    "design-system": "Design system of paulperigault.fr: DTCG design tokens, CSS, Astro components, guards and CLI. Nine npm packages published under the @paulperigault scope."
-  }
+    "design-system": "Nine npm packages under @paulperigault (tokens, Tailwind v4 CSS, Astro components, Rust compiled to WebAssembly, MCP server), published by a workflow with provenance attestation.",
+    "portfolio": "This website: Astro on Cloudflare Pages, with Cloudflare, GitHub and OVH described in OpenTofu, and CI running Lighthouse and CodeQL.",
+    "GetUrlCloudRun": "Go API that returns the URLs of Cloud Run services, born from a need at work in 2024 and rewritten in November 2026."
+  },
+  "school": [
+    {
+      "id": "smartcampus",
+      "title": "SmartCampus AI",
+      "context": "AWS workshop with Capgemini, October 2026, team of six",
+      "description": "Incident ticket platform with a RAG assistant. I had the OPS role: serverless AWS infrastructure in OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), OIDC CI roles with permission boundaries, GitOps deployment to dev, smoke and security tests."
+    },
+    {
+      "id": "rsa-ct",
+      "title": "rsa-ct-analyzer",
+      "context": "Applied cryptography, October to December 2025, team of two",
+      "description": "Search for weak RSA keys in Certificate Transparency logs using batch GCD. I did about half of the work."
+    },
+    {
+      "id": "bigdata",
+      "title": "AI job market",
+      "context": "Big Data, 2026, team of five",
+      "description": "HDFS, Hive, Spark and Jupyter pipeline. I worked on the Docker Compose stack, the ETL, the queries, the dashboard and the CI."
+    },
+    {
+      "id": "appmedic",
+      "title": "appMedic",
+      "context": "Final project of the second BUT year, 2024",
+      "description": "Web application reporting medicines with supply shortages (Angular, Flask, Go, Docker, Cloud Build), hosted on Google Cloud. I managed the team and the site went live."
+    }
+  ],
+  "personal": [
+    {
+      "id": "homelab",
+      "title": "homelab-infra",
+      "context": "Design work, private repository",
+      "description": "Local GitOps platform (k3d, Cilium, ArgoCD, plan-only OpenTofu, Rego policies, Go service) with 39 documented decisions. No cluster is running yet."
+    }
+  ]
 }

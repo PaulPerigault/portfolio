@@ -12,13 +12,13 @@ interface Entry {
 
 const NAMES = {
   fr: {
-    skills: 'Stack technique',
+    skills: 'Compétences',
     experience: 'Expériences',
     formation: 'Formation',
     certifications: 'Certifications',
   },
   en: {
-    skills: 'Tech stack',
+    skills: 'Skills',
     experience: 'Experience',
     formation: 'Education',
     certifications: 'Certifications',
@@ -50,11 +50,13 @@ for (const lang of ['fr', 'en'] as const) {
       const source = loadContent<Entry[]>(lang, 'experience');
       await expect(titles).toHaveCount(source.length);
       await expect(titles.first()).toHaveText(
-        lang === 'fr' ? 'Alternant DevOps Cloud' : 'Cloud DevOps Apprentice',
+        lang === 'fr' ? 'Apprenti DevOps' : 'DevOps Apprentice',
       );
-      await expect(titles.last()).toHaveText(
-        lang === 'fr' ? 'Piscine : formation intensive' : 'Piscine: intensive bootcamp',
-      );
+      const [first] = source as unknown as { highlights: { title: string; text: string }[] }[];
+      for (const { title, text } of first?.highlights ?? []) {
+        await expect(region).toContainText(title);
+        await expect(region).toContainText(text);
+      }
       await expect(region.locator('li').first()).toContainText(
         lang === 'fr' ? 'sept. 2023 - Présent' : 'Sep 2023 - Present',
       );

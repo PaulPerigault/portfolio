@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test';
 
 const COPY = {
   fr: {
-    role: 'Alternant DevOps Cloud',
-    school: 'ESIEA Paris (majeure Software Engineering) · WeVii',
+    role: 'Apprenti DevOps',
+    school: 'Élève-ingénieur ESIEA Paris · WeVii',
     cv: /Télécharger le CV/,
     contact: /Me contacter/,
   },
   en: {
-    role: 'Cloud DevOps Apprentice',
-    school: 'ESIEA Paris (Software Engineering major) · WeVii',
+    role: 'DevOps Apprentice',
+    school: 'Engineering student at ESIEA Paris · WeVii',
     cv: /Download CV/,
     contact: /Get in touch/,
   },
