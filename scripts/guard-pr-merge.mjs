@@ -1,10 +1,13 @@
 // Hook PreToolUse de Claude Code (Bash et PowerShell) : toute commande `gh pr merge` n'est acceptée
 // que si la base réelle de la PR, lue par `gh pr view`, est `develop` (lib/pr-merge-policy.mjs) :
 // toute fusion vers main, release-please comprise, reste au propriétaire. Code de sortie 2 = commande
-// bloquée, avec la raison sur stderr. Entrée illisible ou PR illisible = blocage.
+// bloquée, avec la raison sur stderr. Entrée illisible ou PR illisible = blocage. Le dépôt visé doit
+// être celui de la session (lib/pr-merge-target.mjs), et la PR est toujours lue dans ce dépôt.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { mergeRefusal } from './lib/pr-merge-guard.mjs';
+import { readContext as readGitContext } from './lib/pr-merge-context.mjs';
+import { mergeInvocations, mergeRefusal } from './lib/pr-merge-guard.mjs';
+import { targetRefusal } from './lib/pr-merge-target.mjs';
 
 const BLOCK = 2;
 const GH_TIMEOUT_MS = 15_000;
@@ -32,15 +35,26 @@ function readRefsWithGh(pr, repo) {
   }
 }
 
-/** @returns {string | null} raison du refus, ou null si la commande est acceptée */
-export function decide(rawEvent, readRefs = readRefsWithGh) {
-  let command;
+/** Commande de l'événement et dossier du shell, ou null si l'événement est illisible. */
+const parseEvent = (rawEvent) => {
   try {
-    command = JSON.parse(rawEvent)?.tool_input?.command;
+    const event = JSON.parse(rawEvent);
+    return { command: event?.tool_input?.command, cwd: event?.cwd };
   } catch {
-    return 'Événement de hook illisible : commande refusée par prudence.';
+    return null;
   }
-  return typeof command === 'string' ? mergeRefusal(command, readRefs) : null;
+};
+
+/** @returns {string | null} raison du refus, ou null si la commande est acceptée */
+export function decide(rawEvent, readRefs = readRefsWithGh, readContext = readGitContext) {
+  const event = parseEvent(rawEvent);
+  if (!event) return 'Événement de hook illisible : commande refusée par prudence.';
+  const { command, cwd } = event;
+  if (typeof command !== 'string' || mergeInvocations(command).length === 0) return null;
+  const context = readContext(cwd);
+  return (
+    targetRefusal(command, context) ?? mergeRefusal(command, (pr) => readRefs(pr, context.session))
+  );
 }
 
 if (import.meta.main) {

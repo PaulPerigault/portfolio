@@ -11,6 +11,7 @@ const PRS = {
 };
 const readBase = (pr) => PRS[pr] ?? null;
 const event = (command) => JSON.stringify({ tool_input: { command } });
+const here = () => ({ session: 'o/r', shell: ['o/r'], env: {} });
 
 describe('mergeRefusal', () => {
   it('accepte une PR numérotée dont la base est develop', () => {
@@ -88,7 +89,7 @@ describe('decide (entrée du hook)', () => {
   });
 
   it('transmet la commande à la règle de fusion', () => {
-    expect(decide(event('gh pr merge 165'), readBase)).toMatch(/« main »/);
-    expect(decide(event('gh pr merge 171'), readBase)).toBeNull();
+    expect(decide(event('gh pr merge 165'), readBase, here)).toMatch(/« main »/);
+    expect(decide(event('gh pr merge 171'), readBase, here)).toBeNull();
   });
 });

@@ -67,7 +67,11 @@ const fakeGh = (view) => {
 };
 
 const runHook = (command, view) => {
-  const event = JSON.stringify({ tool_name: 'Bash', tool_input: { command } });
+  const event = JSON.stringify({
+    tool_name: 'Bash',
+    cwd: process.cwd(),
+    tool_input: { command },
+  });
   const env = { ...process.env, PATH: `${fakeGh(view)}:${process.env.PATH}`, EVENT: event };
   return spawnSync('bash', ['-c', 'printf "%s" "$EVENT" | node scripts/guard-pr-merge.mjs'], {
     env,
