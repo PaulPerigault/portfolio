@@ -7,6 +7,7 @@
  * chargés qu'à ce moment.
  */
 import Milestones3D from '@paulperigault/astro/Milestones3D.astro';
+import CertificationNames from './CertificationNames.astro';
 import type { CertificationPath } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
 import { toMilestones } from '@/lib/certifications';
@@ -23,7 +24,6 @@ const labels = {
   achieved: t('certifications.achieved'),
   planned: t('certifications.planned'),
   goal: t('certifications.goal'),
-  verify: t('certifications.verify'),
   skip: t('certifications.skip'),
   previous: t('certifications.previous'),
   next: t('certifications.next'),
@@ -33,14 +33,16 @@ const labels = {
 };
 ---
 
-<div data-new-tab={t('a11y.new_tab')}>
-  <Milestones3D
-    milestones={toMilestones(path.items)}
-    goal={path.goal}
-    label={t('certifications.path_label')}
-    locale={lang}
-    labels={labels}
-  />
+<div>
+  <CertificationNames certifications={path.items} newTabHint={t('a11y.new_tab')}>
+    <Milestones3D
+      milestones={toMilestones(path.items)}
+      goal={path.goal}
+      label={t('certifications.path_label')}
+      locale={lang}
+      labels={labels}
+    />
+  </CertificationNames>
 </div>
 
 <script>

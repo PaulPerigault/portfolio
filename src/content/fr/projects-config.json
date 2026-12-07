@@ -2,15 +2,15 @@
   "featured": ["design-system", "portfolio", "GetUrlCloudRun"],
   "descriptions": {
     "design-system": "Neuf paquets npm @paulperigault (tokens, CSS Tailwind v4, composants Astro, Rust compilé en WebAssembly, serveur MCP), publiés par workflow avec attestation de provenance.",
-    "portfolio": "Ce site : Astro sur Cloudflare Pages, Cloudflare, GitHub et OVH décrits avec OpenTofu, CI avec Lighthouse et CodeQL.",
+    "portfolio": "Ce site : Astro sur Cloudflare Pages ; Cloudflare, GitHub et OVH décrits avec OpenTofu ; CI avec Lighthouse et CodeQL.",
     "GetUrlCloudRun": "API Go qui retourne les URLs des services Cloud Run, née d’un besoin en entreprise en 2024 et réécrite en novembre 2026."
   },
   "school": [
     {
       "id": "smartcampus",
       "title": "SmartCampus AI",
-      "context": "Atelier AWS avec Capgemini, octobre 2026, équipe de six",
-      "description": "Plateforme de gestion de tickets d’incidents avec assistant RAG. J’avais le rôle OPS : infrastructure AWS serverless en OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), rôles CI par OIDC avec permission boundaries, déploiement GitOps vers dev, tests de fumée et de sécurité."
+      "context": "Atelier AWS avec Capgemini, équipe de six, octobre 2026",
+      "description": "Plateforme de gestion de tickets d’incidents avec assistant RAG. Rôle OPS : infrastructure AWS serverless en OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), rôles CI par OIDC avec permission boundaries, déploiement GitOps vers dev, tests de fumée et de sécurité Hurl."
     },
     {
       "id": "rsa-ct",
@@ -28,7 +28,7 @@
       "id": "appmedic",
       "title": "appMedic",
       "context": "Projet de fin de BUT 2, 2024",
-      "description": "Application web de signalement des médicaments en difficulté d’approvisionnement (Angular, Flask, Go, Docker, Cloud Build), hébergée sur Google Cloud. J’ai géré l’équipe et le site a été mis en ligne."
+      "description": "Application web de signalement des médicaments en difficulté d’approvisionnement (Angular, Flask, Go, Docker, Cloud Build), hébergée sur Google Cloud. Gestion de l’équipe, site mis en ligne."
     }
   ],
   "personal": [

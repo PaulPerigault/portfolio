@@ -30,7 +30,6 @@ describe('toMilestones', () => {
       date: '2026-11-18',
       code: 'CLF-C02',
       badge: { src: '/image/badges/clf.png', width: 600, height: 600 },
-      href: 'https://example.org/badge',
     });
     expect(second).toEqual({
       id: 'saa',

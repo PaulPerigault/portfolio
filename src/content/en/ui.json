@@ -20,7 +20,7 @@
   "hero": {
     "role": "DevOps Apprentice",
     "school": "Engineering student at ESIEA Paris · WeVii",
-    "cta_cv": "Download CV",
+    "cta_cv": "Download my CV (PDF)",
     "cta_contact": "Get in touch",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
@@ -28,11 +28,11 @@
   },
   "about": {
     "title": "About",
-    "body": "I am looking for a permanent position in the Paris region in cloud architecture and infrastructure, starting in September 2027.",
+    "body": "I am looking for a permanent position in the Paris region, in DevOps or cloud architecture. Available September 2027.",
     "location": "Paris, Île-de-France",
     "location_label": "Location",
     "english_label": "Languages",
-    "english": "French: native; English: B2"
+    "english": "French: native ; English: B2"
   },
   "skills": {
     "title": "Skills"
@@ -53,22 +53,20 @@
     "empty": "No project to show.",
     "school_title": "School projects",
     "personal_title": "Personal projects",
-    "personal_intro": "Personal projects designed and directed with Claude Code and Kiro."
+    "personal_intro": "Personal projects, designed and driven with Claude Code and Kiro."
   },
   "certifications": {
     "title": "Certifications",
     "path_label": "Certification path",
     "achieved": "Achieved",
     "planned": "Planned",
-    "goal": "Goal",
-    "verify": "Verify on Credly",
+    "goal": "Long-term goal",
     "skip": "Skip this section",
     "previous": "Previous",
     "next": "Next",
     "steps": "Path steps",
     "progress": "Step {current} of {total}",
-    "panel": "Certification details",
-    "expires": "Expires"
+    "panel": "Certification details"
   },
   "contact": {
     "title": "Contact",
@@ -98,7 +96,8 @@
       "unavailable": "Sending failed. You can write to me directly at {email}."
     },
     "schools_title": "Engineering schools",
-    "schools_body": "In the longer term, I would also like to teach sessions at engineering schools."
+    "schools_body": "In the longer term, I would also like to teach sessions at engineering schools.",
+    "schools_cv": "CV for schools (PDF, in French)"
   },
   "theme": {
     "light": "Light",

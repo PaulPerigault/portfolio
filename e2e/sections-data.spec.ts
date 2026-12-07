@@ -69,7 +69,7 @@ for (const lang of ['fr', 'en'] as const) {
       const region = page.getByRole('region', { name: NAMES[lang].formation });
       const titles = region.locator('h3');
       await expect(titles.first()).toHaveText(
-        lang === 'fr' ? 'Cycle ingénieur' : 'Engineering programme',
+        lang === 'fr' ? 'Cycle ingénieur' : 'Engineering degree',
       );
       await expect(region.locator('li').first()).toContainText(
         lang === 'fr'

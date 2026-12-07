@@ -1,16 +1,20 @@
 import { expect, test } from '@playwright/test';
 
+const CV_BASE = 'https://github.com/PaulPerigault/cv-latex/releases/download/latest';
+
 const COPY = {
   fr: {
     role: 'Apprenti DevOps',
     school: 'Élève-ingénieur ESIEA Paris · WeVii',
-    cv: /Télécharger le CV/,
+    cv: /Télécharger mon CV \(PDF\)/,
+    pdf: 'cv-entreprise.pdf',
     contact: /Me contacter/,
   },
   en: {
     role: 'DevOps Apprentice',
     school: 'Engineering student at ESIEA Paris · WeVii',
-    cv: /Download CV/,
+    cv: /Download my CV \(PDF\)/,
+    pdf: 'cv-en.pdf',
     contact: /Get in touch/,
   },
 } as const;
@@ -30,8 +34,15 @@ for (const lang of ['fr', 'en'] as const) {
 
     test('les liens d’action pointent vers les bonnes cibles, de façon sûre', async ({ page }) => {
       const cv = page.getByRole('link', { name: COPY[lang].cv });
-      await expect(cv).toHaveAttribute('href', '/cv-paul-perigault.pdf');
-      await expect(cv).toHaveAttribute('download', 'cv-paul-perigault.pdf');
+      await expect(cv).toHaveAttribute('href', `${CV_BASE}/${COPY[lang].pdf}`);
+      await expect(cv).toHaveAttribute('rel', 'noopener noreferrer');
+
+      const school = page.locator('#contact a[href$="/cv-ecole.pdf"]');
+      await expect(school).toHaveAttribute('href', `${CV_BASE}/cv-ecole.pdf`);
+      await expect(school).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(school).toContainText(
+        lang === 'fr' ? 'CV pour les écoles (PDF)' : 'CV for schools (PDF, in French)',
+      );
 
       const contact = page.getByRole('link', { name: COPY[lang].contact });
       await expect(contact).toHaveAttribute('href', `/${lang}/#contact`);

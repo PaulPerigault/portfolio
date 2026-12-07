@@ -26,7 +26,7 @@ export const llmsIndex = (): string =>
       '## Optional',
       `- [GitHub](${SITE.githubUrl})`,
       `- [LinkedIn](${SITE.linkedinUrl})`,
-      `- [${useTranslations('fr')('geo.cv')}](${SITE.cvUrl})`,
+      ...LANGS.map((lang) => `- [${useTranslations(lang)('geo.cv')}, ${lang}](${SITE.cv[lang]})`),
     ].join('\n'),
   ].join('\n\n') + '\n';
 

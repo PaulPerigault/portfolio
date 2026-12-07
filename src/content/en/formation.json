@@ -2,28 +2,28 @@
   {
     "id": "esiea",
     "school": "ESIEA Paris",
-    "degree": "Engineering programme",
+    "degree": "Engineering degree",
     "speciality": "Software Engineering major, GDPR minor",
     "dateStart": "2024-09",
     "dateEnd": "2027-08",
-    "description": "Apprenticeship track, graduation expected in 2027. GDPR minor in November 2026."
+    "description": "Work-study, degree expected in 2027. GDPR minor in November 2026."
   },
   {
     "id": "wrexham",
     "school": "Wrexham University",
-    "degree": "Study abroad",
+    "degree": "Academic exchange",
     "speciality": "Wales",
     "dateStart": "2025-05",
     "dateEnd": "2025-07",
-    "description": "Courses taught in English, C development and project management."
+    "description": "Courses taught in English, C development, project management."
   },
   {
     "id": "iut",
     "school": "IUT Paris Rives de Seine",
-    "degree": "BUT in Computer Science (DUT)",
-    "speciality": "Secure and communicating application deployment",
+    "degree": "DUT in Computer Science (2-year university degree)",
+    "speciality": "Track in communicating and secure application deployment",
     "dateStart": "2022-09",
     "dateEnd": "2024-06",
-    "description": "Two years as an apprentice, awarded the DUT diploma."
+    "description": "Two years of work-study, awarded the DUT."
   }
 ]

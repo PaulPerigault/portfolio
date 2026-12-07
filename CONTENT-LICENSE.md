@@ -11,7 +11,7 @@ Chemins concernés :
 - `src/content/` : textes français et anglais (expérience, formation, compétences,
   certifications, projets, interface, mentions légales) ;
 - `src/assets/photo.jpg` : photo de Paul ;
-- le CV (PDF), copié depuis le dépôt `cv-latex` au build vers `public/cv-paul-perigault.pdf` ;
+- le CV (PDF), publié par le dépôt `cv-latex` et lié depuis le site, sans copie dans ce dépôt ;
 - `public/image/` (logo, carte de partage), `public/favicon*`, `public/apple-touch-icon.png` ;
 - `e2e/__snapshots__/` : captures du site.
 
@@ -34,8 +34,8 @@ Paths concerned:
 - `src/content/`: French and English texts (experience, education, skills, certifications,
   projects, interface, legal notices);
 - `src/assets/photo.jpg`: Paul's photo;
-- the CV (PDF), copied from the `cv-latex` repository at build time to
-  `public/cv-paul-perigault.pdf`;
+- the CV (PDF), published by the `cv-latex` repository and linked from the site, with no copy
+  in this repository;
 - `public/image/` (logo, share card), `public/favicon*`, `public/apple-touch-icon.png`;
 - `e2e/__snapshots__/`: screenshots of the site.
 

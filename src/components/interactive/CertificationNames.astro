@@ -1,0 +1,19 @@
+---
+/** Rend son contenu avec le nom de chaque certification en lien vers sa page de vérification. */
+import type { Certification } from '@/domain/certification';
+import { linkCertificationNames } from '@/lib/certification-links';
+
+interface Props {
+  certifications: readonly Certification[];
+  newTabHint: string;
+}
+
+const { certifications, newTabHint } = Astro.props;
+const html = linkCertificationNames(
+  await Astro.slots.render('default'),
+  certifications,
+  newTabHint,
+);
+---
+
+<Fragment set:html={html} />

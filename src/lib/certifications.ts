@@ -10,7 +10,6 @@ export interface Milestone {
   date?: string;
   code?: string;
   badge?: NonNullable<Certification['badge']>;
-  href?: string;
 }
 
 /** Libellé écrit en toutes lettres : le nom de la certification suivi de son code d'examen. */
@@ -34,5 +33,4 @@ export const toMilestones = (items: readonly Certification[]): Milestone[] =>
     ...(cert.date ? { date: cert.date } : {}),
     ...(cert.code ? { code: cert.code } : {}),
     ...(cert.badge ? { badge: cert.badge } : {}),
-    ...(cert.verifyUrl ? { href: cert.verifyUrl } : {}),
   }));
