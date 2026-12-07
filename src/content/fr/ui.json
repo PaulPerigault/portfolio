@@ -1,7 +1,8 @@
 {
   "seo": {
     "title": "Paul Perigault | Apprenti DevOps, élève-ingénieur ESIEA",
-    "description": "Paul Perigault, apprenti DevOps chez WeVii, élève-ingénieur ESIEA Paris. OpenTofu, Docker, AWS, Google Cloud. CDI DevOps ou cloud en Île-de-France, sept. 2027."
+    "description": "Paul Perigault, apprenti DevOps chez WeVii, élève-ingénieur ESIEA Paris. OpenTofu, Docker, AWS, Google Cloud. CDI DevOps ou cloud en Île-de-France, sept. 2027.",
+    "og_image_alt": "Carte de partage : le nom Paul Perigault, son rôle d’apprenti DevOps, son école, l’adresse paulperigault.fr et sa photo."
   },
   "nav": {
     "about": "À propos",

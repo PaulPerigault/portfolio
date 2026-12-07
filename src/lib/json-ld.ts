@@ -14,6 +14,8 @@ export interface JsonLdInput {
   skills: readonly string[];
   certifications: readonly Certification[];
   projectNames: readonly string[];
+  /** Date ISO du dernier changement de contenu, absente sans historique Git. */
+  dateModified?: string | undefined;
 }
 
 type Node = Record<string, unknown>;
@@ -21,7 +23,27 @@ type Node = Record<string, unknown>;
 const id = (fragment: string, base = SITE.domain): string => `${base}/#${fragment}`;
 const ref = (fragment: string): Node => ({ '@id': id(fragment) });
 
-const organization = (type: string, name: string): Node => ({ '@type': type, name });
+export const organization = (type: string, name: string): Node => ({ '@type': type, name });
+
+export const personRef = (): Node => ref('person');
+
+export const certificationId = (path: string, cert: Certification): string =>
+  `${absoluteUrl(path)}#certification-${cert.id}`;
+
+/** Seules les certifications obtenues sont des titres : une certification planifiée n'en est pas un. */
+export const achieved = (certifications: readonly Certification[]): Certification[] =>
+  certifications.filter((cert) => cert.status === 'achieved');
+
+/** Précisions d'affichage (`(formation)`, `(projet d’école…)`), qui ne nomment aucune compétence. */
+const ANNOTATION = / \((?:formation|training|projet d’école|school project)[^)]*\)$/;
+
+const credentials = ({ path, certifications }: JsonLdInput): Node => {
+  const refs = achieved(certifications).map((cert) => ({ '@id': certificationId(path, cert) }));
+  return refs.length > 0 ? { hasCredential: refs } : {};
+};
+
+const knowledge = ({ skills }: JsonLdInput): Node =>
+  skills.length > 0 ? { knowsAbout: skills.map((skill) => skill.replace(ANNOTATION, '')) } : {};
 
 export const personNode = (input: JsonLdInput): Node => ({
   '@type': 'Person',
@@ -44,7 +66,8 @@ export const personNode = (input: JsonLdInput): Node => ({
   },
   worksFor: organization('Organization', SITE.employer),
   alumniOf: SITE.schools.map((school) => organization('EducationalOrganization', school)),
-  ...(input.skills.length > 0 ? { knowsAbout: input.skills } : {}),
+  ...knowledge(input),
+  ...credentials(input),
 });
 
 export const websiteNode = (): Node => ({
@@ -56,7 +79,8 @@ export const websiteNode = (): Node => ({
   publisher: ref('person'),
 });
 
-export const profilePageNode = ({ lang, path, title, description }: JsonLdInput): Node => {
+export const profilePageNode = (input: JsonLdInput): Node => {
+  const { lang, path, title, description, dateModified } = input;
   const url = absoluteUrl(path);
   return {
     '@type': 'ProfilePage',
@@ -68,5 +92,6 @@ export const profilePageNode = ({ lang, path, title, description }: JsonLdInput)
     isPartOf: ref('website'),
     about: ref('person'),
     mainEntity: ref('person'),
+    ...(dateModified ? { dateModified } : {}),
   };
 };

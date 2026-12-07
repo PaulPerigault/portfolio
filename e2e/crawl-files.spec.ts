@@ -48,9 +48,11 @@ test.describe('fichiers destinés aux robots', () => {
   });
 
   test('l’image Open Graph existe', async ({ request }) => {
-    const image = await request.get('/image/og-cover.png');
-    expect(image.status()).toBe(200);
-    expect(image.headers()['content-type']).toContain('image/png');
+    for (const path of ['/image/og-cover.png', '/image/og-cover-en.png']) {
+      const image = await request.get(path);
+      expect(image.status(), path).toBe(200);
+      expect(image.headers()['content-type']).toContain('image/png');
+    }
   });
 
   test('une page inconnue renvoie une 404 utile, non indexable', async ({ page }) => {

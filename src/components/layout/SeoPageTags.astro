@@ -2,7 +2,8 @@
 import { SITE } from '@/config/site';
 import type { Lang } from '@/domain/lang';
 import { serializeJsonLd } from '@/lib/build-json-ld';
-import { alternates, canonicalUrl, socialTags, verificationTags } from '@/lib/seo';
+import { useTranslations } from '@/lib/i18n';
+import { absoluteUrl, alternates, canonicalUrl, socialTags, verificationTags } from '@/lib/seo';
 import { THEME_COLOR } from '@/lib/theme';
 
 interface Props {
@@ -18,7 +19,8 @@ interface Props {
 // Balises d'une page indexable ; rendue uniquement par SeoHead.
 const { lang, title, description, jsonLd, markdown = false } = Astro.props;
 const path = Astro.url.pathname;
-const { property, name } = socialTags({ lang, path, title, description });
+const imageAlt = useTranslations(lang)('seo.og_image_alt');
+const { property, name } = socialTags({ lang, path, title, description, imageAlt });
 const links = [SITE.githubUrl, SITE.linkedinUrl];
 const verification = verificationTags(import.meta.env);
 ---
@@ -41,7 +43,7 @@ const verification = verificationTags(import.meta.env);
 {links.map((href) => (
   <link rel="me" href={href} />
 ))}
-{markdown && <link rel="alternate" type="text/markdown" href={`${path}index.md`} />}
+{markdown && <link rel="alternate" type="text/markdown" href={absoluteUrl(`${path}index.md`)} />}
 {verification.map((tag) => (
   <meta name={tag.name} content={tag.content} />
 ))}

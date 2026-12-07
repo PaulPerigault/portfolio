@@ -38,7 +38,7 @@ beforeAll(async () => {
 
 describe('profileMarkdown', () => {
   it("énonce l'entité en tête : nom, métier, employeur, école", () => {
-    expect(fr.split('\n')[0]).toBe('# Paul Perigault | Apprenti DevOps');
+    expect(fr.split('\n')[0]).toBe('# Paul Perigault | Apprenti DevOps, élève-ingénieur ESIEA');
     expect(fr).toContain(
       '> Paul Perigault. Apprenti DevOps. Élève-ingénieur ESIEA Paris · WeVii. Je cherche un CDI',
     );
@@ -56,9 +56,17 @@ describe('profileMarkdown', () => {
     expect(fr).not.toMatch(/[^\n]\n### /);
   });
 
-  it('liste les projets avec lien, et omet la section sans projet', () => {
-    expect(fr).toContain('[GetUrlCloudRun](https://github.com/PaulPerigault/GetUrlCloudRun)');
-    expect(en).not.toContain('## Projects');
+  it('liste les projets dans l’ordre de la page, et le dit quand GitHub n’a rien rendu', () => {
+    const repo = fr.indexOf('[GetUrlCloudRun](https://github.com/PaulPerigault/GetUrlCloudRun)');
+    expect(repo).toBeGreaterThan(fr.indexOf('## Projets personnels'));
+    expect(repo).toBeLessThan(fr.indexOf('homelab-infra'));
+    expect(en).toContain('## Personal projects\n\nNo project to show.');
+  });
+
+  it('donne les liens de vérification et le CV pour les écoles', () => {
+    for (const { verifyUrl } of content.certifications.items)
+      expect(fr).toContain(`](${verifyUrl})`);
+    expect(fr).toContain('/cv-ecole.pdf');
   });
 
   it('localise dates, statuts et typographie', () => {
@@ -73,7 +81,20 @@ describe('profileMarkdown', () => {
 });
 
 describe('llms', () => {
-  const index = llmsIndex();
+  let index: string;
+
+  beforeAll(() => {
+    index = llmsIndex(content.certifications.items);
+  });
+
+  it('reprend la recherche de CDI, les certifications vérifiables et le CV écoles', () => {
+    expect(index).toContain('pour septembre 2027');
+    expect(index).toContain('starting September 2027');
+    for (const { verifyUrl } of content.certifications.items) {
+      expect(index).toContain(`](${verifyUrl})`);
+    }
+    expect(index).toContain('/cv-ecole.pdf');
+  });
 
   it('suit la convention llmstxt.org : H1, un seul blockquote, sections, Optional', () => {
     expect(index.startsWith('# Paul Perigault\n\n> ')).toBe(true);

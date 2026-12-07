@@ -43,8 +43,11 @@ for (const lang of ['fr', 'en'] as const) {
       );
       await expect(meta(page, 'property', 'og:image')).toHaveAttribute(
         'content',
-        `${DOMAIN}/image/og-cover.png`,
+        `${DOMAIN}/image/${lang === 'fr' ? 'og-cover.png' : 'og-cover-en.png'}`,
       );
+      const alt = await meta(page, 'property', 'og:image:alt').getAttribute('content');
+      expect(alt).toContain('paulperigault.fr');
+      expect(alt).not.toBe(title);
       await expect(meta(page, 'property', 'og:image:width')).toHaveAttribute('content', '1200');
       await expect(meta(page, 'property', 'og:image:height')).toHaveAttribute('content', '630');
       await expect(meta(page, 'name', 'twitter:card')).toHaveAttribute(
@@ -78,7 +81,13 @@ for (const lang of ['fr', 'en'] as const) {
       );
       const profile = graph.find((node) => node['@type'] === 'ProfilePage');
       expect(profile?.['inLanguage']).toBe(lang);
-      expect(graph.find((node) => node['@type'] === 'Person')?.['name']).toBe('Paul Perigault');
+      const person = graph.find((node) => node['@type'] === 'Person');
+      expect(person?.['name']).toBe('Paul Perigault');
+      expect(person?.['hasCredential']).toHaveLength(3);
+      expect(JSON.stringify(graph)).toContain('"recognizedBy"');
+      expect(JSON.stringify(person?.['knowsAbout'])).not.toMatch(
+        /formation|training|certification/,
+      );
     });
 
     test('n’a qu’un seul canonical, un seul titre et un seul JSON-LD', async ({ page }) => {
@@ -88,3 +97,7 @@ for (const lang of ['fr', 'en'] as const) {
     });
   });
 }
+
+test('la racine déclare le viewport', async ({ request }) => {
+  expect(await (await request.get('/')).text()).toContain('width=device-width, initial-scale=1');
+});

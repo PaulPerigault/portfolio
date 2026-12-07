@@ -11,6 +11,7 @@ import {
   BLOCK,
   certificationLine,
   colon,
+  entityLine,
   entryLines,
   noteLine,
   projectLine,
@@ -61,18 +62,25 @@ const aboutSection = (lang: Lang, t: T): string => {
   return section(t('about.title'), [t('about.body'), facts], BLOCK);
 };
 
-/** Projets d'école, puis dépôts GitHub, puis le cadre des projets personnels et ses notes. */
-const projectSections = ({ lang, projects, projectsConfig }: ProfileData, t: T): string[] => [
-  section(
-    t('projects.school_title'),
-    projectsConfig.school.map((note) => noteLine(note, lang)),
-  ),
-  section(t('projects.personal_title'), [
-    t('projects.personal_intro'),
-    ...projectsConfig.personal.map((note) => noteLine(note, lang)),
-  ]),
-  section(t('projects.title'), projects.projects.map(projectLine)),
-];
+/** Même ordre que la page : école, puis dépôts GitHub, cadre des projets personnels et notes. */
+const projectSections = ({ lang, projects, projectsConfig }: ProfileData, t: T): string[] => {
+  const repositories = projects.projects.map(projectLine).join('\n');
+  return [
+    section(
+      t('projects.school_title'),
+      projectsConfig.school.map((note) => noteLine(note, lang)),
+    ),
+    section(
+      t('projects.personal_title'),
+      [
+        repositories || t('projects.empty'),
+        t('projects.personal_intro'),
+        projectsConfig.personal.map((note) => noteLine(note, lang)).join('\n'),
+      ].filter(Boolean),
+      BLOCK,
+    ),
+  ];
+};
 
 const contactSection = (lang: Lang, t: T): string =>
   section(t('contact.title'), [
@@ -80,24 +88,15 @@ const contactSection = (lang: Lang, t: T): string =>
     `- GitHub${colon(lang)} ${SITE.githubUrl}`,
     `- LinkedIn${colon(lang)} ${SITE.linkedinUrl}`,
     `- ${t('geo.cv')}${colon(lang)} ${SITE.cv[lang]}`,
+    `- ${t('contact.schools_cv')}${colon(lang)} ${SITE.cv.school}`,
   ]);
-
-/** Phrase d'identité reprise par le profil et `llms.txt` : qui, où, ce qui est cherché. */
-export const entityLine = (t: T): string =>
-  [
-    `${SITE.name}.`,
-    `${t('hero.role')}.`,
-    `${t('hero.school')}.`,
-    t('hero.target'),
-    t('hero.summary'),
-  ].join(' ');
 
 /** Profil complet en Markdown pour une langue : source des fichiers .md et llms-full.txt. */
 export const profileMarkdown = (data: ProfileData): string => {
   const { lang } = data;
   const t = useTranslations(lang);
   return [
-    `# ${SITE.name} | ${t('hero.role')}`,
+    `# ${t('seo.title')}`,
     `> ${entityLine(t)}`,
     `${SITE.domain}/${lang}/`,
     aboutSection(lang, t),
