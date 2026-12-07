@@ -18,7 +18,7 @@
       },
       {
         "title": "Plateforme de développement interne",
-        "text": "Écriture, seul, de l’infrastructure as code de la plateforme sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), SSO Authentik, VPN Headscale, Vault, documentation technique (8 documents). Services choisis avec le lead tech."
+        "text": "Écriture, seul, de l’infrastructure as code de la plateforme sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, DNS et le Vault de la plateforme), SSO Authentik, VPN Headscale, documentation technique (8 documents). Services choisis avec le lead tech."
       },
       {
         "title": "Site vitrine",

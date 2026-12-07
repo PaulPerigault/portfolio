@@ -25,7 +25,8 @@ const newTab = t('a11y.new_tab');
       </Heading>
       <p class="text-accent mt-5 text-2xl font-bold tracking-tight">{t('hero.role')}</p>
       <p class="text-muted mt-1">{t('hero.school')}</p>
-      <p class="mt-6 max-w-measure">{t('hero.summary')}</p>
+      <p class="mt-6 max-w-measure font-semibold">{t('hero.target')}</p>
+      <p class="mt-4 max-w-measure">{t('hero.summary')}</p>
       <div class="mt-10 flex flex-wrap gap-3">
         <ButtonLink href={SITE.cv[lang]} variant="primary" icon="download" newTabLabel={newTab}>
           {t('hero.cta_cv')}
@@ -43,7 +44,7 @@ const newTab = t('a11y.new_tab');
     </div>
     <Photo
       src={photo}
-      alt={SITE.name}
+      alt={t('hero.photo_alt')}
       ratio="square"
       layout="avatar"
       sizes="(min-width: 48rem) 13rem, 10rem"

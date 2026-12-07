@@ -1,5 +1,5 @@
 {
-  "featured": ["design-system", "portfolio", "GetUrlCloudRun"],
+  "featured": ["GetUrlCloudRun", "portfolio", "design-system"],
   "descriptions": {
     "design-system": "Nine npm packages under @paulperigault (tokens, Tailwind v4 CSS, Astro components, Rust compiled to WebAssembly, MCP server), published by a workflow with provenance attestation.",
     "portfolio": "This website: Astro on Cloudflare Pages; Cloudflare, GitHub and OVH described with OpenTofu; CI with Lighthouse and CodeQL.",
@@ -10,19 +10,22 @@
       "id": "smartcampus",
       "title": "SmartCampus AI",
       "context": "AWS workshop with Capgemini, team of six, October 2026",
-      "description": "Incident ticket management platform with a RAG assistant. OPS role: built the serverless AWS infrastructure in OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), set up CI roles through OIDC with permission boundaries, GitOps deployment to dev, and smoke and security tests with Hurl."
+      "description": "Incident ticket management platform with a RAG assistant. OPS role: built the serverless AWS infrastructure in OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), set up CI roles through OIDC with permission boundaries, GitOps deployment to dev, and smoke and security tests with Hurl.",
+      "url": "https://github.com/smart-campus-ai/smart-campus-ai"
     },
     {
       "id": "rsa-ct",
       "title": "rsa-ct-analyzer",
       "context": "Applied cryptography, October to December 2025, team of two",
-      "description": "Search for weak RSA keys in Certificate Transparency logs using batch GCD. I did about half of the work."
+      "description": "Search for weak RSA keys in Certificate Transparency logs using batch GCD. I did about half of the work.",
+      "url": "https://github.com/PaulPerigault/rsa-ct-analyzer"
     },
     {
       "id": "bigdata",
       "title": "AI job market",
       "context": "Big Data, 2026, team of five",
-      "description": "HDFS, Hive, Spark and Jupyter pipeline. I worked on the Docker Compose stack, the ETL, the queries, the dashboard and the CI."
+      "description": "HDFS, Hive, Spark and Jupyter pipeline. I worked on the Docker Compose stack, the ETL, the queries, the dashboard and the CI.",
+      "url": "https://github.com/PaulPerigault/bigdata-ai-jobs-market"
     },
     {
       "id": "appmedic",

@@ -1,18 +1,32 @@
 ---
+import ExternalLink from '@/components/ui/ExternalLink.astro';
 import Heading from '@/components/ui/Heading.astro';
 import type { ProjectNote } from '@/domain/project';
 
 interface Props {
   notes: readonly ProjectNote[];
+  newTabLabel: string;
 }
 
-const { notes } = Astro.props;
+const { notes, newTabLabel } = Astro.props;
 ---
 
 <ul class="divide-line flex flex-col divide-y">
   {notes.map((note) => (
     <li class="py-m first:pt-0 last:pb-0">
-      <Heading level={4}>{note.title}</Heading>
+      <Heading level={4}>
+        {note.url ? (
+          <ExternalLink
+            href={note.url}
+            newTabLabel={newTabLabel}
+            class="inline-flex min-h-(--pp-size-control-height) items-center"
+          >
+            {note.title}
+          </ExternalLink>
+        ) : (
+          note.title
+        )}
+      </Heading>
       <p class="text-muted mt-3xs text-sm">{note.context}</p>
       <p class="mt-xs max-w-measure">{note.description}</p>
     </li>

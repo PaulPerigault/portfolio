@@ -1,7 +1,7 @@
 {
   "title": "Legal notice and privacy",
-  "description": "Publisher, host, personal data and visitor rights for paulperigault.fr.",
-  "updated": "5 November 2026",
+  "description": "Publisher, host, contact form, local storage and visitor rights for paulperigault.fr, the personal website of Paul Perigault.",
+  "updated": "7 December 2026",
   "sections": [
     {
       "id": "editeur",
@@ -54,7 +54,7 @@
       "id": "liens",
       "title": "External links",
       "paragraphs": [
-        "The site links to GitHub and LinkedIn. These services apply their own privacy rules as soon as you click a link; they receive no data from this site until you do. The CV in PDF format is served by this site itself."
+        "The site links to GitHub and LinkedIn. These services apply their own privacy rules as soon as you click a link; they receive no data from this site until you do. The three CVs in PDF format are hosted on GitHub Releases: clicking one of their links takes you to GitHub, whose privacy rules then apply."
       ]
     },
     {
@@ -69,7 +69,7 @@
       "id": "propriete",
       "title": "Intellectual property",
       "paragraphs": [
-        "The texts and visuals of this site belong to Paul Perigault unless stated otherwise. The site’s source code is public on GitHub.",
+        "The texts and visuals of this site belong to Paul Perigault unless stated otherwise. The site’s source code is public on {repo}.",
         "The names and badges of certifications belong to their owners (Google LLC, Amazon Web Services). This site is neither affiliated with nor endorsed by them."
       ]
     }

@@ -54,8 +54,10 @@ export const inlineText = (value: string): string =>
     .trim()
     .replace(/[\\[\]]/g, '\\$&');
 
-export const noteLine = (note: ProjectNote, lang: Lang): string =>
-  `- **${note.title}** (${note.context})${colon(lang)} ${note.description}`;
+export const noteLine = (note: ProjectNote, lang: Lang): string => {
+  const title = note.url ? `[${note.title}](${note.url})` : note.title;
+  return `- **${title}** (${note.context})${colon(lang)} ${note.description}`;
+};
 
 export const projectLine = (project: ProjectsSnapshot['projects'][number]): string => {
   const details = [project.language, ...visibleTopics(project.topics)]

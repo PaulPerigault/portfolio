@@ -3,23 +3,23 @@ import { expect, test } from '@playwright/test';
 const SECTIONS = [
   'about',
   'experience',
+  'certifications',
+  'projects',
   'formation',
   'skills',
-  'projects',
-  'certifications',
   'contact',
 ];
 const LABELS = {
   fr: [
     'À propos',
     'Expériences',
+    'Certifications',
+    'Projets',
     'Formation',
     'Compétences',
-    'Projets',
-    'Certifications',
     'Contact',
   ],
-  en: ['About', 'Experience', 'Education', 'Skills', 'Projects', 'Certifications', 'Contact'],
+  en: ['About', 'Experience', 'Certifications', 'Projects', 'Education', 'Skills', 'Contact'],
 } as const;
 const BACK_TO_TOP = { fr: 'Retour en haut', en: 'Back to top' } as const;
 const NAV_NAME = { fr: 'Navigation principale', en: 'Main navigation' } as const;

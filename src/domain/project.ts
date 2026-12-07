@@ -29,6 +29,8 @@ const ProjectNote = Schema.Struct({
   title: Schema.NonEmptyString,
   context: Schema.NonEmptyString,
   description: Schema.NonEmptyString,
+  /** Dépôt public du projet, quand il existe. */
+  url: Schema.optional(Schema.String.pipe(Schema.pattern(HTTPS))),
 });
 export type ProjectNote = typeof ProjectNote.Type;
 

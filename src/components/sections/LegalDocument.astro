@@ -4,7 +4,8 @@ import Container from '@/components/ui/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
 import type { Lang } from '@/domain/lang';
 import type { LegalDocument } from '@/domain/legal';
-import { fillPlaceholders } from '@/lib/placeholders';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+import { linkPlaceholders } from '@/lib/placeholders';
 import { SITE } from '@/config/site';
 import { useTranslations } from '@/lib/i18n';
 
@@ -15,7 +16,12 @@ interface Props {
 
 const { lang, document } = Astro.props;
 const t = useTranslations(lang);
-const values = { email: SITE.email, domain: SITE.domain };
+const repo = `${SITE.githubUrl}/${SITE.githubRepo}`;
+const links = {
+  email: { text: SITE.email, href: `mailto:${SITE.email}` },
+  domain: { text: SITE.domain },
+  repo: { text: 'GitHub', href: repo },
+};
 ---
 
 <article class="py-section">
@@ -43,7 +49,17 @@ const values = { email: SITE.email, domain: SITE.domain };
           </Heading>
           <Prose>
             {section.paragraphs.map((paragraph) => (
-              <p>{fillPlaceholders(paragraph, values)}</p>
+              <p>
+                {linkPlaceholders(paragraph, links).map(({ text, href }) =>
+                  href ? (
+                    <ExternalLink href={href} newTabLabel={t('a11y.new_tab')}>
+                      {text}
+                    </ExternalLink>
+                  ) : (
+                    text
+                  ),
+                )}
+              </p>
             ))}
           </Prose>
         </section>
