@@ -27,12 +27,7 @@ const newTab = t('a11y.new_tab');
       <p class="text-muted mt-1">{t('hero.school')}</p>
       <p class="mt-6 max-w-measure">{t('hero.summary')}</p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink
-          href={SITE.cvPath}
-          variant="primary"
-          icon="download"
-          download="cv-paul-perigault.pdf"
-        >
+        <ButtonLink href={SITE.cv[lang]} variant="primary" icon="download" newTabLabel={newTab}>
           {t('hero.cta_cv')}
         </ButtonLink>
         <ButtonLink href={`/${lang}/#contact`} focusContact>

@@ -38,7 +38,7 @@ system) :
 Règles appliquées ici : badge intact sur une pastille claire fixe (y compris dans le thème sombre), de face
 sur la médaille de la scène (ADR-0014 du design system : image HTML posée par translation et échelle
 uniforme seulement, jamais de rotation, de biais, de filtre ni d'ombre sur l'image),
-rien posé dessus, nom complet de la certification écrit en HTML à côté, lien « Vérifier sur Credly »
+rien posé dessus, nom complet de la certification écrit en HTML à côté, nom en lien vers Credly
 vers la page de l'émetteur (reflète une révocation), usage à titre personnel de la personne certifiée.
 
 Ces lectures ne sont pas un avis juridique. À revérifier si un émetteur change ses conditions.
@@ -88,7 +88,7 @@ de fond ou de distance n'est publiée pour eux. La règle des 25 px de marge app
 | Usage personnel             | portfolio d'une personne, la certification est la sienne                                                                                                                                                                | conforme                |
 | Badge intact (octets)       | fichier Credly d'origine, aucun recadrage ni filtre                                                                                                                                                                     | conforme                |
 | Fond clair                  | pastille claire fixe, y compris en thème sombre                                                                                                                                                                         | conforme                |
-| Affiliation suggérée        | aucun logo Google hors du badge, texte « Vérifier sur Credly », pas de mention de partenariat                                                                                                                           | conforme                |
+| Affiliation suggérée        | aucun logo Google hors du badge, nom de la certification en lien vers Credly, pas de mention de partenariat                                                                                                                           | conforme                |
 | Lien                        | page Credly de l'émetteur, nouvel onglet                                                                                                                                                                                | conforme                |
 | Statut                      | « Obtenue novembre 2024 », certification de niveau Foundational valable 3 ans (section 1.c) : à retirer ou à renouveler avant novembre 2027                                                                             | à suivre                |
 | Badge dans la scène 3D      | image HTML intacte, de face, translation et échelle uniforme seulement (ADR-0014, `e2e/certification-badge-intact.spec.ts`) sur un disque clair fixe ; 179 px (Google) et 154 px (AWS) à 390 x 844, 222 px à 1440 x 900 | conforme (voir point 1) |

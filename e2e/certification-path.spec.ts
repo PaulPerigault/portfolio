@@ -34,7 +34,9 @@ for (const lang of ['fr', 'en'] as const) {
       await expect(page.locator('[data-pp-goal]')).toContainText(ui['goal'] ?? '');
     });
 
-    test('seules les obtenues ont un lien Credly, en nouvel onglet', async ({ page }) => {
+    test('le nom de chaque certification mène à sa page Credly, sans date d’expiration', async ({
+      page,
+    }) => {
       const { items } = certificationsOf(lang);
       const hint = loadContent<{ a11y: { new_tab: string } }>(lang, 'ui').a11y.new_tab;
       await page.goto(`/${lang}/`);
@@ -43,11 +45,13 @@ for (const lang of ['fr', 'en'] as const) {
         const link = rows.nth(index).getByRole('link');
         if (item.verifyUrl) {
           await expect(link).toHaveAttribute('href', item.verifyUrl);
+          await expect(link).toHaveText(item.name);
           await expect(link).toHaveAttribute('target', '_blank');
           await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-          await expect(link).toHaveAccessibleName(`${ui['verify']} : ${item.name} (${hint})`);
+          await expect(link).toHaveAccessibleName(`${item.name} (${hint})`);
         } else await expect(link).toHaveCount(0);
       }
+      await expect(page.locator(HOST)).not.toContainText(/Expire/i);
     });
 
     test('le badge de l’émetteur est affiché intact, aucun badge pour une planifiée', async ({

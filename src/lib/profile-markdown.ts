@@ -79,7 +79,7 @@ const contactSection = (lang: Lang, t: T): string =>
     `- ${t('contact.email_label')}${colon(lang)} ${SITE.email}`,
     `- GitHub${colon(lang)} ${SITE.githubUrl}`,
     `- LinkedIn${colon(lang)} ${SITE.linkedinUrl}`,
-    `- ${t('geo.cv')}${colon(lang)} ${SITE.cvUrl}`,
+    `- ${t('geo.cv')}${colon(lang)} ${SITE.cv[lang]}`,
   ]);
 
 /** Profil complet en Markdown pour une langue : source des fichiers .md et llms-full.txt. */

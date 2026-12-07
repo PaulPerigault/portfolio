@@ -57,8 +57,6 @@ node_modules/
 /playwright-report
 /test-results
 
-# CV copié au build (scripts/fetch-cv.mjs)
-/public/cv-paul-perigault.pdf
 
 # Secrets locaux : jamais versionnés (voir infra/README.md et CLAUDE.md « Security »)
 infra/.secrets.env

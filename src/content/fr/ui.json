@@ -20,7 +20,7 @@
   "hero": {
     "role": "Apprenti DevOps",
     "school": "Élève-ingénieur ESIEA Paris · WeVii",
-    "cta_cv": "Télécharger le CV",
+    "cta_cv": "Télécharger mon CV (PDF)",
     "cta_contact": "Me contacter",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
@@ -28,7 +28,7 @@
   },
   "about": {
     "title": "À propos",
-    "body": "Je cherche un CDI en Île-de-France autour de l’architecture et de l’infrastructure cloud, à partir de septembre 2027.",
+    "body": "Je cherche un CDI en Île-de-France, en DevOps ou en architecture cloud. Disponible en septembre 2027.",
     "location": "Paris, Île-de-France",
     "location_label": "Lieu",
     "english_label": "Anglais",
@@ -53,22 +53,20 @@
     "empty": "Aucun projet à afficher.",
     "school_title": "Projets d’école",
     "personal_title": "Projets personnels",
-    "personal_intro": "Projets personnels conçus et pilotés avec Claude Code et Kiro."
+    "personal_intro": "Projets personnels, conçus et pilotés avec Claude Code et Kiro."
   },
   "certifications": {
     "title": "Certifications",
     "path_label": "Parcours de certifications",
     "achieved": "Obtenue",
     "planned": "Planifiée",
-    "goal": "Objectif",
-    "verify": "Vérifier sur Credly",
+    "goal": "Cap à terme",
     "skip": "Passer cette section",
     "previous": "Précédent",
     "next": "Suivant",
     "steps": "Étapes du parcours",
     "progress": "Étape {current} sur {total}",
-    "panel": "Détail de la certification",
-    "expires": "Expire"
+    "panel": "Détail de la certification"
   },
   "contact": {
     "title": "Contact",
@@ -98,7 +96,8 @@
       "unavailable": "L’envoi n’a pas fonctionné. Vous pouvez m’écrire directement à {email}."
     },
     "schools_title": "Écoles d’ingénieurs",
-    "schools_body": "Je souhaite aussi, à terme, intervenir en école d’ingénieurs."
+    "schools_body": "Je souhaite aussi, à terme, intervenir en école d’ingénieurs.",
+    "schools_cv": "CV pour les écoles (PDF)"
   },
   "theme": {
     "light": "Clair",

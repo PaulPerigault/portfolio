@@ -29,11 +29,17 @@ test.describe('fichiers destinés aux robots', () => {
     }
   });
 
-  test('le CV est servi par le site lui-même, en vrai PDF', async ({ request }) => {
-    const cv = await request.get('/cv-paul-perigault.pdf');
-    expect(cv.status()).toBe(200);
-    expect(cv.headers()['content-type']).toContain('application/pdf');
-    expect((await cv.body()).subarray(0, 5).toString('latin1')).toBe('%PDF-');
+  test('le site ne sert aucune copie du CV, ses profils pointent la release', async ({
+    request,
+  }) => {
+    expect((await request.get('/cv-paul-perigault.pdf')).status()).toBe(404);
+    for (const [lang, pdf] of [
+      ['fr', 'cv-entreprise.pdf'],
+      ['en', 'cv-en.pdf'],
+    ]) {
+      const profile = await (await request.get(`/${lang}/index.md`)).text();
+      expect(profile).toContain(`/cv-latex/releases/download/latest/${pdf}`);
+    }
   });
 
   test('robots.txt pointe vers le sitemap généré', async ({ request }) => {

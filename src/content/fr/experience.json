@@ -9,24 +9,24 @@
     "description": "Alternance à distance pour l’agence de Bordeaux : 2 jours par semaine en entreprise au début, puis 2 semaines en entreprise et 2 semaines à l’école depuis septembre 2024.",
     "highlights": [
       {
-        "title": "WeCollab, réservation de postes de travail",
-        "text": "J’ai développé le back en Java Spring Boot et PostgreSQL (agences, étages, postes, réservations par créneau) et je l’ai raccordé à l’interface Angular. L’application est en production pour les bureaux de Bordeaux depuis avril 2026."
+        "title": "WeCollab",
+        "text": "Back-end et base de données de WeCollab, application interne de réservation de postes de travail pour les bureaux de Bordeaux, en production depuis avril 2026. Java Spring Boot et PostgreSQL (agences, étages, postes, réservations par créneau), raccordés à l’interface Angular."
       },
       {
-        "title": "Chaîne de livraison de WeCollab",
+        "title": "Livraison de WeCollab",
         "text": "Hooks Lefthook, tests et analyse des dépendances (OWASP) en CI avec GitHub Actions, détection de secrets (Gitleaks) en hook et en CI, images dans Nexus et un registre Docker, déploiement via VPN et SSH, secrets dans Vault."
       },
       {
         "title": "Plateforme de développement interne",
-        "text": "J’ai écrit seul l’infrastructure as code sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), SSO Authentik, VPN Headscale, Vault et 8 documents techniques. Les services ont été choisis avec le lead tech."
+        "text": "Écriture, seul, de l’infrastructure as code de la plateforme sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), SSO Authentik, VPN Headscale, Vault, documentation technique (8 documents). Services choisis avec le lead tech."
       },
       {
         "title": "Site vitrine",
-        "text": "Refonte en Astro, à la place d’un WordPress, hébergé sur Cloudflare, avec le référencement."
+        "text": "Refonte du site vitrine en Astro, à la place d’un WordPress, hébergé sur Cloudflare, avec référencement."
       },
       {
-        "title": "Première année, septembre 2023 à octobre 2024",
-        "text": "Formation puis projets de bac à sable sur Kubernetes (Helm, ArgoCD), déploiement sur Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) et API Go GetUrlCloudRun."
+        "title": "Formation, septembre 2023 à octobre 2024",
+        "text": "Bacs à sable sur Kubernetes (Helm, ArgoCD), déploiement sur Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) et API Go GetUrlCloudRun."
       }
     ],
     "tags": [
