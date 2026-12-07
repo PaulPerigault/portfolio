@@ -22,10 +22,7 @@ Fait :
 - Page légale et registre finalisés (#158), sources dans `docs/compliance.md` ; fiches DPF de Cloudflare et Resend vérifiées par le propriétaire.
 - Mesure de Turnstile avec la clé de production (#166) ; envoi réel de bout en bout réussi depuis `/fr/` (2026-10-13).
 - Autorisation des rapports DMARC sur `paulperigault.fr` (TXT chez OVH).
-
-Reste :
-
-- **Portage des helpers PowerShell en Node** (#161) : lot 4 du chantier d'optimisation.
+- Helpers PowerShell portés en Node (#161, lot 4 du chantier d'optimisation).
 
 ## Infrastructure : suites possibles
 

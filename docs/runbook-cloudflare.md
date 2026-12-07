@@ -77,6 +77,8 @@ npm run infra:rulesets
 
 Reporter dans `infra/imports.tf` (par une PR, l'assistant peut la préparer) l'identifiant affiché sur la ligne `import` de `phase : http_request_dynamic_redirect` (zone `paulperigault.dev`), à la place de `RULESET_ID_A_RELEVER`. Si la sortie montre aussi un ruleset `http_ratelimit`, décommenter le bloc d'import de la limitation de débit avec son identifiant. Une phase `http_response_headers_transform` (_Transform Rule_ d'en-têtes) est abandonnée (`docs/infra.md` §3) : la signaler dans #181, elle sera supprimée par une PR (import, puis retrait).
 
+   Statut : exécuté (relevé du 2026-10-20). L'identifiant est dans `infra/imports.tf` ; la zone n'avait aucun ruleset `http_ratelimit`.
+
 3. Plan, puis apply :
 
 ```powershell
