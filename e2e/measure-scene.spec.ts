@@ -1,5 +1,5 @@
 import { test, type Page, type CDPSession } from '@playwright/test';
-import { HOST } from './helpers/milestones';
+import { BADGES, HOST, openScene, TOGGLE } from './helpers/milestones';
 
 /** Mesures de la scène 3D, opt-in : MEASURE_SCENE=1 PW_ALL_BROWSERS=1, une ligne JSON par mesure. */
 test.skip(process.env['MEASURE_SCENE'] !== '1', 'mesure opt-in');
@@ -47,10 +47,9 @@ async function run(page: Page, label: string, slow: boolean): Promise<void> {
   page.on('pageerror', (e) => problems.push(e.message));
   if (slow) await throttle(await page.context().newCDPSession(page));
   await page.goto('/fr/');
-  // ADR-0014 : plus de geste. La mesure part de l'arrivée sur la section (le défilement est le signe
-  // qui arme le déclencheur) et couvre silence de défilement, import, `.wasm` et première image.
+  await page.locator(TOGGLE).scrollIntoViewIfNeeded();
   const start = Date.now();
-  await page.locator('#certifications').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+  await openScene(page);
   const ready = await page
     .waitForFunction(
       (h) => document.querySelector(h)?.getAttribute('data-state') === 'enhanced',
@@ -59,8 +58,8 @@ async function run(page: Page, label: string, slow: boolean): Promise<void> {
     )
     .then(() => Date.now() - start)
     .catch(() => null);
-  const state = await page.locator(HOST).getAttribute('data-state');
-  const mode = await page.locator(HOST).getAttribute('data-mode');
+  const state = ready ? 'enhanced' : null;
+  const mode = ready ? await page.locator(HOST).getAttribute('data-mode') : null;
   const result = ready ? stats(await frames(page)) : null;
   process.stdout.write(
     `${JSON.stringify({ label, ready, state, mode, frame: result, problems })}\n`,
@@ -111,6 +110,6 @@ test('chromium x4 lente, repli : perte de contexte', async ({ page, browserName 
   });
   await page.waitForTimeout(6000);
   const canvases = await page.locator(`${HOST} canvas`).count();
-  const items = await page.locator(`${HOST} [data-pp-item]`).count();
+  const items = await page.locator(BADGES).count();
   process.stdout.write(`${JSON.stringify({ label: 'après perte', canvases, items })}\n`);
 });

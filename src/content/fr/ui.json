@@ -66,7 +66,11 @@
     "next": "Suivant",
     "steps": "Étapes du parcours",
     "progress": "Étape {current} sur {total}",
-    "panel": "Détail de la certification"
+    "panel": "Détail de la certification",
+    "open": "Voir le parcours 3D",
+    "close": "Fermer le parcours 3D",
+    "loading": "Chargement du parcours 3D…",
+    "unavailable": "Le parcours 3D n’a pas pu s’afficher sur cet appareil. Les badges et leurs liens restent disponibles ci-dessus."
   },
   "contact": {
     "title": "Contact",

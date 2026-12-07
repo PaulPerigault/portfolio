@@ -1,11 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
-import { certificationsOf, approach, HOST } from './helpers/milestones';
-
-interface LayoutShift {
-  value: number;
-  hadRecentInput: boolean;
-  sources: { node: Node | null }[];
-}
+import {
+  BADGES,
+  certificationsOf,
+  certificationUi,
+  HOST,
+  openScene,
+  SCENE_REQUEST,
+  TOGGLE,
+  watchRequests,
+} from './helpers/milestones';
 
 declare global {
   interface Window {
@@ -37,84 +40,66 @@ const problems = (page: Page): string[] => {
   return found;
 };
 
-/** Le haut de la section dans la page : la scène ne doit rien pousser au-dessus d'elle. */
-const sectionTop = (page: Page) =>
-  page.locator(HOST).evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
-
 for (const lang of ['fr', 'en'] as const) {
   const { items } = certificationsOf(lang);
   const [firstLabel = ''] = items.map((item) => item.name);
 
+  const ui = certificationUi(lang);
+
   test.describe(`scène 3D des certifications (${lang})`, () => {
-    test('démarre après approche : canvas, wasm, panneau, console et CSP propres', async ({
+    test('s’ouvre au clic : code et wasm demandés alors, console et CSP propres', async ({
       page,
     }) => {
       const found = problems(page);
-      const wasm = page.waitForResponse((response) => response.url().endsWith('.wasm'));
+      const requested = watchRequests(page);
       await page.goto(`/${lang}/`);
-      await approach(page);
+      expect(requested.filter((url) => SCENE_REQUEST.test(url))).toEqual([]);
+      const wasm = page.waitForResponse((response) => response.url().endsWith('.wasm'));
+      await openScene(page);
       expect((await wasm).headers()['content-type']).toBe('application/wasm');
       await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
       const box = await page.locator(CANVAS).boundingBox();
       expect(box?.width).toBeGreaterThan(0);
       expect(box?.height).toBeGreaterThan(0);
       await expect(page.locator(`${HOST} [data-pp-panel]`)).toContainText(firstLabel);
+      await expect(page.locator(BADGES)).toHaveCount(items.length);
       expect(found).toEqual([]);
       expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
     });
 
-    test('le sélecteur HTML change le panneau, le lien Credly s’y trouve', async ({ page }) => {
+    test('au clavier : ouvre, déplace le focus, ferme et le rend au bouton', async ({ page }) => {
       await page.goto(`/${lang}/`);
-      await approach(page);
+      const toggle = page.locator(TOGGLE);
+      const scene = page.locator('[data-certification-scene]');
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(toggle).toHaveText(ui['close'] ?? '');
+      await expect(scene).toBeFocused();
+      await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
+      await page.keyboard.press('Escape');
+      await expect(toggle).toBeFocused();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(toggle).toHaveText(ui['open'] ?? '');
+      await expect(scene).toBeHidden();
+      await expect(page.locator(CANVAS)).toHaveCount(0);
+      await page.keyboard.press('Enter');
+      await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
+      await toggle.click();
+      await expect(page.locator(HOST)).toHaveCount(0);
+      await expect(toggle).toBeFocused();
+    });
+
+    test('le sélecteur HTML change le panneau', async ({ page }) => {
+      await page.goto(`/${lang}/`);
+      await openScene(page);
       await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
       const panel = page.locator(`${HOST} [data-pp-panel]`);
       for (const item of items) {
         await page.locator(`${HOST} [data-pp-item="${item.id}"] button`).click();
         await expect(panel).toContainText(item.name);
-        if (item.verifyUrl)
-          await expect(panel.getByRole('link')).toHaveAttribute('href', item.verifyUrl);
-        else await expect(panel.getByRole('link')).toHaveCount(0);
       }
       await expect(page.locator(CANVAS)).toHaveAttribute('aria-hidden', 'true');
-    });
-
-    test('un lien d’ancre qui dépasse la section ne la charge pas, elle se charge au retour', async ({
-      page,
-    }) => {
-      await page.goto(`/${lang}/`);
-      await page.locator('#contact').evaluate((section) => section.scrollIntoView());
-      await page.waitForTimeout(800);
-      await expect(page.locator('#contact')).toBeInViewport();
-      await expect(page.locator(CANVAS)).toHaveCount(0);
-      await page.locator('#certifications').evaluate((section) => section.scrollIntoView());
-      await page.waitForTimeout(300);
-      await page.keyboard.press('Shift');
-      await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
-    });
-
-    test('la 3D ne déplace rien hors de la section : CLS nul, haut de la section inchangé', async ({
-      page,
-    }) => {
-      await page.goto(`/${lang}/`);
-      // La liste devient un repère d'étapes (ADR-0013) : on mesure ce qui bouge hors de la section.
-      await page.evaluate((host) => {
-        const w = window as unknown as { __cls: number };
-        w.__cls = 0;
-        const inside = (node: Node | null) =>
-          !!node && !!document.querySelector(host)?.contains(node);
-        new PerformanceObserver((list) => {
-          for (const e of list.getEntries() as unknown as LayoutShift[])
-            if (!e.hadRecentInput && !e.sources.every((source) => inside(source.node)))
-              w.__cls += e.value;
-        }).observe({ type: 'layout-shift', buffered: true });
-      }, HOST);
-      const before = await sectionTop(page);
-      await approach(page);
-      await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
-      expect(Math.round(await sectionTop(page))).toBe(Math.round(before));
-      expect(
-        await page.evaluate(() => (window as unknown as { __cls: number }).__cls),
-      ).toBeLessThan(0.01);
     });
   });
 }

@@ -37,7 +37,12 @@
       "code": "AIF-C01",
       "status": "achieved",
       "date": "2026-12-02",
-      "verifyUrl": "https://www.credly.com/badges/faeff38a-36c3-4589-b539-0cc7d9309e5d/public_url"
+      "verifyUrl": "https://www.credly.com/badges/faeff38a-36c3-4589-b539-0cc7d9309e5d/public_url",
+      "badge": {
+        "src": "/image/badges/aws-ai-practitioner.png",
+        "width": 600,
+        "height": 600
+      }
     }
   ]
 }

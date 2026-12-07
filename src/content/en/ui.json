@@ -66,7 +66,11 @@
     "next": "Next",
     "steps": "Path steps",
     "progress": "Step {current} of {total}",
-    "panel": "Certification details"
+    "panel": "Certification details",
+    "open": "View the 3D journey",
+    "close": "Close the 3D journey",
+    "loading": "Loading the 3D journey…",
+    "unavailable": "The 3D journey could not be displayed on this device. The badges and their links remain available above."
   },
   "contact": {
     "title": "Contact",
