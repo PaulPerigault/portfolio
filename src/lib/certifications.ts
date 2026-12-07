@@ -17,6 +17,13 @@ export interface Milestone {
 export const certificationLabel = (cert: Certification): string =>
   cert.code ? `${cert.name} (${cert.code})` : cert.name;
 
+/** Noms des certifications obtenues, de la plus récente à la plus ancienne. */
+export const achievedNames = (items: readonly Certification[]): string[] =>
+  certificationsInOrder(items)
+    .filter((cert) => cert.status === 'achieved')
+    .reverse()
+    .map((cert) => cert.name);
+
 /** Données du composant : même ordre et mêmes valeurs que la liste, le JSON-LD et le Markdown. */
 export const toMilestones = (items: readonly Certification[]): Milestone[] =>
   certificationsInOrder(items).map((cert) => ({

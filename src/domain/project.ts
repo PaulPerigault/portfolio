@@ -23,13 +23,29 @@ export const Project = Schema.Struct({
 });
 export type Project = typeof Project.Type;
 
-/** `featured` : dépôts lus sur GitHub au build ; `descriptions` : texte par langue qui remplace celui du dépôt. */
+/** Projet écrit à la main : travail d'école ou dépôt illisible par l'API GitHub. */
+const ProjectNote = Schema.Struct({
+  id: Schema.NonEmptyString,
+  title: Schema.NonEmptyString,
+  context: Schema.NonEmptyString,
+  description: Schema.NonEmptyString,
+});
+export type ProjectNote = typeof ProjectNote.Type;
+
+const Notes = Schema.optionalWith(Schema.Array(ProjectNote), { default: () => [] });
+
+/**
+ * `featured` : dépôts lus sur GitHub au build ; `descriptions` : texte par langue qui remplace
+ * celui du dépôt ; `school` et `personal` : projets décrits dans le contenu.
+ */
 export const ProjectsConfig = Schema.Struct({
   featured: Schema.Array(Schema.NonEmptyString),
   descriptions: Schema.optionalWith(
     Schema.Record({ key: Schema.NonEmptyString, value: Schema.NonEmptyString }),
     { default: () => ({}) },
   ),
+  school: Notes,
+  personal: Notes,
 });
 export type ProjectsConfig = typeof ProjectsConfig.Type;
 

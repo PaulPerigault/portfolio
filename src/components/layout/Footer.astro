@@ -11,6 +11,11 @@ interface Props {
 
 const t = useTranslations(Astro.props.lang);
 const year = new Date().getFullYear();
+const profiles = [
+  { href: SITE.githubUrl, text: 'GitHub' },
+  { href: SITE.linkedinUrl, text: 'LinkedIn' },
+  { href: SITE.designSystemUrl, text: t('footer.design_system') },
+];
 ---
 
 <footer class="border-line text-muted border-t py-8 text-sm">
@@ -18,13 +23,19 @@ const year = new Date().getFullYear();
     <p>
       © {year} {SITE.name}
     </p>
-    <ExternalLink
-      href={SITE.designSystemUrl}
-      newTabLabel={t('a11y.new_tab')}
-      class="hover:text-accent inline-flex min-h-(--pp-size-control-height) items-center"
-    >
-      {t('footer.design_system')}
-    </ExternalLink>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {profiles.map(({ href, text }) => (
+        <li>
+          <ExternalLink
+            href={href}
+            newTabLabel={t('a11y.new_tab')}
+            class="hover:text-accent inline-flex min-h-(--pp-size-control-height) items-center"
+          >
+            {text}
+          </ExternalLink>
+        </li>
+      ))}
+    </ul>
     <nav aria-label={t('footer.legal')} class="flex flex-wrap gap-x-6 gap-y-2">
       <a
         href={`/${Astro.props.lang}/legal/`}

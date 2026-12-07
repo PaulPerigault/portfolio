@@ -1,6 +1,42 @@
 {
-  "featured": ["GetUrlCloudRun", "design-system"],
+  "featured": ["design-system", "portfolio", "GetUrlCloudRun"],
   "descriptions": {
-    "design-system": "Design system de paulperigault.fr : jetons DTCG, CSS, composants Astro, garde-fous et CLI. Neuf paquets npm publiés sous le scope @paulperigault."
-  }
+    "design-system": "Neuf paquets npm @paulperigault (tokens, CSS Tailwind v4, composants Astro, Rust compilé en WebAssembly, serveur MCP), publiés par workflow avec attestation de provenance.",
+    "portfolio": "Ce site : Astro sur Cloudflare Pages, Cloudflare, GitHub et OVH décrits avec OpenTofu, CI avec Lighthouse et CodeQL.",
+    "GetUrlCloudRun": "API Go qui retourne les URLs des services Cloud Run, née d’un besoin en entreprise en 2024 et réécrite en novembre 2026."
+  },
+  "school": [
+    {
+      "id": "smartcampus",
+      "title": "SmartCampus AI",
+      "context": "Atelier AWS avec Capgemini, octobre 2026, équipe de six",
+      "description": "Plateforme de gestion de tickets d’incidents avec assistant RAG. J’avais le rôle OPS : infrastructure AWS serverless en OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), rôles CI par OIDC avec permission boundaries, déploiement GitOps vers dev, tests de fumée et de sécurité."
+    },
+    {
+      "id": "rsa-ct",
+      "title": "rsa-ct-analyzer",
+      "context": "Cryptographie appliquée, octobre à décembre 2025, binôme",
+      "description": "Recherche de clés RSA faibles dans les journaux Certificate Transparency par GCD par lots. J’ai fait environ la moitié du travail."
+    },
+    {
+      "id": "bigdata",
+      "title": "Marché de l’emploi en IA",
+      "context": "Big Data, 2026, équipe de cinq",
+      "description": "Chaîne HDFS, Hive, Spark et Jupyter. J’ai travaillé sur la pile Docker Compose, l’ETL, les requêtes, le tableau de bord et la CI."
+    },
+    {
+      "id": "appmedic",
+      "title": "appMedic",
+      "context": "Projet de fin de BUT 2, 2024",
+      "description": "Application web de signalement des médicaments en difficulté d’approvisionnement (Angular, Flask, Go, Docker, Cloud Build), hébergée sur Google Cloud. J’ai géré l’équipe et le site a été mis en ligne."
+    }
+  ],
+  "personal": [
+    {
+      "id": "homelab",
+      "title": "homelab-infra",
+      "context": "Conception, dépôt privé",
+      "description": "Plateforme GitOps locale (k3d, Cilium, ArgoCD, OpenTofu en plan seul, politiques Rego, service Go) et 39 décisions documentées. Aucun cluster ne tourne à ce jour."
+    }
+  ]
 }

@@ -1,0 +1,20 @@
+---
+import Heading from '@/components/ui/Heading.astro';
+import type { ProjectNote } from '@/domain/project';
+
+interface Props {
+  notes: readonly ProjectNote[];
+}
+
+const { notes } = Astro.props;
+---
+
+<ul class="divide-line flex flex-col divide-y">
+  {notes.map((note) => (
+    <li class="py-m first:pt-0 last:pb-0">
+      <Heading level={4}>{note.title}</Heading>
+      <p class="text-muted mt-3xs text-sm">{note.context}</p>
+      <p class="mt-xs max-w-measure">{note.description}</p>
+    </li>
+  ))}
+</ul>
