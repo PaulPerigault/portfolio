@@ -44,7 +44,4 @@ const t = useTranslations(lang);
   initLangSwitch();
   initThemeToggle();
   initMenu();
-  if (document.querySelector('[data-contact-form]')) {
-    void import('@/scripts/contact-form').then(({ initContactForm }) => initContactForm());
-  }
 </script>
