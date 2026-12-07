@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const EXPECTED = {
-  fr: { role: 'Alternant DevOps Cloud', description: /alternant DevOps Cloud chez WeVii/ },
-  en: { role: 'Cloud DevOps Apprentice', description: /cloud DevOps apprentice at WeVii/ },
+  fr: { role: 'Apprenti DevOps', description: /apprenti DevOps chez WeVii/ },
+  en: { role: 'DevOps Apprentice', description: /DevOps apprentice at WeVii/ },
 } as const;
 
 for (const [lang, expected] of Object.entries(EXPECTED)) {

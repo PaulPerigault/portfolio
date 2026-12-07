@@ -32,7 +32,20 @@ export const certificationsOf = (lang: TestLang): CertificationContent => {
 /** Étapes de la liste : les certifications, puis l'objectif. */
 export const stepCount = (content: CertificationContent): number => content.items.length + 1;
 
-/** Amène le haut de la section à l'écran : le défilement suffit, la scène n'attend plus de geste. */
-export const approach = async (page: Page): Promise<void> => {
-  await page.locator('#certifications').evaluate((section) => section.scrollIntoView());
+export const TOGGLE = '[data-certification-toggle]';
+export const BADGES = '[data-certification-list] > li';
+export const STATUS = '[data-certification-status]';
+export const SCENE_REQUEST = /\/_astro\/(milestones-3d\.|dist\.|pp_milestones)/;
+
+export const certificationUi = (lang: TestLang): Record<string, string> =>
+  loadContent<{ certifications: Record<string, string> }>(lang, 'ui').certifications;
+
+export const openScene = async (page: Page): Promise<void> => {
+  await page.locator(TOGGLE).click();
+};
+
+export const watchRequests = (page: Page): string[] => {
+  const requested: string[] = [];
+  page.on('request', (request) => requested.push(request.url()));
+  return requested;
 };

@@ -9,7 +9,7 @@ import { segmentsOf, wordsOf } from './shell-segments.mjs';
 
 // `gh` par son nom ou son chemin (`/opt/homebrew/bin/gh`, `C:\\…\\gh.exe`).
 const GH = /(?:^|[\\/])gh(?:\.exe)?$/i;
-const SHELL = /^(?:bash|sh|zsh|pwsh|powershell|cmd)(?:\.exe)?$/i;
+export const SHELL = /^(?:bash|sh|zsh|pwsh|powershell|cmd)(?:\.exe)?$/i;
 const ASSIGNMENT = /^(\w+)=(.*)$/;
 // Lanceurs qui exécutent la commande qui les suit (`env gh …`, `sudo gh …`), et `$` d'un `$(…)`.
 const LAUNCHERS = new Set(['env', 'command', 'exec', 'time', 'sudo', 'nohup', '$']);
@@ -17,6 +17,8 @@ const PR_URL = /github\.com\/([^/\s]+\/[^/\s]+)\/pull\/\d+/;
 // `-Ro/r`, `-R=o/r`, `--repo=o/r` : options de dépôt collées à leur valeur.
 const GLUED_REPO = /^(?:-R=?|--repo=)(.+)$/;
 const REPO_FLAGS = new Set(['-R', '--repo']);
+// `env -C dir gh …`, `sudo -D dir gh …` : la fusion reste vue, le changement de dossier est refusé.
+const CHDIR_FLAGS = new Set(['-C', '-D', '--chdir']);
 const VALUE_FLAGS = new Set([
   ...REPO_FLAGS,
   ...['-t', '--subject', '-b', '--body', '-F', '--body-file', '-A', '--author-email'],
@@ -30,7 +32,7 @@ const expandGlued = (tokens) =>
     return glued ? ['--repo', glued[1]] : [token];
   });
 
-const tokensOf = (segment) => expandGlued(wordsOf(segment));
+export const tokensOf = (segment) => expandGlued(wordsOf(segment));
 
 /**
  * Arguments d'une fusion, ou null si ce n'en est pas une. `--repo` peut précéder `pr` ou `merge`
@@ -53,11 +55,12 @@ const mergeArgs = (tokens) => {
  * Retire en tête les affectations et les lanceurs (`env`, `sudo`…). `GH_REPO=o/r gh …` change le
  * dépôt visé : il est renvoyé comme un `--repo` à placer devant les arguments.
  */
-const stripPrefix = (tokens) => {
+export const stripPrefix = (tokens) => {
   let ghRepo = [];
   for (let head = tokens[0]; head !== undefined; head = tokens[0]) {
+    if (CHDIR_FLAGS.has(head)) tokens.shift();
     const assignment = ASSIGNMENT.exec(head);
-    if (!assignment && !LAUNCHERS.has(head)) break;
+    if (!assignment && !LAUNCHERS.has(head) && !CHDIR_FLAGS.has(head)) break;
     if (assignment?.[1] === 'GH_REPO') ghRepo = ['--repo', assignment[2]];
     tokens.shift();
   }
@@ -65,7 +68,7 @@ const stripPrefix = (tokens) => {
 };
 
 /** Invocations de fusion d'une commande, réduites à leurs arguments (shells imbriqués compris). */
-const mergeInvocations = (command) =>
+export const mergeInvocations = (command) =>
   segmentsOf(command).flatMap((segment) => {
     const tokens = tokensOf(segment);
     const ghRepo = stripPrefix(tokens);

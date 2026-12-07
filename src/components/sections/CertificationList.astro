@@ -1,0 +1,51 @@
+---
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+import type { Certification } from '@/domain/certification';
+import type { Lang } from '@/domain/lang';
+import { certificationsInOrder } from '@/lib/chronology';
+import { formatCalendarDate } from '@/lib/format-date';
+import { useTranslations } from '@/lib/i18n';
+
+interface Props {
+  lang: Lang;
+  certifications: readonly Certification[];
+}
+
+const { lang, certifications } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul role="list" class="grid gap-6 sm:grid-cols-3" data-certification-list>
+  {certificationsInOrder(certifications).map((cert) => (
+    <li class="flex items-start gap-4 sm:flex-col">
+      {cert.badge && (
+        <span class="pp-milestones__medal pp-milestones__medal--large">
+          <img
+            class="pp-milestones__badge"
+            src={cert.badge.src}
+            alt=""
+            width={cert.badge.width}
+            height={cert.badge.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      )}
+      <div>
+        <p class="font-medium">
+          {cert.verifyUrl ? (
+            <ExternalLink href={cert.verifyUrl} newTabLabel={t('a11y.new_tab')}>
+              {cert.name}
+            </ExternalLink>
+          ) : (
+            cert.name
+          )}
+        </p>
+        <p class="text-muted">
+          {t(cert.status === 'achieved' ? 'certifications.achieved' : 'certifications.planned')}{' '}
+          {cert.date && <time datetime={cert.date}>{formatCalendarDate(cert.date, lang)}</time>}
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>

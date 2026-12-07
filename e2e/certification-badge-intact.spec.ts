@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { approach, certificationsOf, HOST } from './helpers/milestones';
+import { certificationsOf, HOST, openScene } from './helpers/milestones';
 
 /** Contrat ADR-0014 : le badge est l'image de l'émetteur, de face, posée par translation et échelle. */
 interface Measure {
@@ -74,7 +74,7 @@ for (const lang of ['fr', 'en'] as const) {
       page,
     }) => {
       await page.goto(`/${lang}/`);
-      await approach(page);
+      await openScene(page);
       await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
       await expect(page.locator(SPRITES)).toHaveAttribute('aria-hidden', 'true');
       for (const item of achieved) {

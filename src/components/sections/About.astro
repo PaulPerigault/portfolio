@@ -1,21 +1,29 @@
 ---
 import DescriptionList from '@/components/ui/DescriptionList.astro';
 import Section from '@/components/ui/Section.astro';
+import type { Certification } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
+import { achievedNames } from '@/lib/certifications';
 import { useTranslations } from '@/lib/i18n';
+import { SEPARATOR } from '@/lib/typography';
 
 interface Props {
   lang: Lang;
+  certifications: readonly Certification[];
 }
 
-const t = useTranslations(Astro.props.lang);
+const { lang, certifications } = Astro.props;
+const t = useTranslations(lang);
+const items = [
+  { term: t('certifications.title'), description: achievedNames(certifications).join(SEPARATOR) },
+  { term: t('about.location_label'), description: t('about.location') },
+  { term: t('about.english_label'), description: t('about.english') },
+];
 ---
 
 <Section id="about" title={t('about.title')}>
   <p class="max-w-measure text-base">{t('about.body')}</p>
   <div class="mt-8">
-    <DescriptionList
-      items={[{ term: t('about.location_label'), description: t('about.location') }]}
-    />
+    <DescriptionList items={items} />
   </div>
 </Section>

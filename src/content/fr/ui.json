@@ -1,11 +1,11 @@
 {
   "seo": {
-    "title": "Paul Perigault | Alternant DevOps Cloud, ESIEA Paris",
-    "description": "Paul Perigault, alternant DevOps Cloud chez WeVii, étudiant ingénieur (Software Engineering) à l’ESIEA Paris. CI/CD, Terraform, Kubernetes, ArgoCD, AWS, GCP."
+    "title": "Paul Perigault | Apprenti DevOps, élève-ingénieur ESIEA",
+    "description": "Paul Perigault, apprenti DevOps chez WeVii et élève-ingénieur à l’ESIEA Paris. WeCollab, infrastructure as code, certifications AWS et Google Cloud."
   },
   "nav": {
     "about": "À propos",
-    "skills": "Stack technique",
+    "skills": "Compétences",
     "experience": "Expériences",
     "formation": "Formation",
     "projects": "Projets",
@@ -18,22 +18,24 @@
     "lang_switch": "Changer de langue"
   },
   "hero": {
-    "role": "Alternant DevOps Cloud",
-    "school": "ESIEA Paris (majeure Software Engineering) · WeVii",
-    "cta_cv": "Télécharger le CV",
+    "role": "Apprenti DevOps",
+    "school": "Élève-ingénieur ESIEA Paris · WeVii",
+    "cta_cv": "Télécharger mon CV (PDF)",
     "cta_contact": "Me contacter",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
-    "summary": "Je suis Paul Perigault, alternant DevOps Cloud chez WeVii et étudiant en cycle ingénieur à l’ESIEA Paris, majeure Software Engineering. Je développe des applications RH en Java et Angular, je fais de la R&D multicloud en Go et je travaille sur les pipelines CI/CD et les déploiements AWS et GCP."
+    "summary": "Je suis Paul Perigault, apprenti DevOps chez WeVii depuis septembre 2023 et élève-ingénieur à l’ESIEA Paris (diplôme prévu en 2027). J’ai développé le back de WeCollab, une application interne aujourd’hui en production, et écrit l’infrastructure as code de la plateforme de développement de l’entreprise."
   },
   "about": {
     "title": "À propos",
-    "body": "En alternance chez WeVii depuis septembre 2023, en parallèle du cycle ingénieur à l’ESIEA Paris. Je n’interviens pas encore en école et je souhaite le faire.",
-    "location": "Paris, France",
-    "location_label": "Lieu"
+    "body": "Je cherche un CDI en Île-de-France, en DevOps ou en architecture cloud. Disponible en septembre 2027.",
+    "location": "Paris, Île-de-France",
+    "location_label": "Lieu",
+    "english_label": "Anglais",
+    "english": "B2"
   },
   "skills": {
-    "title": "Stack technique"
+    "title": "Compétences"
   },
   "experience": {
     "title": "Expériences",
@@ -48,26 +50,31 @@
     "view_site": "Site du projet",
     "updated": "Mis à jour",
     "fetched_at": "Données GitHub de",
-    "empty": "Aucun projet à afficher."
+    "empty": "Aucun projet à afficher.",
+    "school_title": "Projets d’école",
+    "personal_title": "Projets personnels",
+    "personal_intro": "Projets personnels. Plusieurs sont conçus et pilotés avec Claude Code et Kiro."
   },
   "certifications": {
     "title": "Certifications",
     "path_label": "Parcours de certifications",
     "achieved": "Obtenue",
     "planned": "Planifiée",
-    "goal": "Objectif",
-    "verify": "Vérifier sur Credly",
+    "goal": "Cap à terme",
     "skip": "Passer cette section",
     "previous": "Précédent",
     "next": "Suivant",
     "steps": "Étapes du parcours",
     "progress": "Étape {current} sur {total}",
     "panel": "Détail de la certification",
-    "expires": "Expire"
+    "open": "Voir le parcours 3D",
+    "close": "Fermer le parcours 3D",
+    "loading": "Chargement du parcours 3D…",
+    "unavailable": "Le parcours 3D n’a pas pu s’afficher sur cet appareil. Les badges et leurs liens restent disponibles ci-dessus."
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Je souhaite intervenir en école.",
+    "subtitle": "Pour un CDI à partir de septembre 2027 ou une question sur un projet, écrivez-moi.",
     "email_label": "E-mail",
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
@@ -91,7 +98,10 @@
       "challenge": "La vérification anti-robot n’a pas abouti. Patientez quelques secondes puis renvoyez le message.",
       "rate_limited": "Trop d’envois en peu de temps. Patientez une minute avant de renvoyer le message.",
       "unavailable": "L’envoi n’a pas fonctionné. Vous pouvez m’écrire directement à {email}."
-    }
+    },
+    "schools_title": "Écoles d’ingénieurs",
+    "schools_body": "Je souhaite aussi, à terme, intervenir en école d’ingénieurs.",
+    "schools_cv": "CV pour les écoles (PDF)"
   },
   "theme": {
     "light": "Clair",

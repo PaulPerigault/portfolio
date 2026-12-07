@@ -10,12 +10,18 @@ export interface Milestone {
   date?: string;
   code?: string;
   badge?: NonNullable<Certification['badge']>;
-  href?: string;
 }
 
 /** Libellé écrit en toutes lettres : le nom de la certification suivi de son code d'examen. */
 export const certificationLabel = (cert: Certification): string =>
   cert.code ? `${cert.name} (${cert.code})` : cert.name;
+
+/** Noms des certifications obtenues, de la plus récente à la plus ancienne. */
+export const achievedNames = (items: readonly Certification[]): string[] =>
+  certificationsInOrder(items)
+    .filter((cert) => cert.status === 'achieved')
+    .reverse()
+    .map((cert) => cert.name);
 
 /** Données du composant : même ordre et mêmes valeurs que la liste, le JSON-LD et le Markdown. */
 export const toMilestones = (items: readonly Certification[]): Milestone[] =>
@@ -27,5 +33,4 @@ export const toMilestones = (items: readonly Certification[]): Milestone[] =>
     ...(cert.date ? { date: cert.date } : {}),
     ...(cert.code ? { code: cert.code } : {}),
     ...(cert.badge ? { badge: cert.badge } : {}),
-    ...(cert.verifyUrl ? { href: cert.verifyUrl } : {}),
   }));

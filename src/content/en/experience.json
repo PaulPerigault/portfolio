@@ -2,31 +2,42 @@
   {
     "id": "wevii",
     "company": "WeVii",
-    "role": "Cloud DevOps Apprentice",
+    "role": "DevOps Apprentice",
     "location": "Bordeaux (remote)",
     "dateStart": "2023-09",
     "dateEnd": null,
-    "description": "Development of HR applications in Java and Angular, multicloud R&D in Golang. CI/CD pipelines, AWS/GCP cloud infrastructure with Terraform and Kubernetes. GitOps deployments with ArgoCD, secrets with Vault and SOPS, monitoring with Prometheus and Grafana.",
-    "tags": ["Go", "Angular", "Java", "Kubernetes", "Terraform", "AWS", "GCP", "ArgoCD"]
-  },
-  {
-    "id": "42",
-    "company": "École 42",
-    "role": "Piscine: intensive bootcamp",
-    "location": "Paris",
-    "dateStart": "2022-08",
-    "dateEnd": "2022-08",
-    "description": "Immersive 4-week programme: algorithms, C, unsupervised peer learning.",
-    "tags": ["C", "Algorithms", "Peer learning", "Shell"]
-  },
-  {
-    "id": "patounes",
-    "company": "Les Patounes de Bezons",
-    "role": "Volunteer",
-    "location": "Bezons",
-    "dateStart": "2022-01",
-    "dateEnd": "2022-12",
-    "description": "Managing the reception and well-being of abandoned animals.",
-    "tags": ["Volunteering"]
+    "description": "Remote apprenticeship for the Bordeaux office: 2 days a week at the company at first, then 2 weeks at the company and 2 weeks at school since September 2024.",
+    "highlights": [
+      {
+        "title": "WeCollab",
+        "text": "Built the back end and database of WeCollab, an internal desk-booking application for the Bordeaux offices, in production since April 2026. Java Spring Boot and PostgreSQL (agencies, floors, desks, time-slot bookings), connected to the Angular interface."
+      },
+      {
+        "title": "WeCollab delivery pipeline",
+        "text": "Set up the pipeline: Lefthook hooks, tests and dependency analysis (OWASP) in CI with GitHub Actions, secret detection (Gitleaks) in hooks and in CI, images in Nexus and a Docker registry, deployment over VPN and SSH, secrets in Vault."
+      },
+      {
+        "title": "Internal development platform",
+        "text": "Wrote, on my own, the infrastructure as code of the platform, on three self-hosted servers: Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), Authentik SSO, Headscale VPN, Vault, technical documentation (8 documents). Chose the services with the tech lead."
+      },
+      {
+        "title": "Company website",
+        "text": "Rebuilt the company website in Astro to replace a WordPress site, hosted on Cloudflare, with search optimisation."
+      },
+      {
+        "title": "Training, September 2023 to October 2024",
+        "text": "Sandbox projects on Kubernetes (Helm, ArgoCD), deployment on Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) and a Go API, GetUrlCloudRun."
+      }
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "Terraform",
+      "Vault",
+      "Astro"
+    ]
   }
 ]

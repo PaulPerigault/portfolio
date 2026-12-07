@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { fillValid, mockTurnstile, mockWorker } from './helpers/contact';
 
+import { HOST, openScene, STATUS } from './helpers/milestones';
+
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const VIEWPORTS = {
   desktop: { width: 1280, height: 800 },
@@ -86,4 +88,18 @@ test.describe('accessibilité des états interactifs', () => {
     await page.goto('/fr/#certifications');
     expect(await audit(page)).toEqual([]);
   });
+
+  for (const [state, failing] of [
+    ['ouverte', false],
+    ['en échec', true],
+  ] as const) {
+    test(`scène des certifications ${state}`, async ({ page }) => {
+      if (failing) await page.route('**/*.wasm', (route) => route.abort());
+      await page.goto('/fr/');
+      await openScene(page);
+      if (failing) await expect(page.locator(STATUS)).not.toBeEmpty();
+      else await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
+      expect(await audit(page)).toEqual([]);
+    });
+  }
 });

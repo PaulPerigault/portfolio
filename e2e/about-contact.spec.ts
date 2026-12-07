@@ -11,14 +11,15 @@ for (const lang of ['fr', 'en'] as const) {
       await page.goto(`/${lang}/`);
     });
 
-    test('À propos : repère nommé, faits clés et lieu', async ({ page }) => {
+    test('À propos : objectif, certifications, lieu et langue', async ({ page }) => {
       const about = page.getByRole('region', { name: COPY[lang].about });
       await expect(about).toBeVisible();
-      await expect(about).toContainText('ESIEA Paris');
-      await expect(about).toContainText('WeVii');
-      await expect(about).toContainText(lang === 'fr' ? 'septembre 2023' : 'September 2023');
+      await expect(about).toContainText('AWS Certified AI Practitioner');
+      await expect(about).toContainText('Google Cloud Digital Leader');
+      await expect(about).toContainText(lang === 'fr' ? 'Anglais' : 'English: B2');
+      await expect(about).toContainText(lang === 'fr' ? 'septembre 2027' : 'September 2027');
       await expect(about.getByText(COPY[lang].place)).toBeVisible();
-      await expect(about).toContainText('Paris, France');
+      await expect(about).toContainText('Paris, Île-de-France');
     });
 
     test('Contact : e-mail, LinkedIn et GitHub avec annonce du nouvel onglet', async ({ page }) => {

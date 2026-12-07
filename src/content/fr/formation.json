@@ -3,18 +3,27 @@
     "id": "esiea",
     "school": "ESIEA Paris",
     "degree": "Cycle ingénieur",
-    "speciality": "Majeure Software Engineering",
+    "speciality": "Majeure Software Engineering, mineure RGPD",
     "dateStart": "2024-09",
     "dateEnd": "2027-08",
-    "description": "Cycle ingénieur en informatique, majeure Software Engineering."
+    "description": "En alternance, diplôme prévu en 2027. Mineure RGPD en novembre 2026."
+  },
+  {
+    "id": "wrexham",
+    "school": "Wrexham University",
+    "degree": "Mobilité académique",
+    "speciality": "Pays de Galles",
+    "dateStart": "2025-05",
+    "dateEnd": "2025-07",
+    "description": "Cours en anglais, développement en C, gestion de projet."
   },
   {
     "id": "iut",
     "school": "IUT Paris Rives de Seine",
-    "degree": "DUT Informatique",
+    "degree": "BUT Informatique (DUT)",
     "speciality": "Déploiement d’applications communicantes et sécurisées",
     "dateStart": "2022-09",
     "dateEnd": "2024-06",
-    "description": "Deux années du cursus BUT Informatique, en alternance : développement web, bases de données, réseau, gestion de projets."
+    "description": "Deux années en alternance, validées par le DUT."
   }
 ]

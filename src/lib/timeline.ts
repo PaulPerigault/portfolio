@@ -1,4 +1,4 @@
-import type { Experience } from '@/domain/experience';
+import type { Experience, Highlight } from '@/domain/experience';
 import type { Formation } from '@/domain/formation';
 import type { Lang } from '@/domain/lang';
 import { newestFirst } from './chronology';
@@ -13,6 +13,7 @@ export interface TimelineEntryData {
   readonly period: string;
   readonly dateTime: string;
   readonly description: string;
+  readonly highlights: readonly Highlight[];
   readonly tags: readonly string[];
 }
 
@@ -28,6 +29,7 @@ export const experienceEntries = (
     period: formatPeriod(item.dateStart, item.dateEnd, lang, presentLabel),
     dateTime: item.dateStart,
     description: item.description,
+    highlights: item.highlights,
     tags: item.tags,
   }));
 
@@ -43,5 +45,6 @@ export const formationEntries = (
     period: formatPeriod(item.dateStart, item.dateEnd, lang, presentLabel),
     dateTime: item.dateStart,
     description: item.description,
+    highlights: [],
     tags: [],
   }));

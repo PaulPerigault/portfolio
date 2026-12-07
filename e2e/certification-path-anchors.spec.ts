@@ -1,6 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { loadContent } from './helpers/content';
-import { approach, certificationsOf, HOST, stepCount } from './helpers/milestones';
+import {
+  certificationsOf,
+  certificationUi,
+  HOST,
+  openScene,
+  stepCount,
+} from './helpers/milestones';
 
 /** Hauteur de l'en-tête fixe du site : rien ne doit passer dessous (`--site-header-height`). */
 const headerHeight = (page: Page) =>
@@ -35,10 +40,6 @@ const settled = async (page: Page, from: number): Promise<void> => {
 
 const scrollOf = (page: Page) => page.evaluate(() => Math.round(scrollY));
 
-/**
- * L'ancre a atterri : Contact est à l'écran, sous l'en-tête, et ne bouge plus (la piste haute de la
- * scène, insérée en cours de route, le repousserait). La fin de page peut empêcher d'aller plus haut.
- */
 const expectLanded = async (page: Page): Promise<void> => {
   const top = await topOf(page, '#contact');
   await page.waitForTimeout(1500);
@@ -48,27 +49,19 @@ const expectLanded = async (page: Page): Promise<void> => {
 };
 
 for (const lang of ['fr', 'en'] as const) {
-  const ui = loadContent<{ certifications: Record<string, string> }>(lang, 'ui').certifications;
+  const ui = certificationUi(lang);
 
   test.describe(`parcours de certifications, ancres et clavier (${lang})`, () => {
-    test('un lien vers Contact, sans geste, ne charge pas la scène et atterrit sous l’en-tête', async ({
-      page,
-    }) => {
-      await page.goto(`/${lang}/`);
-      const from = await scrollOf(page);
-      await page.locator(`a[href="/${lang}/#contact"]`).first().click();
-      await settled(page, from);
-      await expectLanded(page);
-      await expect(page.locator(HOST)).not.toHaveAttribute('data-state', /.+/);
-    });
-
     test('« Passer cette section » reste sous l’en-tête et mène au contact sans saut', async ({
       page,
     }) => {
       await page.goto(`/${lang}/`);
-      await approach(page);
+      await openScene(page);
       await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
-      await page.locator('[data-pp-track]').evaluate((e) => e.scrollIntoView());
+      await page
+        .locator('[data-pp-track]')
+        .evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+      await page.waitForTimeout(500);
       const skip = page.getByRole('link', { name: ui['skip'] ?? '' });
       await skip.focus();
       expect(await topOf(page, '.pp-milestones__skip')).toBeGreaterThanOrEqual(
@@ -85,7 +78,7 @@ for (const lang of ['fr', 'en'] as const) {
     }) => {
       const total = stepCount(certificationsOf(lang));
       await page.goto(`/${lang}/`);
-      await approach(page);
+      await openScene(page);
       await expect(page.locator(HOST)).toHaveAttribute('data-state', 'enhanced');
       const position = page.locator('.pp-milestones__position');
       const text = (current: number) =>

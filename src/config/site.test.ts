@@ -11,7 +11,14 @@ const ALLOWED = [/src\/config\/site\.ts$/, /\.test\.ts$/, /src\/test\//];
 
 describe('SITE', () => {
   it('ne contient que des URLs https valides et un e-mail bien formé', () => {
-    for (const url of [SITE.domain, SITE.githubUrl, SITE.linkedinUrl, SITE.cvUrl]) {
+    for (const url of [
+      SITE.domain,
+      SITE.githubUrl,
+      SITE.linkedinUrl,
+      SITE.cv.fr,
+      SITE.cv.en,
+      SITE.cv.school,
+    ]) {
       expect(new URL(url).protocol).toBe('https:');
     }
     expect(SITE.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/);

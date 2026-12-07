@@ -3,7 +3,7 @@ import type { CertificationPath } from '@/domain/certification';
 import type { Experience } from '@/domain/experience';
 import type { Formation } from '@/domain/formation';
 import type { Lang } from '@/domain/lang';
-import type { ProjectsSnapshot } from '@/domain/project';
+import type { ProjectsConfig, ProjectsSnapshot } from '@/domain/project';
 import type { SkillCategory } from '@/domain/skill';
 import { certificationsInOrder } from './chronology';
 import { useTranslations } from './i18n';
@@ -12,6 +12,7 @@ import {
   certificationLine,
   colon,
   entryLines,
+  noteLine,
   projectLine,
   section,
   type T,
@@ -24,6 +25,7 @@ export interface ProfileData {
   readonly experience: readonly Experience[];
   readonly formation: readonly Formation[];
   readonly certifications: CertificationPath;
+  readonly projectsConfig: ProjectsConfig;
   readonly projects: ProjectsSnapshot;
 }
 
@@ -51,12 +53,33 @@ const historySections = (data: ProfileData, t: T): string[] => {
   ];
 };
 
+const aboutSection = (lang: Lang, t: T): string => {
+  const facts = [
+    `- ${t('about.location_label')}${colon(lang)} ${t('about.location')}`,
+    `- ${t('about.english_label')}${colon(lang)} ${t('about.english')}`,
+  ].join('\n');
+  return section(t('about.title'), [t('about.body'), facts], BLOCK);
+};
+
+/** Projets d'école, puis dépôts GitHub, puis le cadre des projets personnels et ses notes. */
+const projectSections = ({ lang, projects, projectsConfig }: ProfileData, t: T): string[] => [
+  section(
+    t('projects.school_title'),
+    projectsConfig.school.map((note) => noteLine(note, lang)),
+  ),
+  section(t('projects.personal_title'), [
+    t('projects.personal_intro'),
+    ...projectsConfig.personal.map((note) => noteLine(note, lang)),
+  ]),
+  section(t('projects.title'), projects.projects.map(projectLine)),
+];
+
 const contactSection = (lang: Lang, t: T): string =>
   section(t('contact.title'), [
     `- ${t('contact.email_label')}${colon(lang)} ${SITE.email}`,
     `- GitHub${colon(lang)} ${SITE.githubUrl}`,
     `- LinkedIn${colon(lang)} ${SITE.linkedinUrl}`,
-    `- ${t('geo.cv')}${colon(lang)} ${SITE.cvUrl}`,
+    `- ${t('geo.cv')}${colon(lang)} ${SITE.cv[lang]}`,
   ]);
 
 /** Profil complet en Markdown pour une langue : source des fichiers .md et llms-full.txt. */
@@ -67,13 +90,13 @@ export const profileMarkdown = (data: ProfileData): string => {
     `# ${SITE.name} | ${t('hero.role')}`,
     `> ${t('hero.summary')}`,
     `${t('hero.school')}. ${SITE.domain}/${lang}/`,
-    section(t('about.title'), [t('about.body')]),
+    aboutSection(lang, t),
     section(
       t('skills.title'),
       data.skills.map((c) => `- **${c.category}**${colon(lang)} ${c.items.join(', ')}`),
     ),
     ...historySections(data, t),
-    section(t('projects.title'), data.projects.projects.map(projectLine)),
+    ...projectSections(data, t),
     contactSection(lang, t),
   ]
     .filter(Boolean)
