@@ -20,7 +20,7 @@
   "hero": {
     "role": "DevOps Apprentice",
     "school": "Engineering student at ESIEA Paris · WeVii",
-    "cta_cv": "Download CV",
+    "cta_cv": "Download my CV (PDF)",
     "cta_contact": "Get in touch",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
@@ -98,7 +98,8 @@
       "unavailable": "Sending failed. You can write to me directly at {email}."
     },
     "schools_title": "Engineering schools",
-    "schools_body": "In the longer term, I would also like to teach sessions at engineering schools."
+    "schools_body": "In the longer term, I would also like to teach sessions at engineering schools.",
+    "schools_cv": "CV for schools (PDF, in French)"
   },
   "theme": {
     "light": "Light",

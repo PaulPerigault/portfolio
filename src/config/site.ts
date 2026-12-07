@@ -2,7 +2,8 @@
 const GITHUB_USER = 'PaulPerigault';
 const DOMAIN = 'https://paulperigault.fr';
 const DESIGN_SYSTEM_URL = 'https://design.paulperigault.dev/';
-const CV_PATH = '/cv-paul-perigault.pdf';
+/** Release `latest` du dépôt `cv-latex` : adresses stables, aucun PDF dans ce dépôt. */
+const CV_BASE = `https://github.com/${GITHUB_USER}/cv-latex/releases/download/latest`;
 
 export const SITE = {
   name: 'Paul Perigault',
@@ -22,9 +23,12 @@ export const SITE = {
   projectSites: { 'design-system': DESIGN_SYSTEM_URL } as Readonly<Record<string, string>>,
   githubUrl: `https://github.com/${GITHUB_USER}`,
   linkedinUrl: 'https://www.linkedin.com/in/paul-perigault',
-  /** CV servi par le site (copié au build par `scripts/fetch-cv.mjs`). */
-  cvPath: CV_PATH,
-  cvUrl: `${DOMAIN}${CV_PATH}`,
+  /** CV par langue du site, et CV de la rubrique écoles. */
+  cv: {
+    fr: `${CV_BASE}/cv-entreprise.pdf`,
+    en: `${CV_BASE}/cv-en.pdf`,
+    school: `${CV_BASE}/cv-ecole.pdf`,
+  },
   /** Worker du formulaire de contact (`worker/`), appelé par `fetch` depuis le navigateur. */
   contactEndpoint: 'https://contact.paulperigault.dev/',
   /** Origine de Turnstile : script, iframe et connexions du widget anti-robot (CSP). */

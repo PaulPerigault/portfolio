@@ -20,7 +20,7 @@
   "hero": {
     "role": "Apprenti DevOps",
     "school": "Élève-ingénieur ESIEA Paris · WeVii",
-    "cta_cv": "Télécharger le CV",
+    "cta_cv": "Télécharger mon CV (PDF)",
     "cta_contact": "Me contacter",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
@@ -98,7 +98,8 @@
       "unavailable": "L’envoi n’a pas fonctionné. Vous pouvez m’écrire directement à {email}."
     },
     "schools_title": "Écoles d’ingénieurs",
-    "schools_body": "Je souhaite aussi, à terme, intervenir en école d’ingénieurs."
+    "schools_body": "Je souhaite aussi, à terme, intervenir en école d’ingénieurs.",
+    "schools_cv": "CV pour les écoles (PDF)"
   },
   "theme": {
     "light": "Clair",
