@@ -2,15 +2,15 @@
   "featured": ["design-system", "portfolio", "GetUrlCloudRun"],
   "descriptions": {
     "design-system": "Nine npm packages under @paulperigault (tokens, Tailwind v4 CSS, Astro components, Rust compiled to WebAssembly, MCP server), published by a workflow with provenance attestation.",
-    "portfolio": "This website: Astro on Cloudflare Pages, with Cloudflare, GitHub and OVH described in OpenTofu, and CI running Lighthouse and CodeQL.",
+    "portfolio": "This website: Astro on Cloudflare Pages; Cloudflare, GitHub and OVH described with OpenTofu; CI with Lighthouse and CodeQL.",
     "GetUrlCloudRun": "Go API that returns the URLs of Cloud Run services, born from a need at work in 2024 and rewritten in November 2026."
   },
   "school": [
     {
       "id": "smartcampus",
       "title": "SmartCampus AI",
-      "context": "AWS workshop with Capgemini, October 2026, team of six",
-      "description": "Incident ticket platform with a RAG assistant. I had the OPS role: serverless AWS infrastructure in OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), OIDC CI roles with permission boundaries, GitOps deployment to dev, smoke and security tests."
+      "context": "AWS workshop with Capgemini, team of six, October 2026",
+      "description": "Incident ticket management platform with a RAG assistant. OPS role: built the serverless AWS infrastructure in OpenTofu (Cognito, API Gateway, Lambda, DynamoDB, CloudFront, WAF, KMS, Bedrock), set up CI roles through OIDC with permission boundaries, GitOps deployment to dev, and smoke and security tests with Hurl."
     },
     {
       "id": "rsa-ct",
@@ -27,8 +27,8 @@
     {
       "id": "appmedic",
       "title": "appMedic",
-      "context": "Final project of the second BUT year, 2024",
-      "description": "Web application reporting medicines with supply shortages (Angular, Flask, Go, Docker, Cloud Build), hosted on Google Cloud. I managed the team and the site went live."
+      "context": "Final project of the 2nd year at the IUT, 2024",
+      "description": "Web application reporting medicines in short supply (Angular, Flask, Go, Docker, Cloud Build), hosted on Google Cloud. Managed the team, and the site went live."
     }
   ],
   "personal": [

@@ -41,7 +41,7 @@
     "items": ["Lefthook", "Gitleaks", "OWASP Dependency-Check", "Playwright", "Hurl"]
   },
   {
-    "category": "Basic knowledge",
+    "category": "Basics",
     "level": "notions",
     "items": ["Rust", "Ansible", "Nmap", "Wireshark", "Metasploit"]
   }
