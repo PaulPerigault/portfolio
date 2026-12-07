@@ -15,7 +15,8 @@ export const SITE = {
   /** Ville affichée par le site et reprise par le JSON-LD, sans adresse. */
   address: { locality: 'Paris', region: 'Île-de-France', country: 'FR' },
   schools: ['ESIEA Paris', 'IUT Paris Rives de Seine'],
-  ogImagePath: '/image/og-cover.png',
+  /** Carte de partage par langue (`scripts/generate-og-image.mjs`). */
+  ogImagePaths: { fr: '/image/og-cover.png', en: '/image/og-cover-en.png' },
   githubApiUrl: 'https://api.github.com',
   /** Documentation du design system utilisé par le site (lien réciproque contrôlé de son côté). */
   designSystemUrl: DESIGN_SYSTEM_URL,

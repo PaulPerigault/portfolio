@@ -89,7 +89,7 @@ test.describe('robots et fichiers pour les IA', () => {
     test(`la page ${lang} annonce sa version Markdown`, async ({ page, request }) => {
       await page.goto(`/${lang}/`);
       const alternate = page.locator('link[rel="alternate"][type="text/markdown"]');
-      await expect(alternate).toHaveAttribute('href', `/${lang}/index.md`);
+      await expect(alternate).toHaveAttribute('href', `${ORIGIN}/${lang}/index.md`);
       expect((await request.get(`/${lang}/index.md`)).status()).toBe(200);
     });
 

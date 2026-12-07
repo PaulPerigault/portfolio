@@ -19,6 +19,7 @@ import { turnstileSiteKey } from '@/lib/contact-form';
 import { absoluteUrl } from '@/lib/seo';
 import { allowWasm } from '@/lib/wasm-csp';
 import { getSiteData } from '@/services/site-data';
+import { lastmodFor } from '../../../scripts/lib/sitemap-lastmod.mjs';
 
 export const getStaticPaths = (() =>
   LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
@@ -46,6 +47,7 @@ const jsonLd = buildJsonLd({
     .flatMap((category) => category.items),
   certifications: portfolio.certifications.items,
   projectNames: projects.projects.map((project) => project.name),
+  dateModified: lastmodFor(Astro.url.pathname),
 });
 ---
 

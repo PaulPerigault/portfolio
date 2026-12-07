@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { alternates, canonicalUrl, pathForLang, socialTags, verificationTags } from './seo';
 
-const input = { lang: 'en', path: '/en/', title: 'T', description: 'D' } as const;
+const input = { lang: 'en', path: '/en/', title: 'T', description: 'D', imageAlt: 'A' } as const;
 
 describe('seo', () => {
   it('construit le canonical à partir du domaine fixe', () => {
@@ -34,7 +34,8 @@ describe('seo', () => {
     expect(property['og:locale']).toBe('en_US');
     expect(property['og:locale:alternate']).toBe('fr_FR');
     expect(property['og:url']).toBe('https://paulperigault.fr/en/');
-    expect(property['og:image']).toBe('https://paulperigault.fr/image/og-cover.png');
+    expect(property['og:image']).toBe('https://paulperigault.fr/image/og-cover-en.png');
+    expect(property['og:image:alt']).toBe('A');
     expect(property['og:image:width']).toBe('1200');
     expect(name['twitter:card']).toBe('summary_large_image');
     expect(name['twitter:title']).toBe(property['og:title']);

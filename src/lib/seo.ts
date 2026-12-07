@@ -11,6 +11,8 @@ export interface SeoInput {
   path: string;
   title: string;
   description: string;
+  /** Texte de remplacement de la carte de partage. */
+  imageAlt: string;
 }
 
 export interface Alternate {
@@ -34,8 +36,9 @@ export const alternates = (path: string, lang: Lang): Alternate[] => [
 ];
 
 /** Balises Open Graph et Twitter (nom → contenu), toutes dérivées de la même entrée. */
-export const socialTags = ({ lang, path, title, description }: SeoInput) => {
+export const socialTags = ({ lang, path, title, description, imageAlt }: SeoInput) => {
   const other = LANGS.find((code) => code !== lang) as Lang;
+  const image = absoluteUrl(SITE.ogImagePaths[lang]);
   return {
     property: {
       'og:type': 'website',
@@ -45,16 +48,16 @@ export const socialTags = ({ lang, path, title, description }: SeoInput) => {
       'og:title': title,
       'og:description': description,
       'og:url': absoluteUrl(path),
-      'og:image': absoluteUrl(SITE.ogImagePath),
+      'og:image': image,
       'og:image:width': String(OG_IMAGE_WIDTH),
       'og:image:height': String(OG_IMAGE_HEIGHT),
-      'og:image:alt': title,
+      'og:image:alt': imageAlt,
     },
     name: {
       'twitter:card': 'summary_large_image',
       'twitter:title': title,
       'twitter:description': description,
-      'twitter:image': absoluteUrl(SITE.ogImagePath),
+      'twitter:image': image,
     },
   };
 };

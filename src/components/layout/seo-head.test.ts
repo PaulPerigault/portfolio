@@ -23,7 +23,7 @@ describe('SeoHead', () => {
     const url = 'http://localhost/fr/';
     expect(await render(SeoHead, { props, url })).not.toContain('text/markdown');
     expect(await render(SeoHead, { props: { ...props, markdown: true }, url })).toContain(
-      '<link rel="alternate" type="text/markdown" href="/fr/index.md">',
+      '<link rel="alternate" type="text/markdown" href="https://paulperigault.fr/fr/index.md">',
     );
   });
 

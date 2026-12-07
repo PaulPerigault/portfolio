@@ -1,3 +1,4 @@
+import { SITE } from '@/config/site';
 import type { Certification } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
 import type { ProjectNote, ProjectsSnapshot } from '@/domain/project';
@@ -41,7 +42,9 @@ export const certificationLine = (cert: Certification, lang: Lang, t: T): string
   const details = [state, cert.date && formatCalendarDate(cert.date, lang)]
     .filter(Boolean)
     .join(', ');
-  return `- **${certificationLabel(cert)}**, ${cert.issuer} (${details})`;
+  const label = certificationLabel(cert);
+  const name = cert.verifyUrl ? `[${label}](${cert.verifyUrl})` : label;
+  return `- **${name}**, ${cert.issuer} (${details})`;
 };
 
 /**
@@ -67,3 +70,13 @@ export const projectLine = (project: ProjectsSnapshot['projects'][number]): stri
   const description = project.description ? `: ${inlineText(project.description)}` : '';
   return `- [${project.name}](${project.html_url})${description}${details ? ` (${details})` : ''}`;
 };
+
+/** Phrase d'identité reprise par le profil et `llms.txt` : qui, où, ce qui est cherché. */
+export const entityLine = (t: T): string =>
+  [
+    `${SITE.name}.`,
+    `${t('hero.role')}.`,
+    `${t('hero.school')}.`,
+    t('hero.target'),
+    t('hero.summary'),
+  ].join(' ');

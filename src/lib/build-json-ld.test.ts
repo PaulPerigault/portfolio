@@ -1,35 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Certification } from '@/domain/certification';
+import { jsonLdInput as input } from '@/test/json-ld-fixtures';
 import { buildJsonLd, serializeJsonLd } from './build-json-ld';
-import type { JsonLdInput } from './json-ld';
-
-const certification = {
-  id: 'gcp-cdl',
-  name: 'Cloud Digital Leader',
-  issuer: 'Google Cloud',
-  status: 'achieved',
-  date: '2024-11',
-} as Certification;
-
-const plannedCertification = {
-  id: 'aws-aif-c01',
-  name: 'AWS Certified AI Practitioner',
-  issuer: 'Amazon Web Services',
-  status: 'planned',
-} as Certification;
-
-const input: JsonLdInput = {
-  lang: 'fr',
-  path: '/fr/',
-  title: 'Paul Perigault | Ingénieur DevOps',
-  description: 'Portfolio',
-  jobTitle: 'Ingénieur DevOps',
-  summary: 'Paul Perigault est ingénieur DevOps chez WeVii.',
-  imageUrl: 'https://paulperigault.fr/_astro/photo.webp',
-  skills: ['Docker', 'Terraform'],
-  certifications: [certification, plannedCertification],
-  projectNames: ['GetUrlCloudRun'],
-};
 
 type Node = Record<string, unknown>;
 const nodes = (data: ReturnType<typeof buildJsonLd>) => data['@graph'] as Node[];
@@ -72,7 +43,7 @@ describe('buildJsonLd', () => {
     expect(person).toMatchObject({
       name: 'Paul Perigault',
       url: 'https://paulperigault.fr',
-      jobTitle: 'Ingénieur DevOps',
+      jobTitle: 'Apprenti DevOps',
       knowsAbout: ['Docker', 'Terraform'],
       sameAs: ['https://github.com/PaulPerigault', 'https://www.linkedin.com/in/paul-perigault'],
     });
@@ -80,8 +51,8 @@ describe('buildJsonLd', () => {
 
   it('décrit l’entité pour les moteurs et les IA (résumé, métier, langues, contact)', () => {
     expect(nodes(data)[0]).toMatchObject({
-      description: 'Paul Perigault est ingénieur DevOps chez WeVii.',
-      hasOccupation: { '@type': 'Occupation', name: 'Ingénieur DevOps' },
+      description: 'Paul Perigault est apprenti DevOps chez WeVii.',
+      hasOccupation: { '@type': 'Occupation', name: 'Apprenti DevOps' },
       knowsLanguage: ['fr', 'en'],
       email: 'mailto:contact@paulperigault.fr',
       mainEntityOfPage: 'https://paulperigault.fr/fr/',
