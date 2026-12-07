@@ -1,7 +1,7 @@
 # Charte de design v2 : le portfolio suit le design system
 
 Décidée dans l'[ADR-0012](adr/0012-charte-v2-design-system.md), qui remplace l'ADR-0006 (« CV d'abord »). Le portfolio
-consomme les paquets publiés `@paulperigault/tokens`, `@paulperigault/css` et `@paulperigault/astro` (0.1.0, documentation
+consomme les paquets publiés `@paulperigault/tokens`, `@paulperigault/css` et `@paulperigault/astro` (versions exactes dans [`package.json`](../package.json), documentation
 https://design.paulperigault.dev) : les valeurs vivent dans ces paquets, cette page explique ce qu'on en fait, ce qu'on
 s'interdit et comment c'est vérifié.
 

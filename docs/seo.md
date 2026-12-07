@@ -56,7 +56,7 @@ Mesures : `docs/perf-baseline.md` (LCP ≈ 0,35 s, CLS 0, TBT 0 ms ; budgets CI 
 
 ## 7. Sémantique et accessibilité
 
-Un seul `h1` par page, landmarks (`header`, `main#content`, `footer`), lien d'évitement, `alt` sur les images, intitulés de liens explicites ; axe-core WCAG 2.2 AA sans violation (`e2e/accessibility.spec.ts`). La 404 renvoie un vrai statut 404 (GitHub Pages sert `404.html`) avec `noindex`.
+Un seul `h1` par page, landmarks (`header`, `main#content`, `footer`), lien d'évitement, `alt` sur les images, intitulés de liens explicites ; axe-core WCAG 2.2 AA sans violation (`e2e/accessibility.spec.ts`). La 404 renvoie un vrai statut 404 (Cloudflare Pages sert `404.html`) avec `noindex`.
 
 ## 8. i18n
 
