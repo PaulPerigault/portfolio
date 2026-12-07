@@ -7,7 +7,7 @@ type Portfolio = Awaited<ReturnType<typeof load>>;
 
 const FRENCH_ACCENTS = /[éèêëàâçùûôîï]/i;
 // Noms propres conservés tels quels dans les deux langues.
-const PROPER_NOUNS = /École 42/g;
+const PROPER_NOUNS = /Île-de-France/g;
 
 let fr: Portfolio;
 let en: Portfolio;
@@ -38,6 +38,11 @@ describe('contenu réel FR/EN', () => {
     expect(Object.keys(en.projectsConfig.descriptions)).toEqual(
       Object.keys(fr.projectsConfig.descriptions),
     );
+    const ids = (notes: readonly { id: string }[]) => notes.map((note) => note.id);
+    expect(ids(en.projectsConfig.school)).toEqual(ids(fr.projectsConfig.school));
+    expect(ids(en.projectsConfig.personal)).toEqual(ids(fr.projectsConfig.personal));
+    const sizes = (p: Portfolio) => p.experience.map((e) => e.highlights.length);
+    expect(sizes(en)).toEqual(sizes(fr));
   });
 
   it('garde les mêmes sections légales (ids, nombre de paragraphes) dans les deux langues', () => {
@@ -55,6 +60,12 @@ describe('contenu réel FR/EN', () => {
     const texts = [
       ...en.skills.flatMap((c) => [c.category, ...c.items]),
       ...en.experience.flatMap((e) => [e.role, e.location, e.description, ...e.tags]),
+      ...en.experience.flatMap((e) => e.highlights.flatMap((h) => [h.title, h.text])),
+      ...[...en.projectsConfig.school, ...en.projectsConfig.personal].flatMap((n) => [
+        n.title,
+        n.context,
+        n.description,
+      ]),
       ...en.formation.flatMap((f) => [f.degree, f.speciality, f.description]),
       ...en.legal.sections.flatMap((s) => [s.title, ...s.paragraphs]),
     ].map((text) => text.replace(PROPER_NOUNS, ''));

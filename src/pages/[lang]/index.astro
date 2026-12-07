@@ -41,7 +41,9 @@ const jsonLd = buildJsonLd({
   jobTitle: t('hero.role'),
   summary: t('hero.summary'),
   imageUrl: absoluteUrl(image.src),
-  skills: portfolio.skills.flatMap((category) => category.items),
+  skills: portfolio.skills
+    .filter((category) => category.level !== 'notions')
+    .flatMap((category) => category.items),
   certifications: portfolio.certifications.items,
   projectNames: projects.projects.map((project) => project.name),
 });
@@ -55,11 +57,16 @@ const jsonLd = buildJsonLd({
   markdown
 >
   <Hero lang={lang} />
-  <About lang={lang} />
+  <About lang={lang} certifications={portfolio.certifications.items} />
   <Experience lang={lang} items={portfolio.experience} />
   <Formation lang={lang} items={portfolio.formation} />
   <Skills lang={lang} categories={portfolio.skills} />
-  <Projects lang={lang} snapshot={projects} />
+  <Projects
+    lang={lang}
+    snapshot={projects}
+    school={portfolio.projectsConfig.school}
+    personal={portfolio.projectsConfig.personal}
+  />
   <Certifications lang={lang} path={portfolio.certifications} />
   <Contact lang={lang} />
 </BaseLayout>

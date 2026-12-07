@@ -36,6 +36,12 @@ export const personNode = (input: JsonLdInput): Node => ({
   mainEntityOfPage: absoluteUrl(input.path),
   image: input.imageUrl,
   sameAs: [SITE.githubUrl, SITE.linkedinUrl],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    addressCountry: SITE.address.country,
+  },
   worksFor: organization('Organization', SITE.employer),
   alumniOf: SITE.schools.map((school) => organization('EducationalOrganization', school)),
   ...(input.skills.length > 0 ? { knowsAbout: input.skills } : {}),
