@@ -1,7 +1,8 @@
 ---
 /**
  * Formulaire de contact : n'existe qu'avec JavaScript (`js:`), le `mailto:` de la section reste
- * le repli. Turnstile n'est chargé qu'au premier focus (`scripts/contact-form.ts`). Rendu absent
+ * le repli. Son script, importé par la `Navbar` si le
+ * formulaire est dans la page, ne charge Turnstile qu'au premier focus (`scripts/contact-form.ts`). Rendu absent
  * si aucune clé de site n'est fournie au build.
  */
 import Button from '@paulperigault/astro/Button.astro';
@@ -99,9 +100,3 @@ const messages = {
     </div>
   </form>
 )}
-
-<script>
-  if (document.querySelector('[data-contact-form]')) {
-    void import('@/scripts/contact-form').then(({ initContactForm }) => initContactForm());
-  }
-</script>
