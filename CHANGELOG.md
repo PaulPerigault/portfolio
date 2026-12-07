@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.5.0](https://github.com/PaulPerigault/portfolio/compare/v2.4.0...v2.5.0) (2026-12-07)
+
+
+### Features
+
+* **certifications:** add ai badge and open the 3d journey on click ([#451](https://github.com/PaulPerigault/portfolio/issues/451)) ([6fa531a](https://github.com/PaulPerigault/portfolio/commit/6fa531afc121bf6156ae04e54445951ca83b7e38)), closes [#450](https://github.com/PaulPerigault/portfolio/issues/450)
+* **content:** aligner le contenu du site et sa visibilité ([#443](https://github.com/PaulPerigault/portfolio/issues/443)) ([6da11bc](https://github.com/PaulPerigault/portfolio/commit/6da11bc07997df976d88c108a0970f086690648c)), closes [#439](https://github.com/PaulPerigault/portfolio/issues/439)
+* **content:** stable cv links, credly names and cv wording ([#445](https://github.com/PaulPerigault/portfolio/issues/445)) ([3016186](https://github.com/PaulPerigault/portfolio/commit/30161861d03118e986fd3d0607031dd9cf97195b)), closes [#444](https://github.com/PaulPerigault/portfolio/issues/444)
+
+
+### Bug Fixes
+
+* **ci:** réparer la source du cv, zizmor et l'audit npm ([#441](https://github.com/PaulPerigault/portfolio/issues/441)) ([45cf10e](https://github.com/PaulPerigault/portfolio/commit/45cf10e6d78bc2c874e01e0b0e8c50da37236e9a)), closes [#440](https://github.com/PaulPerigault/portfolio/issues/440)
+* **guard:** refuse a merge aimed at another repository ([#447](https://github.com/PaulPerigault/portfolio/issues/447)) ([1c7cab7](https://github.com/PaulPerigault/portfolio/commit/1c7cab7861cba628df0a2a7803c9cf284135987d)), closes [#446](https://github.com/PaulPerigault/portfolio/issues/446)
+
 ## [2.4.0](https://github.com/PaulPerigault/portfolio/compare/v2.3.0...v2.4.0) (2026-11-25)
 
 
