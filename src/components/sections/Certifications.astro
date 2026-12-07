@@ -1,5 +1,6 @@
 ---
 import CertificationPath from '@/components/interactive/CertificationPath.astro';
+import CertificationList from './CertificationList.astro';
 import Section from '@/components/ui/Section.astro';
 import type { CertificationPath as Path } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
@@ -15,5 +16,6 @@ const t = useTranslations(lang);
 ---
 
 <Section id="certifications" title={t('certifications.title')}>
+  <CertificationList lang={lang} certifications={path.items} />
   <CertificationPath lang={lang} path={path} />
 </Section>

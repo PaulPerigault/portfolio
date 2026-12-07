@@ -82,16 +82,10 @@ for (const lang of ['fr', 'en'] as const) {
       await expect(titles).toHaveCount(loadContent<Entry[]>(lang, 'formation').length);
     });
 
-    test('Certifications : une ligne par certification des données, objectif compris', async ({
-      page,
-    }) => {
-      const { items, goal } = loadContent<{ items: unknown[]; goal: { label: string } }>(
-        lang,
-        'certifications',
-      );
+    test('Certifications : une ligne par certification des données', async ({ page }) => {
+      const { items } = loadContent<{ items: unknown[] }>(lang, 'certifications');
       const region = page.getByRole('region', { name: NAMES[lang].certifications, exact: true });
-      await expect(region.locator('li')).toHaveCount(items.length + 1);
-      await expect(region).toContainText(goal.label);
+      await expect(region.locator('li')).toHaveCount(items.length);
     });
   });
 }

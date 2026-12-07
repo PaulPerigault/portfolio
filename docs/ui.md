@@ -29,7 +29,7 @@ Importés de `@paulperigault/astro` 0.6.0 (version de `package.json`). La liste 
 | `Prose`        | `sections/LegalDocument.astro`        | Paragraphes des mentions légales                            |
 | `Button`       | `interactive/ContactForm.astro`       | Bouton d'envoi du formulaire                                |
 | `Field`        | `ui/FormField.astro`                  | Libellé, aide et erreur autour des champs natifs            |
-| `Milestones3D` | `interactive/CertificationPath.astro` | Liste ordonnée des certifications, scène 3D en amélioration |
+| `Milestones3D` | `interactive/CertificationPath.astro` | Scène 3D des certifications, clonée d’un `<template>` au clic |
 
 Le reste de `src/components/` est propre au portfolio : les primitives ci-dessus, la navigation, le pied de page, les
 sections et `ButtonLink` (le `Button` publié n'a ni `target`, ni `rel`, ni `download`).

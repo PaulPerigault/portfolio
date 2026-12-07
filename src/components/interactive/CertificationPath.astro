@@ -1,15 +1,8 @@
 ---
-/**
- * Parcours de certifications : la liste ordonnée de `Milestones3D` est le rendu complet (sans
- * JavaScript, sans WebGL, lecteurs d'écran). Le script y ajoute la scène 3D quand le mouvement
- * n'est pas réduit, que les données ne sont pas économisées et que la section approche de l'écran
- * sans que la page défile (`scripts/certification-path.ts`). Le paquet 3D et son `.wasm` ne sont
- * chargés qu'à ce moment.
- */
 import Milestones3D from '@paulperigault/astro/Milestones3D.astro';
-import CertificationNames from './CertificationNames.astro';
 import type { CertificationPath } from '@/domain/certification';
 import type { Lang } from '@/domain/lang';
+import { BUTTON_BASE, BUTTON_VARIANT } from '@/lib/button-styles';
 import { toMilestones } from '@/lib/certifications';
 import { useTranslations } from '@/lib/i18n';
 
@@ -33,16 +26,46 @@ const labels = {
 };
 ---
 
-<div>
-  <CertificationNames certifications={path.items} newTabHint={t('a11y.new_tab')}>
+<div data-certification-path>
+  <div class="mt-8 hidden js:block">
+    <button
+      type="button"
+      class:list={[BUTTON_BASE, BUTTON_VARIANT.secondary]}
+      aria-expanded="false"
+      aria-controls="certification-scene"
+      data-certification-toggle
+      data-open-label={t('certifications.open')}
+      data-close-label={t('certifications.close')}
+    >
+      {t('certifications.open')}
+    </button>
+  </div>
+  <p
+    aria-live="polite"
+    class="text-muted mt-4 empty:mt-0"
+    data-certification-status
+    data-loading={t('certifications.loading')}
+    data-unavailable={t('certifications.unavailable')}
+  ></p>
+  <div
+    id="certification-scene"
+    role="group"
+    aria-label={t('certifications.path_label')}
+    tabindex="-1"
+    class="mt-4"
+    data-certification-scene
+    hidden
+  ></div>
+  <template data-certification-template>
     <Milestones3D
       milestones={toMilestones(path.items)}
       goal={path.goal}
       label={t('certifications.path_label')}
       locale={lang}
       labels={labels}
+      reserve={false}
     />
-  </CertificationNames>
+  </template>
 </div>
 
 <script>

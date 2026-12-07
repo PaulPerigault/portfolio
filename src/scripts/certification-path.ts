@@ -1,76 +1,74 @@
-/**
- * Déclencheur de la scène 3D des certifications : ce fichier est le seul à partir avec la page, il
- * reste donc minuscule (budget de JS Lighthouse). Il n'observe la section qu'après un geste ou un
- * défilement de la personne (Lighthouse redimensionne la fenêtre pour sa capture pleine page sans
- * rien faire de tel) ; quand elle est proche, le comportement du design system est importé à la
- * demande. Il décide seul de la suite (économie de données, WebGL2, appareil faible) et lève
- * l'empreinte réservée au repli (ADR-0014) ; le paquet 3D et son `.wasm` ne viennent qu'ensuite.
- */
-const HOST = '[data-pp-milestones]';
-/** La section est « proche » à cette distance du viewport. */
-const LOAD_MARGIN = '200px 0px';
-const SIGNS = ['scroll', 'pointerdown', 'keydown'];
+import { mountScene } from './certification-scene';
 
-/** Silence de défilement au bout duquel la page est considérée à l'arrêt. */
-const QUIET_MS = 150;
-/** Section dépassée : son bas est dans la moitié supérieure de l'écran (queue qu'on quitte). */
-const PASSED_RATIO = 0.5;
-
-const passed = (host: Element): boolean =>
-  host.getBoundingClientRect().bottom <= innerHeight * PASSED_RATIO;
-
-async function enhance(): Promise<void> {
-  const { install } = await import('@paulperigault/astro/milestones-3d');
-  install(document);
+interface Parts {
+  button: HTMLButtonElement;
+  scene: HTMLElement;
+  status: HTMLElement;
+  template: HTMLTemplateElement;
 }
 
-/**
- * Une ancre vers `#contact` traverse la section en défilant, ou s'arrête sur sa queue : rien n'est
- * chargé tant que la page bouge ni si la section est dépassée. Le comportement du design system
- * n'exige plus de geste (empreinte réservée, ADR-0014), mais le paquet 3D et son `.wasm` ne
- * servent à rien à qui ne s'arrête pas sur la section.
- */
-function watchSection(host: Element): void {
-  let near = false;
-  let timer = 0;
-  const check = (): void => {
-    if (!near || passed(host)) return;
-    observer.disconnect();
-    removeEventListener('scroll', arm);
-    void enhance();
-  };
-  const arm = (): void => {
-    clearTimeout(timer);
-    timer = window.setTimeout(check, QUIET_MS);
-  };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      near = entries.at(-1)?.isIntersecting ?? false;
-      arm();
-    },
-    { rootMargin: LOAD_MARGIN },
-  );
-  addEventListener('scroll', arm, { passive: true });
-  observer.observe(host);
+interface Session {
+  dispose?: () => void;
 }
 
-/**
- * Économie de données : la scène ne viendra jamais, le comportement du design system lèverait
- * l'empreinte réservée à l'arrivée sur la section, donc sous les yeux (un décalage unique, ADR-0014).
- * Levée dès le chargement, hors écran.
- */
-function releaseOnSaveData(host: Element): void {
-  const connection = (navigator as { connection?: { saveData?: boolean } }).connection;
-  if (connection?.saveData === true) host.removeAttribute('data-reserve');
+function controller({ button, scene, status, template }: Parts) {
+  let current: Session | null = null;
+  const render = (expanded: boolean): void => {
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = button.getAttribute(expanded ? 'data-close-label' : 'data-open-label');
+    scene.hidden = !expanded;
+  };
+  const say = (key?: 'loading' | 'unavailable'): void => {
+    status.textContent = key ? status.getAttribute(`data-${key}`) : '';
+  };
+  const close = (message?: 'unavailable'): void => {
+    current?.dispose?.();
+    current = null;
+    scene.replaceChildren();
+    render(false);
+    say(message);
+    button.focus();
+  };
+  const open = async (): Promise<void> => {
+    const session: Session = {};
+    current = session;
+    scene.append(template.content.cloneNode(true));
+    render(true);
+    say('loading');
+    button.scrollIntoView();
+    scene.focus({ preventScroll: true });
+    const fail = (): void => {
+      if (current === session) close('unavailable');
+    };
+    const host = scene.firstElementChild as Element;
+    const dispose = await mountScene(host, fail).catch(() => null);
+    if (!dispose) return fail();
+    if (current !== session) return dispose();
+    session.dispose = dispose;
+    say();
+  };
+  return { toggle: () => (current ? close() : void open()), escape: () => current && close() };
+}
+
+function partsOf(root: Element): Parts | null {
+  const find = <T extends Element>(name: string): T | null =>
+    root.querySelector<T>(`[data-certification-${name}]`);
+  const parts = {
+    button: find<HTMLButtonElement>('toggle'),
+    scene: find<HTMLElement>('scene'),
+    status: find<HTMLElement>('status'),
+    template: find<HTMLTemplateElement>('template'),
+  };
+  return Object.values(parts).includes(null) ? null : (parts as Parts);
 }
 
 export function initCertificationPath(): void {
-  const host = document.querySelector(HOST);
-  if (!host) return;
-  releaseOnSaveData(host);
-  const watch = (): void => {
-    SIGNS.forEach((name) => removeEventListener(name, watch));
-    watchSection(host);
-  };
-  SIGNS.forEach((name) => addEventListener(name, watch, { passive: true }));
+  const root = document.querySelector<HTMLElement>('[data-certification-path]');
+  const parts = root && partsOf(root);
+  if (!parts) return;
+  const { toggle, escape } = controller(parts);
+  parts.button.addEventListener('click', toggle);
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') escape();
+  });
 }
