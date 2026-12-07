@@ -18,7 +18,7 @@
       },
       {
         "title": "Internal development platform",
-        "text": "Wrote, on my own, the infrastructure as code of the platform, on three self-hosted servers: Docker Compose, Terraform (GitLab, Nexus, Vault, DNS), Authentik SSO, Headscale VPN, Vault, technical documentation (8 documents). Chose the services with the tech lead."
+        "text": "Wrote, on my own, the infrastructure as code of the platform, on three self-hosted servers: Docker Compose, Terraform (GitLab, Nexus, DNS and the platform’s own Vault), Authentik SSO, Headscale VPN, technical documentation (8 documents). Chose the services with the tech lead."
       },
       {
         "title": "Company website",

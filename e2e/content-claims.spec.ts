@@ -20,8 +20,9 @@ for (const path of OUTPUTS) {
 }
 
 interface Notes {
-  school: { title: string }[];
-  personal: { title: string }[];
+  featured: string[];
+  school: { title: string; url?: string }[];
+  personal: { title: string; url?: string }[];
 }
 
 for (const lang of ['fr', 'en'] as const satisfies readonly TestLang[]) {
@@ -40,5 +41,35 @@ for (const lang of ['fr', 'en'] as const satisfies readonly TestLang[]) {
     for (const name of [/^GitHub/, /^LinkedIn/]) {
       await expect(footer.getByRole('link', { name })).toBeVisible();
     }
+  });
+}
+
+for (const lang of ['fr', 'en'] as const satisfies readonly TestLang[]) {
+  test(`liens des projets d’école et place de la mention des assistants (${lang})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${lang}/`);
+    const { school } = loadContent<Notes>(lang, 'projects-config');
+    const region = page.locator('#projects');
+    for (const { title, url } of school) {
+      const links = region.getByRole('heading', { level: 4, name: title }).getByRole('link');
+      await expect(links).toHaveCount(url ? 1 : 0);
+      if (url) await expect(links).toHaveAttribute('href', url);
+    }
+    const { projects } = loadContent<{ projects: { personal_intro: string } }>(lang, 'ui');
+    const follows = await region.getByText(projects.personal_intro).evaluate((intro) => {
+      const grid = document.querySelector('#projects [data-state]') as Element;
+      return Boolean(grid.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(follows).toBe(true);
+  });
+
+  test(`les dépôts en vedette suivent l’ordre de la configuration (${lang})`, async ({ page }) => {
+    await page.goto(`/${lang}/`);
+    const { featured } = loadContent<Notes>(lang, 'projects-config');
+    const state = await page.locator('#projects [data-state]').getAttribute('data-state');
+    test.skip(state === 'empty' && !process.env['CI'], 'GitHub inaccessible lors du build local');
+    const names = page.locator('#projects [data-state] h4 a');
+    await expect(names).toHaveText(featured.map((name) => new RegExp(`^\\s*${name}`)));
   });
 }

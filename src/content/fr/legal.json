@@ -1,7 +1,7 @@
 {
   "title": "Mentions légales et confidentialité",
-  "description": "Éditeur, hébergeur, données personnelles et droits des visiteurs de paulperigault.fr.",
-  "updated": "5 novembre 2026",
+  "description": "Éditeur, hébergeur, formulaire de contact, stockage local et droits des visiteurs de paulperigault.fr, le site personnel de Paul Perigault.",
+  "updated": "7 décembre 2026",
   "sections": [
     {
       "id": "editeur",
@@ -54,7 +54,7 @@
       "id": "liens",
       "title": "Liens externes",
       "paragraphs": [
-        "Le site renvoie vers GitHub et LinkedIn. Ces services appliquent leurs propres règles de confidentialité dès que vous cliquez sur un lien ; ils ne reçoivent aucune donnée de ce site tant que vous ne le faites pas. Le CV au format PDF est servi par ce site lui-même."
+        "Le site renvoie vers GitHub et LinkedIn. Ces services appliquent leurs propres règles de confidentialité dès que vous cliquez sur un lien ; ils ne reçoivent aucune donnée de ce site tant que vous ne le faites pas. Les trois CV au format PDF sont hébergés sur GitHub Releases : un clic sur leur lien mène vers GitHub, dont les règles de confidentialité s’appliquent alors."
       ]
     },
     {
@@ -69,7 +69,7 @@
       "id": "propriete",
       "title": "Propriété intellectuelle",
       "paragraphs": [
-        "Les textes et visuels de ce site sont la propriété de Paul Perigault, sauf mention contraire. Le code source du site est public sur GitHub.",
+        "Les textes et visuels de ce site sont la propriété de Paul Perigault, sauf mention contraire. Le code source du site est public sur {repo}.",
         "Les noms et badges de certification appartiennent à leurs propriétaires (Google LLC, Amazon Web Services). Ce site n’est ni affilié ni approuvé par eux."
       ]
     }

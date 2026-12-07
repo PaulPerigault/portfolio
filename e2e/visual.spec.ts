@@ -33,7 +33,10 @@ for (const { path, name } of PAGES) {
         // Images différées (badges) : chargées et décodées avant la capture pleine page.
         await page.evaluate(() => {
           const images = [...document.images];
-          images.forEach((image) => (image.loading = 'eager'));
+          images.forEach((image) => {
+            image.loading = 'eager';
+            if (image.dataset['badgeSrc']) image.src = image.dataset['badgeSrc'];
+          });
           return Promise.all(images.map((image) => image.decode().catch(() => undefined)));
         });
         await expect(page).toHaveScreenshot(`${name}-${device}-${scheme}.png`, {

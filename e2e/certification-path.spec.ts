@@ -33,14 +33,21 @@ for (const lang of ['fr', 'en'] as const) {
       await expect(page.locator('#certifications')).not.toContainText(/Expire/i);
     });
 
+    test('aucun badge n’est téléchargé à l’ouverture sur un écran de bureau', async ({ page }) => {
+      const requested = watchRequests(page);
+      await page.setViewportSize({ width: 1350, height: 940 });
+      await page.goto(`/${lang}/`);
+      await page.waitForLoadState('networkidle');
+      expect(requested.filter((url) => url.includes('/image/badges/'))).toEqual([]);
+    });
+
     test('le badge de l’émetteur est intact, différé et sans alternative', async ({ page }) => {
       await page.goto(`/${lang}/`);
       for (const [index, item] of items.entries()) {
         const image = page.locator(BADGES).nth(index).locator('img');
-        await expect(image).toHaveAttribute('src', item.badge?.src ?? '');
         await expect(image).toHaveAttribute('alt', '');
-        await expect(image).toHaveAttribute('loading', 'lazy');
         await image.evaluate((img) => img.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await expect(image).toHaveAttribute('src', item.badge?.src ?? '');
         await expect
           .poll(() =>
             image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]),
@@ -72,6 +79,13 @@ for (const lang of ['fr', 'en'] as const) {
       await page.goto(`/${lang}/`);
       await expect(page.locator(`${BADGES} a[href*="credly.com"]`)).toHaveCount(items.length);
       await expect(page.locator(`${BADGES} img`)).toHaveCount(items.length);
+      for (const [index, item] of items.entries()) {
+        const image = page.locator(BADGES).nth(index).locator('img');
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => image.evaluate((img: HTMLImageElement) => img.currentSrc))
+          .toContain(item.badge?.src ?? '');
+      }
       await expect(page.locator(TOGGLE)).toBeHidden();
       await expect(page.locator(HOST)).toHaveCount(0);
     });

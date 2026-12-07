@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Paul Perigault | Apprenti DevOps, élève-ingénieur ESIEA",
-    "description": "Paul Perigault, apprenti DevOps chez WeVii et élève-ingénieur à l’ESIEA Paris. WeCollab, infrastructure as code, certifications AWS et Google Cloud."
+    "description": "Paul Perigault, apprenti DevOps chez WeVii, élève-ingénieur ESIEA Paris. OpenTofu, Docker, AWS, Google Cloud. CDI DevOps ou cloud en Île-de-France, sept. 2027."
   },
   "nav": {
     "about": "À propos",
@@ -24,11 +24,13 @@
     "cta_contact": "Me contacter",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
-    "summary": "Je suis Paul Perigault, apprenti DevOps chez WeVii depuis septembre 2023 et élève-ingénieur à l’ESIEA Paris (diplôme prévu en 2027). J’ai développé le back de WeCollab, une application interne aujourd’hui en production, et écrit l’infrastructure as code de la plateforme de développement de l’entreprise."
+    "photo_alt": "Portrait de Paul Perigault",
+    "target": "Je cherche un CDI en DevOps ou architecture cloud en Île-de-France, pour septembre 2027.",
+    "summary": "En alternance depuis septembre 2023, diplôme prévu en 2027. J’ai développé le back de WeCollab, une application interne aujourd’hui en production, et écrit l’infrastructure as code de la plateforme de développement de l’entreprise."
   },
   "about": {
     "title": "À propos",
-    "body": "Je cherche un CDI en Île-de-France, en DevOps ou en architecture cloud. Disponible en septembre 2027.",
+    "body": "Disponible en septembre 2027.",
     "location": "Paris, Île-de-France",
     "location_label": "Lieu",
     "english_label": "Anglais",
@@ -49,7 +51,7 @@
     "view_code": "Code",
     "view_site": "Site du projet",
     "updated": "Mis à jour",
-    "fetched_at": "Données GitHub de",
+    "fetched_at": "Données GitHub :",
     "empty": "Aucun projet à afficher.",
     "school_title": "Projets d’école",
     "personal_title": "Projets personnels",

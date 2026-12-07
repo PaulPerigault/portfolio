@@ -39,7 +39,9 @@ beforeAll(async () => {
 describe('profileMarkdown', () => {
   it("énonce l'entité en tête : nom, métier, employeur, école", () => {
     expect(fr.split('\n')[0]).toBe('# Paul Perigault | Apprenti DevOps');
-    expect(fr).toContain('> Je suis Paul Perigault, apprenti DevOps chez WeVii');
+    expect(fr).toContain(
+      '> Paul Perigault. Apprenti DevOps. Élève-ingénieur ESIEA Paris · WeVii. Je cherche un CDI',
+    );
     expect(fr).toContain('ESIEA Paris');
   });
 

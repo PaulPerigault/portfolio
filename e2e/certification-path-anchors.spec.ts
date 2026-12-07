@@ -41,18 +41,18 @@ const settled = async (page: Page, from: number): Promise<void> => {
 const scrollOf = (page: Page) => page.evaluate(() => Math.round(scrollY));
 
 const expectLanded = async (page: Page): Promise<void> => {
-  const top = await topOf(page, '#contact');
+  const top = await topOf(page, '#projects');
   await page.waitForTimeout(1500);
-  expect(await topOf(page, '#contact')).toBe(top);
+  expect(await topOf(page, '#projects')).toBe(top);
   expect(top).toBeGreaterThanOrEqual(0);
-  await expect(page.locator('#contact')).toBeInViewport();
+  await expect(page.locator('#projects')).toBeInViewport();
 };
 
 for (const lang of ['fr', 'en'] as const) {
   const ui = certificationUi(lang);
 
   test.describe(`parcours de certifications, ancres et clavier (${lang})`, () => {
-    test('« Passer cette section » reste sous l’en-tête et mène au contact sans saut', async ({
+    test('« Passer cette section » reste sous l’en-tête et mène à la section suivante sans saut', async ({
       page,
     }) => {
       await page.goto(`/${lang}/`);

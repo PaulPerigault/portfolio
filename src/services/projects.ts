@@ -2,7 +2,7 @@ import { Clock, Effect } from 'effect';
 import { SITE } from '@/config/site';
 import type { Lang } from '@/domain/lang';
 import type { Project, ProjectsSnapshot } from '@/domain/project';
-import { newestUpdatedFirst, withOverrides } from '@/lib/projects';
+import { withOverrides } from '@/lib/projects';
 import { BuildConfig } from './build-config';
 import { ContentRepository } from './content-repository';
 import { GithubClient } from './github-client';
@@ -32,6 +32,6 @@ export const loadProjects = (lang: Lang) =>
     const fetchedAt = new Date(yield* Clock.currentTimeMillis).toISOString();
     const overrides = { sites: SITE.projectSites, descriptions };
     const found = results.filter((project) => project !== null);
-    const projects = newestUpdatedFirst(found.map((project) => withOverrides(project, overrides)));
+    const projects = found.map((project) => withOverrides(project, overrides));
     return { projects, fetchedAt } satisfies ProjectsSnapshot;
   }).pipe(Effect.withSpan('loadProjects', { attributes: { lang } }));

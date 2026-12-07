@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fillPlaceholders } from './placeholders';
+import { fillPlaceholders, linkPlaceholders } from './placeholders';
 
 describe('fillPlaceholders', () => {
   it('remplace toutes les occurrences', () => {
@@ -12,5 +12,21 @@ describe('fillPlaceholders', () => {
 
   it('remplace par une valeur vide connue (clé connue ≠ clé inconnue)', () => {
     expect(fillPlaceholders('a{x}b', { x: '' })).toBe('ab');
+  });
+});
+
+describe('linkPlaceholders', () => {
+  const links = { email: { text: 'a@b.test', href: 'mailto:a@b.test' } };
+
+  it('rend chaque clé connue sous forme de lien, entourée de son texte', () => {
+    expect(linkPlaceholders('Contact : {email}.', links)).toEqual([
+      { text: 'Contact : ' },
+      links.email,
+      { text: '.' },
+    ]);
+  });
+
+  it('laisse une clé inconnue telle quelle', () => {
+    expect(linkPlaceholders('{autre}', links)).toEqual([{ text: '{autre}' }]);
   });
 });

@@ -25,10 +25,10 @@ const layerFor = (featured: string[], strictData: boolean) =>
   );
 
 describe('loadProjects', () => {
-  it.effect('trie les dépôts du plus récemment mis à jour au plus ancien', () =>
+  it.effect('garde l’ordre de la configuration, quelle que soit la date de mise à jour', () =>
     Effect.gen(function* () {
       const { projects } = yield* loadProjects('fr');
-      expect(projects.map((project) => project.name)).toEqual(['fresh', 'old']);
+      expect(projects.map((project) => project.name)).toEqual(['old', 'fresh']);
     }).pipe(Effect.provide(layerFor(['old', 'fresh'], false))),
   );
 

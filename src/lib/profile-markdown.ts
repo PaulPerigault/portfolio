@@ -82,14 +82,24 @@ const contactSection = (lang: Lang, t: T): string =>
     `- ${t('geo.cv')}${colon(lang)} ${SITE.cv[lang]}`,
   ]);
 
+/** Phrase d'identité reprise par le profil et `llms.txt` : qui, où, ce qui est cherché. */
+export const entityLine = (t: T): string =>
+  [
+    `${SITE.name}.`,
+    `${t('hero.role')}.`,
+    `${t('hero.school')}.`,
+    t('hero.target'),
+    t('hero.summary'),
+  ].join(' ');
+
 /** Profil complet en Markdown pour une langue : source des fichiers .md et llms-full.txt. */
 export const profileMarkdown = (data: ProfileData): string => {
   const { lang } = data;
   const t = useTranslations(lang);
   return [
     `# ${SITE.name} | ${t('hero.role')}`,
-    `> ${t('hero.summary')}`,
-    `${t('hero.school')}. ${SITE.domain}/${lang}/`,
+    `> ${entityLine(t)}`,
+    `${SITE.domain}/${lang}/`,
     aboutSection(lang, t),
     section(
       t('skills.title'),

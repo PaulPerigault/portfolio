@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Paul Perigault | DevOps Apprentice, ESIEA engineering student",
-    "description": "Paul Perigault, DevOps apprentice at WeVii and engineering student at ESIEA Paris. WeCollab, infrastructure as code, AWS and Google Cloud certifications."
+    "description": "Paul Perigault, DevOps apprentice at WeVii, ESIEA Paris engineering student. OpenTofu, Docker, AWS, Google Cloud. Permanent DevOps/cloud, Île-de-France, Sep 2027."
   },
   "nav": {
     "about": "About",
@@ -24,15 +24,17 @@
     "cta_contact": "Get in touch",
     "cta_github": "GitHub",
     "cta_linkedin": "LinkedIn",
-    "summary": "I’m Paul Perigault, a DevOps apprentice at WeVii since September 2023 and an engineering student at ESIEA Paris (graduation expected in 2027). I built the back end of WeCollab, an internal application now in production, and wrote the infrastructure as code for the company’s development platform."
+    "photo_alt": "Portrait of Paul Perigault",
+    "target": "I am looking for a permanent DevOps or cloud architecture role in Île-de-France, starting September 2027.",
+    "summary": "Apprenticeship since September 2023, graduation expected in 2027. I built the back end of WeCollab, an internal application now in production, and wrote the infrastructure as code for the company’s development platform."
   },
   "about": {
     "title": "About",
-    "body": "I am looking for a permanent position in the Paris region, in DevOps or cloud architecture. Available September 2027.",
+    "body": "Available September 2027.",
     "location": "Paris, Île-de-France",
     "location_label": "Location",
     "english_label": "Languages",
-    "english": "French: native ; English: B2"
+    "english": "French: native; English: B2"
   },
   "skills": {
     "title": "Skills"
@@ -49,7 +51,7 @@
     "view_code": "Code",
     "view_site": "Project site",
     "updated": "Updated",
-    "fetched_at": "GitHub data as of",
+    "fetched_at": "GitHub data:",
     "empty": "No project to show.",
     "school_title": "School projects",
     "personal_title": "Personal projects",

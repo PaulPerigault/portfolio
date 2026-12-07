@@ -1,7 +1,7 @@
 import { SITE } from '@/config/site';
 import { LANGS, type Lang } from '@/domain/lang';
 import { useTranslations } from './i18n';
-import { profileMarkdown, type ProfileData } from './profile-markdown';
+import { entityLine, profileMarkdown, type ProfileData } from './profile-markdown';
 import { absoluteUrl } from './seo';
 
 const link = (label: string, path: string): string => `- [${label}](${absoluteUrl(path)})`;
@@ -19,7 +19,7 @@ const langSection = (lang: Lang): string => {
 export const llmsIndex = (): string =>
   [
     `# ${SITE.name}`,
-    LANGS.map((lang) => `> ${useTranslations(lang)('hero.summary')}`).join('\n>\n'),
+    LANGS.map((lang) => `> ${entityLine(useTranslations(lang))}`).join('\n>\n'),
     ...LANGS.map(langSection),
     ['## Full text', link(useTranslations('fr')('geo.full_text'), '/llms-full.txt')].join('\n'),
     [

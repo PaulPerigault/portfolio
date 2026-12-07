@@ -19,10 +19,6 @@ export const withOverrides = (
   description: descriptions[project.name] ?? project.description,
 });
 
-/** Dépôts les plus récemment mis à jour d'abord. */
-export const newestUpdatedFirst = (projects: readonly Project[]): Project[] =>
-  [...projects].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-
 export const visibleTopics = (topics: readonly string[]): readonly string[] =>
   topics.slice(0, MAX_TOPICS);
 

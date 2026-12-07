@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { loadContent } from './helpers/content';
 
 const CV_BASE = 'https://github.com/PaulPerigault/cv-latex/releases/download/latest';
 
@@ -32,6 +33,13 @@ for (const lang of ['fr', 'en'] as const) {
       await expect(page.getByText(COPY[lang].school)).toBeVisible();
     });
 
+    test('la recherche de CDI est visible au premier écran', async ({ page }) => {
+      const { hero } = loadContent<{ hero: { target: string } }>(lang, 'ui');
+      await expect(page.getByText(hero.target)).toBeInViewport({ ratio: 1 });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.getByText(hero.target)).toBeInViewport({ ratio: 1 });
+    });
+
     test('les liens d’action pointent vers les bonnes cibles, de façon sûre', async ({ page }) => {
       const cv = page.getByRole('link', { name: COPY[lang].cv });
       await expect(cv).toHaveAttribute('href', `${CV_BASE}/${COPY[lang].pdf}`);
@@ -61,7 +69,10 @@ for (const lang of ['fr', 'en'] as const) {
     test('la photo est optimisée (avif, repli webp), dimensionnée et chargée en priorité', async ({
       page,
     }) => {
-      const photo = page.getByRole('img', { name: 'Paul Perigault' });
+      const photo = page.getByRole('img', {
+        name: `Portrait ${lang === 'fr' ? 'de' : 'of'} Paul Perigault`,
+        exact: true,
+      });
       // `Photo` (design system) : AVIF servi en priorité, WebP en source, JPEG en repli de `<img>`.
       await expect(photo).toHaveAttribute('src', /\.jpg$/);
       await expect(page.locator('picture source[type="image/webp"]')).toHaveCount(1);

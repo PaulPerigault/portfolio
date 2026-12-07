@@ -49,6 +49,19 @@ for (const lang of ['fr', 'en'] as const) {
       expect(text).not.toMatch(/TODO|\[(À DÉCIDER|À VÉRIFIER|TO DECIDE|TO CHECK)/i);
     });
 
+    test('lie l’e-mail et le dépôt, et situe les CV sur GitHub', async ({ page }) => {
+      await page.goto(`/${lang}/legal/`);
+      const main = page.locator('main');
+      await expect(main.locator('a[href="mailto:contact@paulperigault.fr"]').first()).toBeVisible();
+      await expect(
+        main.locator('a[href="https://github.com/PaulPerigault/portfolio"]'),
+      ).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(
+        page.getByRole('region', { name: /liens externes|external links/i }),
+      ).toContainText('GitHub Releases');
+      await expect(main).not.toContainText('{repo}');
+    });
+
     test('formulaire : conservation, iCloud, Turnstile et transferts', async ({ page }) => {
       await page.goto(`/${lang}/legal/`);
       const text = await page.locator('main').innerText();

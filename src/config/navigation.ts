@@ -2,10 +2,10 @@
 export const NAV_SECTIONS = [
   'about',
   'experience',
+  'certifications',
+  'projects',
   'formation',
   'skills',
-  'projects',
-  'certifications',
   'contact',
 ] as const;
 

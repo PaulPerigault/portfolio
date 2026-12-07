@@ -25,12 +25,11 @@ const t = useTranslations(lang);
     {t('projects.school_title')}
   </Heading>
   <div class="mt-6">
-    <ProjectNotes notes={school} />
+    <ProjectNotes notes={school} newTabLabel={t('a11y.new_tab')} />
   </div>
   <Heading level={3} size="xl" class="mt-10">
     {t('projects.personal_title')}
   </Heading>
-  <p class="mt-3 max-w-measure">{t('projects.personal_intro')}</p>
   <div class="mt-6" data-state={snapshot.projects.length > 0 ? 'ready' : 'empty'}>
     {snapshot.projects.length === 0 ? (
       <p class="text-muted">{t('projects.empty')}</p>
@@ -45,7 +44,8 @@ const t = useTranslations(lang);
       {t('projects.fetched_at')} {formatYearMonth(toYearMonth(snapshot.fetchedAt), lang)}
     </p>
   </div>
-  <div class="mt-8">
-    <ProjectNotes notes={personal} />
+  <p class="mt-8 max-w-measure">{t('projects.personal_intro')}</p>
+  <div class="mt-6">
+    <ProjectNotes notes={personal} newTabLabel={t('a11y.new_tab')} />
   </div>
 </Section>
