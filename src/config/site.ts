@@ -11,6 +11,8 @@ export const SITE = {
   githubUser: GITHUB_USER,
   githubRepo: 'portfolio',
   employer: 'WeVii',
+  /** Ville affichée par le site et reprise par le JSON-LD, sans adresse. */
+  address: { locality: 'Paris', region: 'Île-de-France', country: 'FR' },
   schools: ['ESIEA Paris', 'IUT Paris Rives de Seine'],
   ogImagePath: '/image/og-cover.png',
   githubApiUrl: 'https://api.github.com',
