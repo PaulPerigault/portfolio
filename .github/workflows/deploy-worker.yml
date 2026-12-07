@@ -49,4 +49,4 @@ jobs:
         env:
           # Token distinct de celui de Terraform, limité à « Workers Scripts : Edit » sur le compte.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DEPLOY }}
-        run: npx wrangler deploy
+        run: ./node_modules/.bin/wrangler deploy

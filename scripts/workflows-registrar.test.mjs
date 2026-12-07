@@ -32,7 +32,13 @@ describe('registrar-drift.yml', () => {
 describe('dnssec-check.yml', () => {
   it('lance les contrôles avec dnsviz figé, sans secret', () => {
     expect(dnssec).toContain('workflow_dispatch:');
-    expect(dnssec).toContain('dnsviz==0.11.1');
+    expect(dnssec).toContain('--require-hashes -r .github/dnsviz/build-requirements.txt');
+    expect(dnssec).toContain('--no-build-isolation -r .github/dnsviz/requirements.txt');
+    const pins = readFileSync('.github/dnsviz/requirements.txt', 'utf8').split(/\r?\n/);
+    expect(pins.some((line) => line.startsWith('dnsviz==0.11.1 '))).toBe(true);
+    for (const line of pins.filter((text) => /^[a-z]/.test(text))) {
+      expect(line).toMatch(/^[a-z0-9-]+==[0-9.]+ \\$/);
+    }
     expect(dnssec).toContain('--dnsviz');
     expect(dnssec).not.toContain('secrets.');
   });

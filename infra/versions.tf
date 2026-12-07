@@ -1,4 +1,4 @@
-# Versions épinglées : OpenTofu 1.13.x et provider Cloudflare 5.27.x (le lock fichier fixe les empreintes).
+# Versions épinglées : OpenTofu 1.13.x et provider Cloudflare 5.29.x (le lock fichier fixe les empreintes).
 # Bloc `terraform` : c'est aussi le nom du bloc de configuration pour OpenTofu.
 # La v5 du provider a renommé beaucoup de ressources : se référer à la doc de la version épinglée.
 terraform {

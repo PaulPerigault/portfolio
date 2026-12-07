@@ -22,8 +22,8 @@ describe.each([
     expect(job).toMatch(/needs: e2e\n/);
     expect(job).toContain('name: site');
     expect(job).toContain('npm ci --prefix worker');
-    expect(job).toMatch(
-      /npx --prefix worker wrangler pages deploy dist --project-name paulperigault/,
+    expect(job).toContain(
+      './worker/node_modules/.bin/wrangler pages deploy dist --project-name paulperigault',
     );
   });
 });

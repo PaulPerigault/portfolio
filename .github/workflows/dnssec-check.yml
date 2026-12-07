@@ -35,10 +35,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
-      # Version figée de dnsviz et de ses dépendances, dans un environnement isolé.
+      # dnsviz et ses dépendances, transitives comprises, vérifiés par empreinte, dans un
+      # environnement isolé.
       - run: |
           python3 -m venv "$RUNNER_TEMP/dnsviz"
-          "$RUNNER_TEMP/dnsviz/bin/pip" install --quiet dnsviz==0.11.1 'dnspython<2.8' cryptography
+          pip="$RUNNER_TEMP/dnsviz/bin/pip"
+          "$pip" install --quiet --require-hashes -r .github/dnsviz/build-requirements.txt
+          "$pip" install --quiet --require-hashes --no-build-isolation -r .github/dnsviz/requirements.txt
       # Aucun `npm ci` : la commande n'utilise que Node et scripts/lib.
       - env:
           PHASE: ${{ inputs.phase }}
