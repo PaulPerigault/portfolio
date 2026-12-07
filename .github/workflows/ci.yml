@@ -396,7 +396,7 @@ jobs:
           exit "$code"
 
   # Audit statique des workflows et actions (injections, permissions, épinglage, Dependabot).
-  # Version de zizmor figée (la plus récente connue de l'action v0.6.4) : un nouvel audit arrive
+  # Version de zizmor figée : un nouvel audit arrive
   # par une PR, jamais par surprise.
   zizmor:
     runs-on: ubuntu-latest
