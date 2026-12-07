@@ -61,7 +61,7 @@ describe('profileMarkdown', () => {
 
   it('localise dates, statuts et typographie', () => {
     expect(fr).toContain('*sept. 2023 - Présent*');
-    expect(fr).toContain('(Obtenue, 18 nov. 2026, Expire nov. 2029)');
+    expect(fr).toContain('(Obtenue, 18 nov. 2026)');
     expect(fr).toContain('(Obtenue, 2 déc. 2026)');
     expect(en).toContain('(Achieved, Dec 2, 2026)');
     expect(en).toContain('*Sep 2023 - Present*');

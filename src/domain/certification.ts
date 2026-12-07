@@ -1,6 +1,5 @@
 import { Schema } from 'effect';
 import { CalendarDate } from './calendar-date';
-import { YearMonth } from './year-month';
 
 /** Image du badge de l'émetteur, servie par le site : chemin relatif, dimensions réelles du fichier. */
 const Badge = Schema.Struct({
@@ -22,8 +21,7 @@ export const Certification = Schema.Struct({
   status: Schema.Literal('achieved', 'planned'),
   /** Date d'obtention (`achieved`, obligatoire) ou d'examen prévue (`planned`, facultative). */
   date: Schema.optional(CalendarDate),
-  dateExpires: Schema.optional(YearMonth),
-  /** Lien de vérification, affiché dans le panneau HTML uniquement. */
+  /** Page de vérification : le nom de la certification y mène (liste et panneau HTML). */
   verifyUrl: Schema.optional(
     Schema.String.pipe(Schema.pattern(HTTPS_URL, { message: () => 'attendu : https://…' })),
   ),

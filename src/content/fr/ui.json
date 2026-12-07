@@ -60,15 +60,13 @@
     "path_label": "Parcours de certifications",
     "achieved": "Obtenue",
     "planned": "Planifiée",
-    "goal": "Objectif",
-    "verify": "Vérifier sur Credly",
+    "goal": "Cap à terme",
     "skip": "Passer cette section",
     "previous": "Précédent",
     "next": "Suivant",
     "steps": "Étapes du parcours",
     "progress": "Étape {current} sur {total}",
-    "panel": "Détail de la certification",
-    "expires": "Expire"
+    "panel": "Détail de la certification"
   },
   "contact": {
     "title": "Contact",
