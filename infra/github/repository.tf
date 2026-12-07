@@ -36,10 +36,10 @@ resource "github_repository" "portfolio" {
 
   security_and_analysis {
     secret_scanning {
-      status = "disabled"
+      status = "enabled"
     }
     secret_scanning_push_protection {
-      status = "disabled"
+      status = "enabled"
     }
   }
 

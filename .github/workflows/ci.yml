@@ -28,7 +28,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+      - run: npx --no-install commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
   verify:
     runs-on: ubuntu-latest
@@ -225,7 +228,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 5d7f707043c8dbe25d945c965f24880e
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          npx --prefix worker wrangler pages deploy dist --project-name paulperigault --branch "pr-$PR_NUMBER"
+          ./worker/node_modules/.bin/wrangler pages deploy dist --project-name paulperigault --branch "pr-$PR_NUMBER"
           echo "url=https://pr-$PR_NUMBER.paulperigault.pages.dev" >> "$GITHUB_OUTPUT"
           echo "Preview : https://pr-$PR_NUMBER.paulperigault.pages.dev/fr/" >> "$GITHUB_STEP_SUMMARY"
         id: preview

@@ -63,10 +63,14 @@ updates:
         update-types:
           - version-update:semver-major
 
-  # Fournisseur Cloudflare (OpenTofu, registry.opentofu.org) : jamais fusionné automatiquement (voir
+  # Fournisseurs OpenTofu des quatre briques (registry.opentofu.org) : jamais fusionné automatiquement (voir
   # dependabot-auto-merge.yml) ; relire le changelog, mettre à jour le lock, lancer un plan.
   - package-ecosystem: opentofu
-    directory: /infra
+    directories:
+      - /infra
+      - /infra/identity
+      - /infra/registrar
+      - /infra/github
     schedule:
       interval: weekly
       day: monday

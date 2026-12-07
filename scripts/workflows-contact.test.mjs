@@ -44,7 +44,7 @@ describe('CI du formulaire de contact', () => {
     expect(deploy).toContain('secrets.CLOUDFLARE_API_TOKEN_DEPLOY');
     expect(deploy).not.toMatch(/\$\{\{\s*secrets\.(?!CLOUDFLARE_API_TOKEN_DEPLOY\b)\w+/);
     expect(deploy.indexOf('run: npm run verify')).toBeLessThan(
-      deploy.indexOf('run: npx wrangler deploy'),
+      deploy.indexOf('run: ./node_modules/.bin/wrangler deploy'),
     );
   });
 
@@ -52,6 +52,13 @@ describe('CI du formulaire de contact', () => {
     expect(text('dependabot-auto-merge.yml')).toContain("package-ecosystem != 'opentofu'");
     const dependabot = readFileSync('.github/dependabot.yml', 'utf8');
     expect(dependabot).toMatch(/package-ecosystem: npm\n\s+directory: \/worker/);
-    expect(dependabot).toMatch(/package-ecosystem: opentofu\n\s+directory: \/infra/);
+    const [, bricks = ''] =
+      /package-ecosystem: opentofu\n\s+directories:\n((?:\s+- \/\S+\n)+)/.exec(dependabot) ?? [];
+    expect(bricks.match(/\/\S+/g)).toEqual([
+      '/infra',
+      '/infra/identity',
+      '/infra/registrar',
+      '/infra/github',
+    ]);
   });
 });
