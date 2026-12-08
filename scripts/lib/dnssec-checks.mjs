@@ -16,6 +16,12 @@ const result = (name, ok, detail) => ({ name, ok, detail });
 const dsTags = async (query, server, domain) =>
   ofType((await query(server, domain, 'DS')).answer, 'DS').map((record) => record.keyTag);
 
+/** Key Tag du DS versionné dans la configuration du registrar ; absent si aucun DS. */
+export const committedKeyTag = (source) => {
+  const match = /^\s*key_tag\s*=\s*(\d+)\s*$/m.exec(source);
+  return match ? Number(match[1]) : undefined;
+};
+
 /** DS au registre et chez les résolveurs : absent, ou exactement `keyTag`. */
 export async function checkDs(query, domain, keyTag) {
   const checks = [];

@@ -1,7 +1,15 @@
 // Contrôles DNSSEC avec des réponses fabriquées : aucun appel réseau.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TYPES } from './lib/dns-wire.mjs';
-import { checkDelegation, checkDs, checkMx, dsAbsence, phaseChecks } from './lib/dnssec-checks.mjs';
+import {
+  checkDelegation,
+  checkDs,
+  checkMx,
+  committedKeyTag,
+  dsAbsence,
+  phaseChecks,
+} from './lib/dnssec-checks.mjs';
 import { dnsvizChecks, dnsvizErrors } from './lib/dnsviz.mjs';
 
 const fakeQuery = (answers) => async (server, _name, type) =>
@@ -28,6 +36,13 @@ describe('contrôles DNSSEC', () => {
     ]);
     const published = fakeQuery({ DS: { answer: [ds(2371)] } });
     expect((await checkDs(published, 'x', 2371)).every((check) => check.ok)).toBe(true);
+  });
+
+  it('clé attendue par défaut : celle de la configuration du registrar', () => {
+    const source = readFileSync('infra/registrar/main.tf', 'utf8');
+    expect(committedKeyTag(source)).toBeGreaterThan(0);
+    expect(committedKeyTag('  ds_records = [{\n    key_tag    = 2371\n  }]\n')).toBe(2371);
+    expect(committedKeyTag('  ds_records = []\n')).toBeUndefined();
   });
 
   it('MX iCloud : les deux hôtes, et le bit AD une fois le DS publié', async () => {

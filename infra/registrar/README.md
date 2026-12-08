@@ -15,7 +15,7 @@ Les valeurs sont dans `main.tf`, publiques (elles sont publiées en DNS), et cha
 npm run check:dnssec -- --phase=avant-ns        # DS absent chez d.nic.fr, 1.1.1.1, 8.8.8.8 depuis plus d'une heure, MX iCloud
 npm run check:dnssec -- --phase=apres-ns        # délégation Cloudflare chez d.nic.fr, toujours aucun DS, MX iCloud
 npm run check:dnssec -- --phase=avant-ds        # en plus : zone signée (DNSKEY)
-npm run check:dnssec -- --phase=apres-ds --key-tag=<N>   # DS publié partout, MX validés (bit AD)
+npm run check:dnssec -- --phase=apres-ds                 # DS publié partout (clé de main.tf, ou --key-tag=<N>), MX validés (bit AD)
 gh workflow run dnssec-check.yml -f phase=<phase>        # mêmes contrôles + dnsviz sans erreur (Linux)
 ```
 
