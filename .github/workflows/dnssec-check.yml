@@ -12,7 +12,7 @@ on:
         type: choice
         options: [avant-ns, apres-ns, avant-ds, apres-ds]
       key_tag:
-        description: 'Key Tag attendu (apres-ds)'
+        description: 'Key Tag attendu (apres-ds ; vide : celui de infra/registrar/main.tf)'
         required: false
         type: string
 

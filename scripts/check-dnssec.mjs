@@ -3,6 +3,7 @@
 // clés DNSKEY, et dnsviz sans erreur (`--dnsviz`, Linux : job CI dnssec-check.yml). Code 1 au
 // moindre échec. Lecture seule, aucun secret.
 //   npm run check:dnssec -- --phase=avant-ns|apres-ns|avant-ds|apres-ds [--key-tag=N] [--dnsviz]
+// En `apres-ds` sans `--key-tag`, la clé attendue est celle de infra/registrar/main.tf.
 // `avant-ns` exige en plus un DS absent depuis plus d'une heure, d'après l'historique local
 // (node_modules/.cache/check-dnssec.json) : relancer la commande pendant l'attente.
 import { spawnSync } from 'node:child_process';
@@ -10,13 +11,14 @@ import { createSocket } from 'node:dgram';
 import { lookup } from 'node:dns/promises';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { decodeResponse, encodeQuery } from './lib/dns-wire.mjs';
-import { PHASES, dsAbsence, phaseChecks } from './lib/dnssec-checks.mjs';
+import { PHASES, committedKeyTag, dsAbsence, phaseChecks } from './lib/dnssec-checks.mjs';
 import { dnsvizChecks } from './lib/dnsviz.mjs';
 
 const DOMAIN = 'paulperigault.fr';
 const TIMEOUT_MS = 5000;
 const CACHE = 'node_modules/.cache';
 const HISTORY = `${CACHE}/check-dnssec.json`;
+const REGISTRAR = 'infra/registrar/main.tf';
 
 const udpQuery = async (server, name, type) => {
   const { address } = await lookup(server, { family: 4 });
@@ -63,7 +65,15 @@ if (!PHASES.includes(phase)) {
   console.error(`--phase attendu : ${PHASES.join(', ')}`);
   process.exit(1);
 }
-const keyTag = option('key-tag') ? Number(option('key-tag')) : undefined;
+const expectedKeyTag = () => {
+  if (option('key-tag')) return Number(option('key-tag'));
+  return phase === 'apres-ds' ? committedKeyTag(readFileSync(REGISTRAR, 'utf8')) : undefined;
+};
+const keyTag = expectedKeyTag();
+if (phase === 'apres-ds' && keyTag === undefined) {
+  console.error(`apres-ds : aucun key_tag dans ${REGISTRAR} ni en --key-tag`);
+  process.exit(1);
+}
 const checks = await phaseChecks(udpQuery, { phase, domain: DOMAIN, keyTag });
 if (phase === 'avant-ns') {
   const absentNow = checks.filter((check) => check.name.startsWith('DS ')).every((c) => c.ok);
