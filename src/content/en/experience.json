@@ -6,29 +6,7 @@
     "location": "Bordeaux (remote)",
     "dateStart": "2023-09",
     "dateEnd": null,
-    "description": "Remote apprenticeship for the Bordeaux office: 2 days a week at the company at first, then 2 weeks at the company and 2 weeks at school since September 2024.",
-    "highlights": [
-      {
-        "title": "WeCollab",
-        "text": "Built the back end and database of WeCollab, an internal desk-booking application for the Bordeaux offices, in production since April 2026. Java Spring Boot and PostgreSQL (agencies, floors, desks, time-slot bookings), connected to the Angular interface."
-      },
-      {
-        "title": "WeCollab delivery pipeline",
-        "text": "Set up the pipeline: Lefthook hooks, tests and dependency analysis (OWASP) in CI with GitHub Actions, secret detection (Gitleaks) in hooks and in CI, images in Nexus and a Docker registry, deployment over VPN and SSH, secrets in Vault."
-      },
-      {
-        "title": "Internal development platform",
-        "text": "Wrote, on my own, the infrastructure as code of the platform, on three self-hosted servers: Docker Compose, Terraform (GitLab, Nexus, DNS and the platform’s own Vault), Authentik SSO, Headscale VPN, technical documentation (8 documents). Chose the services with the tech lead."
-      },
-      {
-        "title": "Company website",
-        "text": "Rebuilt the company website in Astro to replace a WordPress site, hosted on Cloudflare, with search optimisation."
-      },
-      {
-        "title": "Training, September 2023 to October 2024",
-        "text": "Sandbox projects on Kubernetes (Helm, ArgoCD), deployment on Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) and a Go API, GetUrlCloudRun."
-      }
-    ],
+    "description": "Built the back end of WeCollab, an internal desk-booking application, in production since April 2026. CI/CD pipelines with GitHub Actions, infrastructure as code with Terraform, secrets in Vault. Rebuilt the company website in Astro, hosted on Cloudflare. Initial training on Kubernetes (Helm, ArgoCD) and deployments on Google Cloud.",
     "tags": [
       "Java",
       "Spring Boot",

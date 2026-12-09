@@ -73,3 +73,19 @@ for (const lang of ['fr', 'en'] as const satisfies readonly TestLang[]) {
     await expect(names).toHaveText(featured.map((name) => new RegExp(`^\\s*${name}`)));
   });
 }
+
+for (const lang of ['fr', 'en'] as const satisfies readonly TestLang[]) {
+  test(`l’expérience WeVii tient en un paragraphe, sans rubriques (${lang})`, async ({ page }) => {
+    await page.goto(`/${lang}/`);
+    const [wevii] = loadContent<{ description: string; highlights?: unknown[] }[]>(
+      lang,
+      'experience',
+    );
+    expect(wevii?.highlights ?? []).toHaveLength(0);
+    const sentences = wevii?.description.split(/(?<=\.)\s+/) ?? [];
+    expect(sentences.length).toBeGreaterThanOrEqual(3);
+    expect(sentences.length).toBeLessThanOrEqual(5);
+    const region = page.locator('#experience');
+    await expect(region).toContainText(wevii?.description ?? '');
+  });
+}

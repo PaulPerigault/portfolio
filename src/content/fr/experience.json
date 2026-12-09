@@ -6,29 +6,7 @@
     "location": "Bordeaux (télétravail)",
     "dateStart": "2023-09",
     "dateEnd": null,
-    "description": "Alternance à distance pour l’agence de Bordeaux : 2 jours par semaine en entreprise au début, puis 2 semaines en entreprise et 2 semaines à l’école depuis septembre 2024.",
-    "highlights": [
-      {
-        "title": "WeCollab",
-        "text": "Back-end et base de données de WeCollab, application interne de réservation de postes de travail pour les bureaux de Bordeaux, en production depuis avril 2026. Java Spring Boot et PostgreSQL (agences, étages, postes, réservations par créneau), raccordés à l’interface Angular."
-      },
-      {
-        "title": "Livraison de WeCollab",
-        "text": "Hooks Lefthook, tests et analyse des dépendances (OWASP) en CI avec GitHub Actions, détection de secrets (Gitleaks) en hook et en CI, images dans Nexus et un registre Docker, déploiement via VPN et SSH, secrets dans Vault."
-      },
-      {
-        "title": "Plateforme de développement interne",
-        "text": "Écriture, seul, de l’infrastructure as code de la plateforme sur trois serveurs auto-hébergés : Docker Compose, Terraform (GitLab, Nexus, DNS et le Vault de la plateforme), SSO Authentik, VPN Headscale, documentation technique (8 documents). Services choisis avec le lead tech."
-      },
-      {
-        "title": "Site vitrine",
-        "text": "Refonte du site vitrine en Astro, à la place d’un WordPress, hébergé sur Cloudflare, avec référencement."
-      },
-      {
-        "title": "Formation, septembre 2023 à octobre 2024",
-        "text": "Bacs à sable sur Kubernetes (Helm, ArgoCD), déploiement sur Google Cloud (Docker, Cloud Build, Cloud Run, Terraform) et API Go GetUrlCloudRun."
-      }
-    ],
+    "description": "Développement du back-end de WeCollab, application interne de réservation de postes de travail, en production depuis avril 2026. Pipelines CI/CD avec GitHub Actions, infrastructure as code avec Terraform, secrets dans Vault. Refonte du site vitrine en Astro, hébergé sur Cloudflare. Formation initiale sur Kubernetes (Helm, ArgoCD) et déploiements sur Google Cloud.",
     "tags": [
       "Java",
       "Spring Boot",
