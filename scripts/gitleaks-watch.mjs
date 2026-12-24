@@ -24,7 +24,7 @@ const getJson = async (fetchFn, url, token) => {
 /** @returns {Promise<'up-to-date' | 'exists' | 'created'>} */
 export async function watchGitleaks({ fetch: fetchFn, token, repo, workflow, log }) {
   const current = pinnedVersion(workflow);
-  if (!current) throw new Error('GITLEAKS_VERSION introuvable dans security.yml');
+  if (!current) throw new Error('GITLEAKS_VERSION introuvable dans code-scan.yml');
   const release = await getJson(fetchFn, `${API}/repos/gitleaks/gitleaks/releases/latest`, token);
   const version = releaseVersion(release.tag_name);
   if (!isNewer(version, current)) return (log(`gitleaks ${current} est à jour.`), 'up-to-date');
@@ -54,7 +54,7 @@ if (import.meta.main) {
     fetch: globalThis.fetch,
     token: process.env.GITHUB_TOKEN ?? '',
     repo: process.env.GITHUB_REPOSITORY ?? '',
-    workflow: readFileSync('.github/workflows/security.yml', 'utf8'),
+    workflow: readFileSync('.github/workflows/code-scan.yml', 'utf8'),
     log: (line) => console.log(line),
   });
 }

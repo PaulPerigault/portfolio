@@ -54,7 +54,8 @@ Le site est construit **une seule fois** (`build.yml`) ; cet artefact est testé
 | ci.yml | PR | commitlint, guard/lint/types/tests, build, e2e, Lighthouse strict, zizmor, OpenTofu ; check requis `ci` |
 | deploy.yml | push main + chaque lundi | build → e2e → provenance SLSA → Cloudflare Pages → IndexNow |
 | browsers.yml | chaque dimanche | e2e Chromium + Firefox + WebKit |
-| security.yml | PR + hebdo | npm audit + CodeQL + SBOM |
+| code-scan.yml | PR (check requis), push, hebdo | CodeQL + gitleaks |
+| security.yml | PR + hebdo | npm audit + SBOM |
 | release.yml | push main | CHANGELOG + tag semver |
 
 ## Hébergement Cloudflare

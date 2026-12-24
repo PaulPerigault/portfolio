@@ -1,6 +1,6 @@
 name: Gitleaks watch
 
-# gitleaks est épinglé à la main dans security.yml (version + SHA-256) : Dependabot ne le voit pas.
+# gitleaks est épinglé à la main dans code-scan.yml (version + SHA-256) : Dependabot ne le voit pas.
 # Chaque semaine, une issue est ouverte (une seule) si une version plus récente est sortie, avec le
 # SHA-256 à recopier (#204). Lecture de l'API publique, écriture d'issues seulement.
 on:
