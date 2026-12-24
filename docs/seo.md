@@ -39,7 +39,7 @@ Construites dans `src/lib/json-ld.ts` et `src/lib/json-ld-lists.ts`, assemblées
 
 ## 4. robots.txt et sitemap
 
-`robots.txt` est généré (`src/pages/robots.txt.ts` ← `src/lib/robots.ts`) : aucun `Disallow`, ligne `Sitemap: https://paulperigault.fr/sitemap-index.xml`. Le sitemap (filtre, `lastmod`, hreflang) est décrit dans `CLAUDE.md`, section « SEO and AI visibility ».
+`robots.txt` est généré (`src/pages/robots.txt.ts` ← `src/lib/robots.ts`) : aucun `Disallow`, ligne `Sitemap: https://paulperigault.fr/sitemap-index.xml`. Le sitemap (filtre, `lastmod`, hreflang) est décrit dans `docs/architecture.md`, section « SEO and AI visibility ».
 
 ## 5. Image de partage
 

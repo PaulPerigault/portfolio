@@ -23,7 +23,7 @@ vide.
 - Clé modifiée ou ajoutée : dans `fr/ui.json` **et** `en/ui.json`, même forme (`src/lib/i18n.ts` et
   `src/lib/i18n.test.ts` échouent sinon). Anglais réécrit, pas traduit mot à mot.
 - Vouvoiement et « je » dans le formulaire, comme les chaînes existantes ; ne pas mêler tutoiement et vouvoiement.
-- Un état est annoncé (`role="status"`) et le focus va au premier champ invalide (`CLAUDE.md`, contact form).
+- Un état est annoncé (`role="status"`) et le focus va au premier champ invalide (`docs/architecture.md`, contact form).
 
 ## Interdits
 
@@ -46,4 +46,4 @@ vide.
 ## Sources du dépôt
 
 - `src/content/fr/ui.json`, `src/content/en/ui.json`, `src/lib/i18n.ts`, `src/lib/i18n.test.ts`
-- `e2e/i18n.spec.ts`, `docs/design-charter.md`, `CLAUDE.md` (Contact form, Sections)
+- `e2e/i18n.spec.ts`, `docs/design-charter.md`, `docs/architecture.md` (Contact form, Sections)

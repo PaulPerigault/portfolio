@@ -22,7 +22,7 @@ Closes #
 - [ ] `npm run verify` est vert
 - [ ] Le lint passe (`npm run lint`)
 - [ ] Le build passe (`npm run build`)
-- [ ] La documentation (CLAUDE.md, README) est à jour si nécessaire
+- [ ] La documentation (`docs/architecture.md`, README, CLAUDE.md si une règle change) est à jour si nécessaire
 - [ ] Les commits suivent la convention [Conventional Commits](https://www.conventionalcommits.org/)
 
 ## Design anti-IA (si l'interface ou les textes changent)
