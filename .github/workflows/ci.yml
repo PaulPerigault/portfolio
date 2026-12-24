@@ -186,13 +186,16 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Preview Cloudflare Pages de chaque PR (#207) : le MÊME artefact, envoyé sur la branche `pr-<n>`
-  # du projet Pages, puis Lighthouse sur la preview (budgets de .lighthouserc.json). Sauté (vert)
-  # sans le secret du token Pages, donc aussi pour les PR de fork et de Dependabot.
+  # du projet Pages. Sauté (vert) sans le secret du token Pages, donc aussi pour les PR de fork et de
+  # Dependabot. Job à jeton (#489) : envoi seul, scripts d'installation coupés, Wrangler du lockfile
+  # de la branche de BASE (une dépendance ajoutée par la PR n'y est pas exécutée).
   pages-preview:
     if: github.event_name == 'pull_request'
     needs: e2e
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      url: ${{ steps.preview.outputs.url }}
     steps:
       - name: Token Pages présent ?
         id: gate
@@ -206,15 +209,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: steps.gate.outputs.ready == 'true'
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: steps.gate.outputs.ready == 'true'
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: worker/package-lock.json
+          # Un cache écrit par un job qui exécute des scripts ne doit pas entrer ici (#489).
+          package-manager-cache: false
       # Wrangler à la version exacte du lockfile du Worker (épinglé, vérifié par npm ci).
-      - run: npm ci --prefix worker
+      - run: npm ci --prefix worker --ignore-scripts
         if: steps.gate.outputs.ready == 'true'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: steps.gate.outputs.ready == 'true'
@@ -232,13 +236,26 @@ jobs:
           echo "url=https://pr-$PR_NUMBER.paulperigault.pages.dev" >> "$GITHUB_OUTPUT"
           echo "Preview : https://pr-$PR_NUMBER.paulperigault.pages.dev/fr/" >> "$GITHUB_STEP_SUMMARY"
         id: preview
+
+  # Lighthouse sur la preview (budgets de .lighthouserc.json), dans un job sans jeton. Sauté quand
+  # aucune preview n'a été envoyée.
+  pages-preview-lighthouse:
+    needs: pages-preview
+    if: needs.pages-preview.outputs.url != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
       - name: Configuration Lighthouse de la preview
-        if: steps.gate.outputs.ready == 'true'
         env:
-          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          PREVIEW_URL: ${{ needs.pages-preview.outputs.url }}
         run: node scripts/lighthouse-preview-config.mjs "$PREVIEW_URL" lighthouserc.preview.json
       - name: Lighthouse sur la preview (budgets stricts)
-        if: steps.gate.outputs.ready == 'true'
         uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
         with:
           uploadArtifacts: true
@@ -427,7 +444,7 @@ jobs:
   # Point de contrôle unique (check requis `ci`) : vert seulement si TOUT le reste est vert.
   ci:
     if: ${{ always() }}
-    needs: [verify, build, e2e, links, lighthouse, visual, pages-preview, worker, infra, tofu-plan, zizmor, security]
+    needs: [verify, build, e2e, links, lighthouse, visual, pages-preview, pages-preview-lighthouse, worker, infra, tofu-plan, zizmor, security]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
