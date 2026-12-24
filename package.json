@@ -49,6 +49,7 @@
     "infra:r2-check": "node scripts/infra-r2-check.mjs",
     "infra:registrar": "node scripts/infra-registrar.mjs",
     "infra:rulesets": "node scripts/infra-rulesets.mjs",
+    "infra:tls-stats": "node scripts/infra-tls-stats.mjs",
     "infra:worker-secrets": "node scripts/infra-worker-secrets.mjs"
   },
   "dependencies": {

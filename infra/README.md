@@ -10,6 +10,7 @@ Services du portfolio hébergés chez Cloudflare : la zone `paulperigault.dev` (
 | `modules/zone-fr`            | zone `paulperigault.fr` : messagerie iCloud, vérifications, enregistrements du site, réglages, DNSSEC (sorties : serveurs de noms et DS)      |
 | `modules/canonical-redirect` | redirection 301 vers `https://paulperigault.fr` : `.dev` et `www.dev` (ruleset **importé**), `www.fr`                                         |
 | `modules/dns-caa`            | enregistrements CAA de l'apex (Let's Encrypt, Google Trust Services, SSL.com, Sectigo : autorités de Cloudflare) : `paulperigault.dev` (racine) et `.fr` (`zone-fr`)                |
+| `modules/zone-dnssec` | signature DNSSEC d'une zone : `paulperigault.dev` (racine). Commandes de plan, d'application, de vérification et de retour arrière dans son README |
 | `modules/dns-cname`          | CNAME proxifié vers un projet Pages : `design.paulperigault.dev`, documentation du design system (`module.ds_docs_site`, ADR-0011)                |
 
 La limitation de débit du formulaire est dans `modules/contact-form` (seule règle `http_ratelimit` de l'offre gratuite).
@@ -56,6 +57,7 @@ Toujours passer par ces commandes (`scripts/infra-*.mjs`, chargeur `scripts/lib/
 | `npm run infra:r2-check`       | token Cloudflare                                                         |
 | `npm run infra:rulesets`       | token Cloudflare                                                         |
 | `npm run infra:worker-secrets` | les quatre (token pour Wrangler, clé Resend, clés S3 pour `tofu output`) |
+| `npm run infra:tls-stats`      | aucune du fichier : `CLOUDFLARE_ANALYTICS_TOKEN` de l'environnement (`docs/infra.md` §3) |
 
 ```shell
 npm run infra:tf -- init               # première fois : backend R2
