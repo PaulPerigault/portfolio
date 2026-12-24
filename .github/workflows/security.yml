@@ -69,7 +69,8 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - name: Generate SBOM
-        run: npx --no-install cyclonedx-npm --output-format JSON --output-file sbom.json
+        # From the lockfile: `npm ls` rejects the optional packages of other platforms in node_modules.
+        run: npx --no-install cyclonedx-npm --package-lock-only --output-format JSON --output-file sbom.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sbom
