@@ -64,6 +64,18 @@ npm run check:live
 
 Contrôle : HTTP → HTTPS, `www` → apex, `.dev` → `.fr` (301, chemin et paramètres conservés), pages FR/EN, en-têtes de sécurité, `robots.txt` intact (aucun `Disallow`, aucun `Content-Signal` ajouté par un CDN), GPTBot/ClaudeBot/PerplexityBot non bloqués, sitemap, `llms.txt`, `security.txt`, vrai 404. Les domaines se changent avec `LIVE_DOMAIN` et `LIVE_ALIAS`. Relancer après chaque modification DNS ou Cloudflare ; le certificat peut mettre jusqu'à une heure à être émis.
 
+### TLS, certificats, en-têtes et DNS
+
+```
+npm run check:transport
+```
+
+Lecture seule, sans secret et sans GitHub ; Docker et le réseau suffisent. Pour les six hôtes publics, testssl.sh (image épinglée par empreinte, `scripts/lib/testssl.mjs`) lit les versions TLS, X25519MLKEM768, la chaîne de chaque certificat servi (CA P-256 : règle de `check:cert-chain`), son expiration (échec sous 14 jours) et, sur `paulperigault.fr` et `design.paulperigault.dev`, la présence des en-têtes de sécurité. Sur ces deux hôtes Pages, TLS 1.2 est admis (#502). Pour les deux zones : CAA égal à la liste d'`infra/modules/dns-caa`, DS publié et zone validée par `1.1.1.1` et `8.8.8.8` (deux exploitants distincts, car `1.1.1.1` est à Cloudflare, qui sert les zones), DMARC au moins aussi strict que le code. Un réseau qui bloque l'un de ces résolveurs fait échouer le contrôle.
+
+Les écarts connus sont dans `scripts/lib/transport-gaps.mjs` : avertissement avant le 2027-02-01 (UTC), échec ensuite. Quand le contrôle annonce un écart refermé, retirer son entrée.
+
+`npm run check:transport -- --report` (avec `GITHUB_TOKEN` et `GITHUB_REPOSITORY`) ouvre en cas d'échec une issue « Régression TLS, en-têtes ou DNS », une seule à la fois ; c'est le lancement quotidien de `transport.yml`. GitHub désactive un workflow planifié après 60 jours sans activité sur le dépôt : le réactiver dans l'onglet Actions.
+
 ## 6. Services Cloudflare gérés par OpenTofu (`infra/`)
 
 Décrits en OpenTofu (un module par service, state dans R2) : formulaire de contact (Worker `contact.paulperigault.dev`, widget Turnstile, limitation de débit), enregistrements Resend importés, projet Cloudflare Pages, redirections `.dev` → `.fr` et `www.fr` → apex, zone `paulperigault.fr` (DNS, DNSSEC). Lecture seule des rulesets et de leurs identifiants d'import : `npm run infra:rulesets`. Répartition Terraform / Wrangler, scripts npm `infra:*`, séquence de premier déploiement et rotation des tokens : `infra/README.md` ; décision : `docs/adr/0007-formulaire-de-contact-worker-terraform.md`. Aucun `apply` en CI : le propriétaire applique lui-même après lecture du `plan`.

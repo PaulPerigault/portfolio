@@ -52,7 +52,7 @@ Le site est construit **une seule fois** (`build.yml`) ; cet artefact est testé
 | Workflow | Déclencheur | Action |
 |---|---|---|
 | ci.yml | PR | commitlint, guard/lint/types/tests, build, e2e, Lighthouse strict, zizmor, OpenTofu ; check requis `ci` |
-| deploy.yml | push main + chaque lundi | build → e2e → provenance SLSA → Cloudflare Pages → IndexNow |
+| deploy.yml | push main + chaque lundi | build → provenance SLSA → e2e → provenance vérifiée → Cloudflare Pages → IndexNow |
 | browsers.yml | chaque dimanche | e2e Chromium + Firefox + WebKit |
 | code-scan.yml | PR (check requis), push, hebdo | CodeQL + gitleaks |
 | security.yml | PR + hebdo | npm audit + SBOM |

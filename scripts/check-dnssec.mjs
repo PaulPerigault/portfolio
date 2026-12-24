@@ -7,36 +7,15 @@
 // `avant-ns` exige en plus un DS absent depuis plus d'une heure, d'après l'historique local
 // (node_modules/.cache/check-dnssec.json) : relancer la commande pendant l'attente.
 import { spawnSync } from 'node:child_process';
-import { createSocket } from 'node:dgram';
-import { lookup } from 'node:dns/promises';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { decodeResponse, encodeQuery } from './lib/dns-wire.mjs';
+import { udpQuery } from './lib/dns-udp.mjs';
 import { PHASES, committedKeyTag, dsAbsence, phaseChecks } from './lib/dnssec-checks.mjs';
 import { dnsvizChecks } from './lib/dnsviz.mjs';
 
 const DOMAIN = 'paulperigault.fr';
-const TIMEOUT_MS = 5000;
 const CACHE = 'node_modules/.cache';
 const HISTORY = `${CACHE}/check-dnssec.json`;
 const REGISTRAR = 'infra/registrar/main.tf';
-
-const udpQuery = async (server, name, type) => {
-  const { address } = await lookup(server, { family: 4 });
-  const socket = createSocket('udp4');
-  const id = Math.floor(Math.random() * 0xffff);
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(
-      () => (socket.close(), reject(new Error(`${server} : délai dépassé`))),
-      TIMEOUT_MS,
-    );
-    socket.once('message', (message) => {
-      clearTimeout(timer);
-      socket.close();
-      resolve(decodeResponse(message));
-    });
-    socket.send(encodeQuery(id, name, type), 53, address);
-  });
-};
 
 const readHistory = () => {
   try {

@@ -2,6 +2,7 @@
 // Lancé chaque semaine par .github/workflows/gitleaks-watch.yml (GITHUB_TOKEN, `issues: write`).
 //   node scripts/gitleaks-watch.mjs     (GITHUB_TOKEN et GITHUB_REPOSITORY requis)
 import { readFileSync } from 'node:fs';
+import { API, getJson, openIssueOnce } from './lib/github-issue.mjs';
 import {
   checksumFor,
   isNewer,
@@ -10,16 +11,6 @@ import {
   pinnedVersion,
   releaseVersion,
 } from './lib/gitleaks-watch.mjs';
-
-const API = 'https://api.github.com';
-
-const getJson = async (fetchFn, url, token) => {
-  const response = await fetchFn(url, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
-  });
-  if (!response.ok) throw new Error(`GitHub : HTTP ${response.status} sur ${url}`);
-  return response.json();
-};
 
 /** @returns {Promise<'up-to-date' | 'exists' | 'created'>} */
 export async function watchGitleaks({ fetch: fetchFn, token, repo, workflow, log }) {
@@ -33,19 +24,10 @@ export async function watchGitleaks({ fetch: fetchFn, token, repo, workflow, log
   const sha256 = checksumFor(sums, version);
   if (!sha256) throw new Error(`SHA-256 de gitleaks ${version} introuvable dans la release`);
   const title = issueTitle(version);
-  const open = await getJson(fetchFn, `${API}/repos/${repo}/issues?state=open&per_page=100`, token);
-  if (open.some((issue) => issue.title === title))
-    return (log(`Issue déjà ouverte : ${title}`), 'exists');
-  const created = await fetchFn(`${API}/repos/${repo}/issues`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
-    body: JSON.stringify({
-      title,
-      body: issueBody({ current, version, sha256, url: release.html_url }),
-    }),
-  });
-  if (!created.ok) throw new Error(`Création de l'issue : HTTP ${created.status}`);
-  log(`Issue ouverte : ${(await created.json()).html_url}`);
+  const body = issueBody({ current, version, sha256, url: release.html_url });
+  const url = await openIssueOnce({ fetch: fetchFn, token, repo }, { title, body });
+  if (!url) return (log(`Issue déjà ouverte : ${title}`), 'exists');
+  log(`Issue ouverte : ${url}`);
   return 'created';
 }
 
