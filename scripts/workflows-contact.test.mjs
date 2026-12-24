@@ -1,6 +1,5 @@
 // Règles CI propres au formulaire de contact : Worker et Terraform contrôlés à chaque PR, aucun
-// `apply` automatique, déploiement du Worker avec un token dédié, fournisseur Terraform jamais
-// fusionné automatiquement.
+// `apply` automatique, déploiement du Worker avec un token dédié.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -48,8 +47,8 @@ describe('CI du formulaire de contact', () => {
     );
   });
 
-  it('ne fusionne jamais automatiquement le fournisseur de l’infra (OpenTofu)', () => {
-    expect(text('dependabot-auto-merge.yml')).toContain("package-ecosystem != 'opentofu'");
+  // Le filtre de fusion automatique est testé par dependabot-auto-merge.test.mjs.
+  it('surveille le Worker et les quatre briques de l’infra avec Dependabot', () => {
     const dependabot = readFileSync('.github/dependabot.yml', 'utf8');
     expect(dependabot).toMatch(/package-ecosystem: npm\n\s+directory: \/worker/);
     const [, bricks = ''] =

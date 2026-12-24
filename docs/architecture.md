@@ -106,7 +106,7 @@ Everything is in `.github/workflows/`; the site is **built once** and the **same
 | `registrar-drift.yml` | daily cron, manual | read-only `tofu plan` of `infra/registrar/` (OVH read service account, R2 read keys); drift (code 2) opens one issue; skipped green without secrets |
 | `dnssec-check.yml` | manual (`phase`, `key_tag`) | `check:dnssec --dnsviz` on Linux, no secret |
 | `release.yml` | push `main` | release-please |
-| `dependabot-auto-merge.yml` | Dependabot PRs | enables auto-merge (`gh pr merge --auto`, no approval) for patch/minor, **except the infra provider** (`opentofu` ecosystem: read changelog, update lock, plan) |
+| `dependabot-auto-merge.yml` | Dependabot PRs | enables auto-merge (`gh pr merge --auto`, no approval) for patch/minor, **except a 0.x minor** (breaking in semver) and **the infra provider** (`opentofu` ecosystem: read changelog, update lock, plan) |
 
 - Every triggered workflow has `concurrency` (release never cancelled); Dependabot `cooldown` 7 days and follows the four OpenTofu bricks; the auto-merge job checks the PR **author** and head repo, never `github.actor`.
 - **Pages token isolation** (#489, `scripts/workflows-pages.test.mjs`): only `pages` and `pages-preview` reference `CLOUDFLARE_API_TOKEN_PAGES`. Both install the Worker lockfile with `--ignore-scripts`, build nothing, restore no cache and upload the `site` artifact tested by `e2e`. This does not cover code that runs at run time (Wrangler and its dependencies) nor a trapped dependency that alters `site` during `build` or `e2e`, and Cloudflare cannot limit the token to preview branches: a repository writer who edits the workflow in a PR can still reach production with it.
