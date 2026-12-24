@@ -43,4 +43,11 @@ describe('provenance du site déployé (#505)', () => {
     expect(digestOf(signing)).toBeTruthy();
     expect(digestOf(pages)).toBe(digestOf(signing));
   });
+
+  it('part de paquets dont la signature est vérifiée avant le build', () => {
+    const build = readFileSync('.github/workflows/build.yml', 'utf8');
+    expect(build).toMatch(
+      /^ +- run: npm ci\n(?: +#.*\n)* +- run: npm audit signatures\n +- run: npm run build\n/m,
+    );
+  });
 });
