@@ -1,0 +1,30 @@
+name: Certificate chain
+
+# Aucune CA P-256 dans la chaîne servie par les deux sites (paulperigault.fr et
+# design.paulperigault.dev) et les autres hôtes des deux zones. Avertissement jusqu'au 2027-01-15,
+# échec ensuite (scripts/lib/cert-chain.mjs). Chaque jour et à la demande. Lecture seule, aucun secret.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  check-cert-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+      # Aucun `npm ci` : le contrôle n'utilise que Node.
+      - run: npm run check:cert-chain
