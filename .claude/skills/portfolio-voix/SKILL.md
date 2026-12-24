@@ -15,7 +15,7 @@ Tout texte lu par un visiteur ou un recruteur, et toute relecture d'un texte pro
   (`src/content/{fr,en}/*.json`). Sans fait, la phrase part.
 - Ne pas répéter ce qu'une autre section dit. `docs/audit-ia.md` (B2) a relevé le même paragraphe trois fois ; la
   répétition volontaire est réservée aux machines : nom, rôle, employeur, école restent identiques partout
-  (`CLAUDE.md`, GEO).
+  (`docs/architecture.md`, GEO).
 - L'anglais est réécrit, jamais calqué : il suit le sens, pas l'ordre des mots, et garde les mêmes faits.
 - Une convention par texte : apostrophes (droites `'` ou courbes `’`), guillemets (« » avec espaces insécables en
   français), vouvoiement ou tutoiement. Le site vouvoie et dit « je » (`contact.form.*`).
