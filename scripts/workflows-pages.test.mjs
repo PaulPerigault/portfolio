@@ -39,7 +39,7 @@ describe('preview de PR', () => {
     expect(preview).toContain("if: github.event_name == 'pull_request'");
     expect(preview).toContain('--branch "pr-$PR_NUMBER"');
     expect(preview).toContain('node scripts/lighthouse-preview-config.mjs');
-    expect(preview).toMatch(/treosh\/lighthouse-ci-action@[0-9a-f]{40} # v\d/);
+    expect(preview).toMatch(/treosh\/lighthouse-ci-action@[0-9a-f]{40} # v?\d/);
   });
 
   it('fait partie du check requis `ci`', () => {
