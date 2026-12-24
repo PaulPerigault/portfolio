@@ -1,10 +1,10 @@
-# Protections et Actions du dépôt design-system : rulesets `develop` et `main` (PR obligatoire,
+# Protections et Actions du dépôt design-system : ruleset `main` (PR obligatoire,
 # squash seul, check `ci`, 0 approbation : projet mené seul), actions autorisées restreintes,
 # environnements protégés pour la publication npm (OIDC) et le déploiement des docs.
 resource "github_repository_ruleset" "design_system" {
-  for_each = { for pair in setproduct(tolist(local.ds), ["develop", "main"]) : pair[1] => pair[0] }
+  for_each = { for repo in local.ds : "main" => repo }
 
-  name        = "${each.key}-protect"
+  name        = each.key
   repository  = github_repository.design_system[each.value].name
   target      = "branch"
   enforcement = "active"
@@ -38,8 +38,6 @@ resource "github_repository_ruleset" "design_system" {
       }
     }
   }
-
-  depends_on = [github_branch.design_system_main]
 }
 
 # Actions : celles de GitHub et la liste fermée des actions tierces épinglées par SHA.
@@ -53,7 +51,12 @@ resource "github_actions_repository_permissions" "design_system" {
   allowed_actions_config {
     github_owned_allowed = true
     verified_allowed     = false
-    patterns_allowed     = ["googleapis/release-please-action@*", "zizmorcore/zizmor-action@*"]
+    patterns_allowed = [
+      "dependabot/fetch-metadata@*",
+      "googleapis/release-please-action@*",
+      "ossf/scorecard-action@*",
+      "zizmorcore/zizmor-action@*",
+    ]
   }
 }
 

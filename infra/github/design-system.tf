@@ -1,6 +1,6 @@
 # Dépôt PaulPerigault/design-system (paquets npm @paulperigault/*), créé par `gh repo create` puis
 # adopté ici (imports.tf). Squash seul, message = corps de la PR (aucune signature d'outil, règle
-# commitlint du dépôt). `main` est créée depuis `develop` par l'apply du propriétaire.
+# commitlint du dépôt). `main` est la seule branche de travail et la branche par défaut.
 locals {
   ds       = var.design_system ? toset(["design-system"]) : toset([])
   ds_check = "ci"
@@ -21,10 +21,11 @@ resource "github_repository" "design_system" {
   has_discussions = false
   is_template     = false
 
-  allow_merge_commit          = false
-  allow_squash_merge          = true
-  allow_rebase_merge          = false
-  allow_auto_merge            = false
+  allow_merge_commit = false
+  allow_squash_merge = true
+  allow_rebase_merge = false
+  # Le workflow dependabot-automerge du dépôt en dépend.
+  allow_auto_merge            = true
   allow_update_branch         = true
   delete_branch_on_merge      = true
   web_commit_signoff_required = false
@@ -52,16 +53,17 @@ resource "github_branch_default" "design_system" {
   for_each = local.ds
 
   repository = github_repository.design_system[each.key].name
-  branch     = "develop"
+  branch     = "main"
 }
 
-# `main` n'existe pas avant l'apply : créée depuis `develop`, puis protégée par son ruleset.
-resource "github_branch" "design_system_main" {
-  for_each = local.ds
+# `main` n'est plus gérée comme ressource : `source_branch = "develop"` n'existe plus, et changer cet
+# attribut remplacerait la branche. Elle sort du state sans être détruite.
+removed {
+  from = github_branch.design_system_main
 
-  repository    = github_repository.design_system[each.key].name
-  branch        = "main"
-  source_branch = "develop"
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "github_repository_vulnerability_alerts" "design_system" {
