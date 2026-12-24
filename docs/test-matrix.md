@@ -37,6 +37,8 @@ Chaque fonctionnalité est couverte par au moins un test **e2e Playwright** (FR 
 | Régression visuelle (FR/EN, clair/sombre, mobile/desktop)                                             | #201  | `visual.spec.ts` (job CI `visual` uniquement)                                                                                                                                                                  |
 | En-tête sous les ancres, repères distincts, page courante du pied de page                             | #457  | `header-landmarks.spec.ts`                                                                                                                                                                                     |
 
+Site de secours Caddy : hors tableau (aucune page nouvelle), testé par `scripts/fallback.test.mjs` et `npm run check:fallback`.
+
 ## Conventions
 
 - Sélecteurs par **rôle et nom accessible** ; `data-*` seulement pour les hooks de comportement (`data-menu-open`, `data-theme-toggle`…). Jamais par position dans le DOM (`nth(2)`).

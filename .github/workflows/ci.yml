@@ -80,6 +80,26 @@ jobs:
       # Aucun `npm ci` : le script n'utilise que Node et scripts/lib.
       - run: npm run check:links
 
+  # Site de secours (ADR-0013) : Caddy sert l'artefact sur la boucle locale ; TLS, clés, en-têtes, 404.
+  fallback:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: dist
+      - uses: ./.github/actions/setup-caddy
+      # Aucun `npm ci` : le contrôle n'utilise que Node, Caddy et scripts/lib.
+      - run: npm run check:fallback
+
   # Régression visuelle (#201, docs/visual-regression.md) : image Playwright épinglée par digest,
   # la même que `npm run test:visual:update` (scripts/lib/visual-image.mjs). Une référence absente
   # est écrite par Playwright et publiée en artefact `visual-snapshots`, à relire puis à commiter.
@@ -441,7 +461,7 @@ jobs:
   # Point de contrôle unique (check requis `ci`) : vert seulement si TOUT le reste est vert.
   ci:
     if: ${{ always() }}
-    needs: [verify, build, e2e, links, lighthouse, visual, pages-preview, pages-preview-lighthouse, worker, infra, tofu-plan, zizmor, code-scan]
+    needs: [verify, build, e2e, links, fallback, lighthouse, visual, pages-preview, pages-preview-lighthouse, worker, infra, tofu-plan, zizmor, code-scan]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

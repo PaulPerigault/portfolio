@@ -2,7 +2,7 @@
 // règles de Pages : toutes les règles qui correspondent s'appliquent (valeurs d'un même en-tête
 // jointes par « , »), `! Nom` retire un en-tête posé par une règle précédente, `*` = n'importe quoi.
 
-const toRegex = (pattern) =>
+export const toRegex = (pattern) =>
   new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
 
 /** @param {string} text @returns {{ pattern: string, set: [string, string][], detach: string[] }[]} */

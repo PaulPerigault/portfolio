@@ -1,0 +1,31 @@
+name: Installer Caddy
+description: >-
+  Binaire officiel de Caddy, épinglé et vérifié par sa somme SHA-256 ; aucune action tierce. Mise à
+  jour : nouvelle version ici et dans scripts/check-fallback.mjs, somme calculée sur l'archive et
+  comparée à caddy_<version>_checksums.txt de la release (SHA-512).
+
+inputs:
+  version:
+    description: Version de Caddy (sans le « v »)
+    default: 2.11.9
+  sha256:
+    description: SHA-256 de caddy_<version>_linux_amd64.tar.gz
+    default: 5b8cb7faf8726a2028ad96a66e54e6e81e8f361bc6175e5d22bbd997cc5177fb
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CADDY_VERSION: ${{ inputs.version }}
+        CADDY_SHA256: ${{ inputs.sha256 }}
+      run: |
+        archive="caddy_${CADDY_VERSION}_linux_amd64.tar.gz"
+        cd "$RUNNER_TEMP"
+        curl -fsSLO "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/${archive}"
+        echo "${CADDY_SHA256}  ${archive}" | sha256sum -c -
+        mkdir -p caddy-bin
+        tar -xzf "${archive}" -C caddy-bin caddy
+        # Dossier déjà dans le PATH : aucune écriture dans $GITHUB_PATH (zizmor github-env).
+        sudo install -m 0755 caddy-bin/caddy /usr/local/bin/caddy
+        caddy version
