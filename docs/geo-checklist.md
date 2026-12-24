@@ -1,6 +1,6 @@
 # GEO — être connu des moteurs et des IA
 
-Le dépôt fait tout ce qui est automatisable (voir `CLAUDE.md`, section « GEO »). Les actions ci-dessous ne peuvent pas être faites depuis le code : elles relèvent du propriétaire du site.
+Le dépôt fait tout ce qui est automatisable (voir `docs/architecture.md`, section « GEO »). Les actions ci-dessous ne peuvent pas être faites depuis le code : elles relèvent du propriétaire du site.
 
 ## À faire une fois
 

@@ -50,6 +50,6 @@ Dès qu'un changement doit aboutir dans `develop` : code, contenu, documentation
 
 ## Sources du dépôt
 
-- `CLAUDE.md` (Git workflow, Working rules, CI/CD)
+- `CLAUDE.md` (Git workflow, Working rules), `docs/architecture.md` (CI/CD)
 - `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`
 - `docs/test-matrix.md`, `scripts/check-test-matrix.mjs`, `scripts/guard-pr-merge.mjs`

@@ -32,7 +32,7 @@ de teinte 270,7, Atkinson Hyperlegible Next, aucun build de jetons personnalisé
 - Couleur en dur (`#fff`, `rgb(`), palette Tailwind (`bg-blue-500`), valeur arbitraire (`w-[13px]`).
 - `font-serif`, `font-mono` sur un titre ou un libellé (le mono reste pour code, identifiants, empreintes, métadonnées), toute capitale en étiquette (`uppercase`, avec ou sans `tracking-`), rayon autre que `rounded-control` / `rounded-surface`.
 - Formules creuses de `scripts/lib/generic-phrases.mjs` (« passionné par », « cutting-edge », « solutions innovantes »).
-- Hors du script, mais écrits dans `CLAUDE.md` : numéros de section, pastilles-tags, `dark:` classes.
+- Hors du script, mais écrits dans `.claude/rules/site.md` : numéros de section, pastilles-tags, `dark:` classes.
 
 ## Procédure
 
