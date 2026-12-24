@@ -33,6 +33,7 @@
     "check:live": "node scripts/check-live.mjs",
     "check:cert-chain": "node scripts/check-cert-chain.mjs",
     "check:transport": "node scripts/check-transport.mjs",
+    "check:fallback": "node scripts/check-fallback.mjs",
     "check:dns": "node scripts/check-dns.mjs",
     "check:dnssec": "node scripts/check-dnssec.mjs",
     "test:visual:update": "node scripts/visual-update.mjs",
