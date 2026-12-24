@@ -412,10 +412,22 @@ jobs:
           advanced-security: false
           annotations: true
 
+  # gitleaks et codeql de security.yml, rendus bloquants par l'agrégat `ci`.
+  # Sur push, security.yml les lance lui-même.
+  security:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/security.yml
+    with:
+      gate: true
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+
   # Point de contrôle unique (check requis `ci`) : vert seulement si TOUT le reste est vert.
   ci:
     if: ${{ always() }}
-    needs: [verify, build, e2e, links, lighthouse, visual, pages-preview, worker, infra, tofu-plan, zizmor]
+    needs: [verify, build, e2e, links, lighthouse, visual, pages-preview, worker, infra, tofu-plan, zizmor, security]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -29,7 +29,9 @@ describe('workflows GitHub Actions (DevSecOps)', () => {
 
   it('ne donnent aucun droit d’écriture inutile aux workflows de vérification', () => {
     for (const name of ['ci.yml', 'e2e.yml', 'build.yml']) {
-      expect(text(name), name).not.toMatch(/: write/);
+      // Seule exception : le droit que codeql demande, sur le job qui appelle security.yml.
+      const rest = text(name).replace(/^ {6}security-events: write\n/m, '');
+      expect(rest, name).not.toMatch(/: write/);
     }
   });
 
@@ -71,7 +73,7 @@ describe('workflows GitHub Actions (DevSecOps)', () => {
   it('expose les checks requis par la protection de branche : ci (agrégat) et commitlint', () => {
     const ci = text('ci.yml');
     expect(ci).toMatch(
-      /^ {2}ci:\n {4}if: \$\{\{ always\(\) \}\}\n {4}needs: \[verify, build, e2e, links, lighthouse, visual, pages-preview, worker, infra, tofu-plan, zizmor\]/m,
+      /^ {2}ci:\n {4}if: \$\{\{ always\(\) \}\}\n {4}needs: \[verify, build, e2e, links, lighthouse, visual, pages-preview, worker, infra, tofu-plan, zizmor, security\]/m,
     );
     expect(ci).toMatch(/^ {2}commitlint:/m);
   });
