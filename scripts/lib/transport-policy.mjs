@@ -17,6 +17,19 @@ export function caaAuthorities(variables) {
 
 export const dmarcOf = (record) => record.match(/;\s*p=(none|quarantine|reject)\s*(;|$)/)?.[1];
 
+const STRENGTH = ['none', 'quarantine', 'reject'];
+
+/** Ce qui rend un DMARC valide plus faible que `policy` : `p`, `sp` (sous-domaines) ou `pct`. */
+export function dmarcWeakness(record, policy) {
+  const tag = (name) => record.match(new RegExp(`;\\s*${name}=([^;\\s]+)`))?.[1];
+  const expected = STRENGTH.indexOf(policy);
+  const weak = ['p', 'sp']
+    .filter((name) => tag(name) && STRENGTH.indexOf(tag(name)) < expected)
+    .map((name) => `${name}=${tag(name)}, attendu p=${policy}`);
+  const pct = tag('pct') ?? '100';
+  return pct === '100' ? weak : [...weak, `pct=${pct}, attendu 100`];
+}
+
 const policy = (match, what) => required([null, dmarcOf(required(match, what))], what);
 
 /** `.dev` : argument `dmarc_policy` de infra/main.tf. */

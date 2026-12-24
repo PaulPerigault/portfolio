@@ -65,6 +65,11 @@ describe('checkZone', () => {
     expect(failed(await run(DEV, { dmarc }))).not.toContain(`dmarc-weak:${DEV}`);
   });
 
+  it.each(['p=quarantine; pct=50', 'p=reject; sp=none'])('refuse le DMARC « %s »', async (tags) => {
+    const dmarc = { value: [[`v=DMARC1; ${tags}`]] };
+    expect(failed(await run(DEV, { dmarc }))).toContain(`dmarc-weak:${DEV}`);
+  });
+
   it('échoue quand un résolveur ne valide pas la zone signée', async () => {
     const A = { ...recorded[FR].query['1.1.1.1'].A, ad: false };
     const results = await run(FR, { answers: { '8.8.8.8': { A } } });

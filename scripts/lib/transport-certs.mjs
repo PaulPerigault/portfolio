@@ -29,6 +29,15 @@ function expiryResult(report, host, suffix, now) {
   return result(`expiry:${host}${suffix}`, problems, `expiration ${notAfter}`);
 }
 
+/** Verdicts de testssl.sh : nom de l'hôte couvert, chaîne reconnue par ses magasins d'autorités. */
+function trustResult(report, host, suffix) {
+  const problems = ['cert_trust', 'cert_chain_of_trust']
+    .map((id) => [id, report.get(`${id}${suffix}`)])
+    .filter(([, entry]) => entry?.severity !== 'OK')
+    .map(([id, entry]) => `${id} : ${entry?.finding ?? 'absent'}`);
+  return result(`trust:${host}${suffix}`, problems);
+}
+
 function chainResult(report, host, suffix, now) {
   const id = `cert:${host}${suffix}`;
   try {
@@ -46,5 +55,6 @@ export function certResults(report, host, now) {
   return all.flatMap((suffix) => [
     chainResult(report, host, suffix, now),
     expiryResult(report, host, suffix, now),
+    trustResult(report, host, suffix),
   ]);
 }

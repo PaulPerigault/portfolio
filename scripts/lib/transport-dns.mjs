@@ -1,11 +1,10 @@
 // DNS des deux zones : CAA, DMARC, DS et validation DNSSEC. Résolveur et transport injectés.
 import { TYPES } from './dns-wire.mjs';
-import { dmarcOf, normalizeCaa } from './transport-policy.mjs';
+import { dmarcOf, dmarcWeakness, normalizeCaa } from './transport-policy.mjs';
 import { result } from './transport-result.mjs';
 
 // Deux exploitants distincts : 1.1.1.1 est à Cloudflare, qui sert aussi les zones.
 export const RESOLVERS = ['1.1.1.1', '8.8.8.8'];
-const STRENGTH = ['none', 'quarantine', 'reject'];
 
 /** Liste vide pour les seuls codes d'absence : toute autre erreur reste un échec. */
 const orEmpty = (codes, lookup) =>
@@ -33,10 +32,9 @@ async function dmarcResults(zone, resolver, policy) {
   const records = txt.map((chunks) => chunks.join('')).filter((r) => r.startsWith('v=DMARC1'));
   if (records.length === 0) return [result(`dmarc-absent:${zone}`, ['aucun DMARC'])];
   const present = result(`dmarc-absent:${zone}`, []);
-  const found = records.length === 1 ? dmarcOf(records[0]) : undefined;
-  if (!found) return [present, result(`dmarc-invalid:${zone}`, [records.join(' | ')])];
-  const weak = STRENGTH.indexOf(found) < STRENGTH.indexOf(policy);
-  return [present, result(`dmarc-weak:${zone}`, weak ? [`p=${found}, attendu p=${policy}`] : [])];
+  if (records.length > 1 || !dmarcOf(records[0]))
+    return [present, result(`dmarc-invalid:${zone}`, [records.join(' | ')])];
+  return [present, result(`dmarc-weak:${zone}`, dmarcWeakness(records[0], policy))];
 }
 
 async function dnssecResults(zone, query) {
