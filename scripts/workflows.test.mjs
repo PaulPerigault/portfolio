@@ -29,8 +29,9 @@ describe('workflows GitHub Actions (DevSecOps)', () => {
 
   it('ne donnent aucun droit d’écriture inutile aux workflows de vérification', () => {
     for (const name of ['ci.yml', 'e2e.yml', 'build.yml']) {
-      // Seule exception : le droit que codeql demande, sur le job qui appelle security.yml.
-      const rest = text(name).replace(/^ {6}security-events: write\n/m, '');
+      // Seule exception : le droit que codeql demande, sur le job de ci.yml qui appelle security.yml.
+      const call = /^ {2}security:\n(?: {4}.*\n)*? {6}security-events: write\n/m;
+      const rest = name === 'ci.yml' ? text(name).replace(call, '') : text(name);
       expect(rest, name).not.toMatch(/: write/);
     }
   });

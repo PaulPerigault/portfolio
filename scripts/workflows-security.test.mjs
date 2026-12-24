@@ -29,6 +29,10 @@ describe('contrôles de sécurité bloquants (security.yml appelé par ci.yml)',
     }
   });
 
+  it('garde une seule catégorie CodeQL, pour comparer une PR à sa base', () => {
+    expect(job(security, 'codeql')).toContain('category: .github/workflows/security.yml:codeql');
+  });
+
   it('laisse audit et sbom hors du mode bloquant', () => {
     for (const name of ['audit', 'sbom']) {
       expect(job(security, name), name).toContain('if: ${{ !inputs.gate }}');
