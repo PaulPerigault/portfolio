@@ -1,8 +1,8 @@
 name: Deploy
 
-# Déploiement de `main` sur Cloudflare Pages (ADR-0008) : build unique → e2e sur l'artefact →
-# provenance → publication du MÊME artefact → IndexNow. Le déclencheur planifié reconstruit chaque
-# semaine (données GitHub, lastmod, security.txt) sans commit.
+# Déploiement de `main` sur Cloudflare Pages (ADR-0008) : build unique → provenance signée → e2e sur
+# l'artefact → provenance vérifiée → publication du MÊME artefact → IndexNow. Le déclencheur planifié
+# reconstruit chaque semaine (données GitHub, lastmod, security.txt) sans commit.
 on:
   push:
     branches: [main]
@@ -23,8 +23,30 @@ jobs:
     with:
       ref: main
 
-  e2e:
+  # Provenance SLSA (#202, #505), signée par l'identité OIDC du run, sans jeton Cloudflare ni code du
+  # dépôt. SHA256SUMS résume tout dist/ : un fichier changé, ajouté ou retiré change son empreinte.
+  provenance:
     needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: dist
+      - name: Empreintes
+        run: (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            SHA256SUMS
+            dist/**
+
+  e2e:
+    needs: provenance
     uses: ./.github/workflows/e2e.yml
     with:
       ref: main
@@ -37,8 +59,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write
-      attestations: write
+      attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -55,11 +76,17 @@ jobs:
         with:
           name: site
           path: dist
-      # Provenance SLSA de l'artefact testé puis déployé (#202), signée par l'identité OIDC du run :
-      # `gh attestation verify <fichier> --repo PaulPerigault/portfolio`.
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: 'dist/**'
+      # Les fichiers reçus sont ceux que ce workflow a signés dans un run de ce commit, sinon rien ne
+      # part. Le cron tourne depuis develop et construit main : branche et commit désignent le run.
+      - name: Vérifier la provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$GITHUB_REF" in refs/heads/main | refs/heads/develop) ;; *) exit 1 ;; esac
+          (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > SHA256SUMS
+          gh attestation verify SHA256SUMS --repo PaulPerigault/portfolio \
+            --signer-workflow "PaulPerigault/portfolio/.github/workflows/deploy.yml" \
+            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
       - name: Envoi en production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_PAGES }}
