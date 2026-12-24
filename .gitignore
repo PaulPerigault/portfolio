@@ -77,6 +77,9 @@ crash.log
 # Wrangler (dev local du Worker)
 .wrangler/
 
+# En-têtes du site de secours, générés depuis public/_headers
+/fallback/headers.caddy
+
 # Mesures locales de npm run bench
 /bench-results.json
 
