@@ -47,6 +47,8 @@ Procédure du propriétaire :
    - puis `npm run check:live`.
 5. Retour arrière (un revert ne suffit pas) : ajouter `min_version = "1.2"` au bloc `module "zone_tls"` de `infra/main.tf`, puis `npm run infra:tf -- plan -out=tls12.tfplan '-target=module.zone_tls'` et `npm run infra:tf -- apply tls12.tfplan`.
 
+**Certificats** : Cloudflare les émet et les renouvelle seul, rien n'est à commander ni à changer. Il réémet en P-384 toute chaîne qui contient une CA P-256 d'ici au 15 janvier 2027 ([annonce](https://blog.cloudflare.com/pq-your-domain/)), avant que Windows (23 février) puis Chrome, Edge et Apple (15 mars) la refusent. `npm run check:cert-chain` (chaque jour, `cert-chain.yml`) lit la chaîne des six hôtes publics : une CA P-256 donne un avertissement jusqu'au 15 janvier 2027, un échec ensuite. En cas d'échec, regarder _SSL/TLS → Edge Certificates_ dans la zone (et le domaine personnalisé dans _Workers & Pages_ pour un hôte Pages), puis ouvrir un ticket chez Cloudflare. P-384 n'est pas post-quantique : c'est une marge, en attendant des CA post-quantiques.
+
 ## 4. Moteurs de recherche
 
 - **Google Search Console** : propriété de type **Domaine** (`paulperigault.fr`) vérifiée par un enregistrement DNS `TXT` (module `zone-fr`, variable `google_site_verification` ; couvre aussi les sous-domaines, sans toucher au code). Soumettre `https://paulperigault.fr/sitemap-index.xml`.
