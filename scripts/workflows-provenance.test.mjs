@@ -2,6 +2,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+// L'étape entière, espaces réduits : une commande commentée, un `|| true` ou une option retirée échoue.
+const VERIFY = [
+  'name: Vérifier la provenance env: GH_TOKEN: ${{ github.token }} run: |',
+  'case "$GITHUB_REF" in refs/heads/main | refs/heads/develop) ;; *) exit 1 ;; esac',
+  '(cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > SHA256SUMS',
+  'gh attestation verify SHA256SUMS --repo PaulPerigault/portfolio \\',
+  '--signer-workflow "PaulPerigault/portfolio/.github/workflows/deploy.yml" \\',
+  '--source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners',
+].join(' ');
+
 describe('provenance du site déployé (#505)', () => {
   const deploy = readFileSync('.github/workflows/deploy.yml', 'utf8');
   const [signing, rest = ''] = (deploy.split(/^ {2}provenance:\n/m)[1] ?? '').split(/^ {2}e2e:\n/m);
@@ -18,12 +28,15 @@ describe('provenance du site déployé (#505)', () => {
   });
 
   it('est vérifiée avant l’envoi, par un job qui ne peut pas signer', () => {
-    const verify = pages.indexOf('gh attestation verify SHA256SUMS');
-    expect(verify).toBeGreaterThan(pages.indexOf('actions/download-artifact@'));
-    expect(verify).toBeLessThan(pages.indexOf('wrangler pages deploy'));
-    expect(pages).toContain('--source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"');
-    expect(pages).toContain('/.github/workflows/deploy.yml"');
-    expect(pages).not.toMatch(/id-token: write|attestations: write|continue-on-error: true\n +env/);
+    const steps = pages.split(/^ {6}- /m);
+    const at = (start) => steps.findIndex((step) => step.startsWith(start));
+    const verify = at('name: Vérifier la provenance');
+    expect(verify).toBeGreaterThan(at('uses: actions/download-artifact@'));
+    expect(at('name: Envoi en production')).toBe(verify + 1);
+    expect(steps[verify].replace(/\s+/g, ' ').trim()).toBe(VERIFY);
+    // Ni l'étape ni l'envoi ne peuvent être sautés ou tolérés en échec.
+    expect(steps[verify] + steps[verify + 1]).not.toMatch(/^ +(?:if|continue-on-error):/m);
+    expect(pages).not.toMatch(/id-token: write|attestations: write/);
   });
 
   it('porte sur les mêmes empreintes à la signature et à la vérification', () => {

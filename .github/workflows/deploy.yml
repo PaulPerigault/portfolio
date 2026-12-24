@@ -76,11 +76,13 @@ jobs:
         with:
           name: site
           path: dist
-      # Les fichiers reçus sont ceux que ce workflow a signés pour ce commit, sinon rien ne part.
+      # Les fichiers reçus sont ceux que ce workflow a signés dans un run de ce commit, sinon rien ne
+      # part. Le cron tourne depuis develop et construit main : branche et commit désignent le run.
       - name: Vérifier la provenance
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          case "$GITHUB_REF" in refs/heads/main | refs/heads/develop) ;; *) exit 1 ;; esac
           (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > SHA256SUMS
           gh attestation verify SHA256SUMS --repo PaulPerigault/portfolio \
             --signer-workflow "PaulPerigault/portfolio/.github/workflows/deploy.yml" \
