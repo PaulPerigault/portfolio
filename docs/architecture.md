@@ -3,7 +3,7 @@
 How the site, the Worker, the infrastructure and the CI are built, and why. The working rules are in `CLAUDE.md`; this
 file is read by section, when a change touches that area. A structural change updates it in the same PR.
 
-Migrated from Angular 22 to Astro (epic [#64](https://github.com/PaulPerigault/PaulPerigault.github.io/issues/64)); reasoning and before/after measures in `docs/adr/` (ADR-0001 to 0005). ADR-0006 = visual identity (replaced by ADR-0012, charter v2: the portfolio follows the published `@paulperigault/*` design system), ADR-0007 = contact form (Worker + Turnstile + Resend + Terraform, option A ownership split), ADR-0011 = design-system repository and docs in IaC; ADR-0008 = OpenTofu, Cloudflare Pages hosting prepared, Docker removed; amended 2026-10-19: the `.fr` DNS zone moves to Cloudflare **in IaC**, OVH stays registrar with only 3 manual actions (disable DNSSEC, change NS, publish DS).
+Migrated from Angular 22 to Astro (epic [#64](https://github.com/PaulPerigault/PaulPerigault.github.io/issues/64)); reasoning and before/after measures in `docs/adr/` (ADR-0001 to 0005). ADR-0006 = visual identity (replaced by ADR-0012, charter v2: the portfolio follows the published `@paulperigault/*` design system), ADR-0007 = contact form (Worker + Turnstile + Resend + Terraform, option A ownership split), ADR-0011 = design-system repository and docs in IaC; ADR-0013 = Caddy fallback host, ADR-0014 = provider threat model; ADR-0008 = OpenTofu, Cloudflare Pages hosting prepared, Docker removed; amended 2026-10-19: the `.fr` DNS zone moves to Cloudflare **in IaC**, OVH stays registrar with only 3 manual actions (disable DNSSEC, change NS, publish DS).
 
 ## Architecture
 
