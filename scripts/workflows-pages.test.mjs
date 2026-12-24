@@ -39,7 +39,6 @@ describe('isolation du jeton Pages (#489)', () => {
   it.each(holders)('$id : aucune installation avec scripts, aucun build', ({ block }) => {
     const commands = commandsOf(block);
     expect(commands.match(PACKAGE_MANAGER)).toEqual(['npm ci --prefix worker --ignore-scripts']);
-    // Une action locale pourrait installer sans que ce test le voie.
     expect(commands).not.toMatch(/uses: \.\//);
   });
 
