@@ -54,6 +54,13 @@ import {
   id       = each.key
 }
 
+# Ruleset `main` créé à la main le 2026-10-28 : importé pour ne pas en ajouter un second.
+import {
+  for_each = local.ds
+  to       = github_repository_ruleset.design_system["main"]
+  id       = "${each.key}:26044129"
+}
+
 import {
   for_each = local.ds
   to       = github_branch_default.design_system[each.key]

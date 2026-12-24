@@ -66,8 +66,24 @@ describe('infra/github, dépôt design-system (#268)', () => {
     expect(dsProtections).toMatch(/allowed_merge_methods\s*=\s*\["squash"\]/);
   });
 
-  it('protège develop et main sans relecture humaine, environnements limités à main', () => {
-    expect(dsProtections).toMatch(/\["develop", "main"\]/);
+  it('garde main par défaut et la sort du state sans la détruire', () => {
+    expect(ds).toMatch(/"github_branch_default" "design_system" \{[^}]*branch\s*=\s*"main"/);
+    expect(ds).not.toMatch(/resource "github_branch" /);
+    const removed = /removed \{\s*from = github_branch\.design_system_main\s*lifecycle \{/;
+    expect(ds).toMatch(new RegExp(removed.source + /\s*destroy = false/.source));
+    expect(dsProtections).not.toMatch(/github_branch\./);
+  });
+
+  it('autorise les seules actions tierces utilisées par le dépôt', () => {
+    const list = /patterns_allowed\s*=\s*\[([^\]]*)\]/.exec(dsProtections)?.[1] ?? '';
+    const actions = [...list.matchAll(/"([^"]+)@\*"/g)].map((m) => m[1]).join(' ');
+    expect(actions).toBe(
+      'dependabot/fetch-metadata googleapis/release-please-action ossf/scorecard-action zizmorcore/zizmor-action',
+    );
+  });
+
+  it('protège main sans relecture humaine, environnements limités à main', () => {
+    expect(dsProtections).toMatch(/for repo in local\.ds : "main" => repo/);
     expect(dsProtections).toMatch(/required_approving_review_count\s*=\s*0/);
     expect(dsProtections).toMatch(/\["npm-publish", "docs-deploy"\]/);
     expect(dsProtections).toMatch(/branch_pattern = "main"/);
