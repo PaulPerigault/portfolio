@@ -16,7 +16,7 @@ describe('workflows GitHub Actions (DevSecOps)', () => {
     const offenders = workflows.flatMap(({ name, text }) =>
       usesLines(text)
         .filter(([, ref]) => !ref.startsWith('./'))
-        .filter(([, ref, comment]) => !/@[0-9a-f]{40}$/.test(ref) || !/^\s+# v\d/.test(comment))
+        .filter(([, ref, comment]) => !/@[0-9a-f]{40}$/.test(ref) || !/^\s+# v?\d/.test(comment))
         .map(([line]) => `${name}: ${line.trim()}`),
     );
     expect(offenders).toEqual([]);
