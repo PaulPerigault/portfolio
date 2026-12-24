@@ -11,6 +11,7 @@ Services du portfolio hébergés chez Cloudflare : la zone `paulperigault.dev` (
 | `modules/canonical-redirect` | redirection 301 vers `https://paulperigault.fr` : `.dev` et `www.dev` (ruleset **importé**), `www.fr`                                         |
 | `modules/dns-caa`            | enregistrements CAA de l'apex (Let's Encrypt, Google Trust Services, SSL.com, Sectigo : autorités de Cloudflare) : `paulperigault.dev` (racine) et `.fr` (`zone-fr`)                |
 | `modules/dns-cname`          | CNAME proxifié vers un projet Pages : `design.paulperigault.dev`, documentation du design system (`module.ds_docs_site`, ADR-0011)                |
+| `modules/zone-tls` | version TLS minimale d'une zone, 1.3 : `paulperigault.dev` et `.fr` ; sans effet sur les hôtes Pages |
 
 La limitation de débit du formulaire est dans `modules/contact-form` (seule règle `http_ratelimit` de l'offre gratuite).
 

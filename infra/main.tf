@@ -66,6 +66,14 @@ module "dev_caa" {
   domain  = var.zone_name
 }
 
+# TLS 1.3 minimum sur les deux zones (docs/infra.md §3) ; sans effet sur les hôtes Pages.
+module "zone_tls" {
+  source   = "./modules/zone-tls"
+  for_each = { dev = data.cloudflare_zone.services.zone_id, fr = module.zone_fr.zone_id }
+
+  zone_id = each.value
+}
+
 # `.dev` et `www.dev` → `.fr` (docs/infra.md §2) ; ruleset créé à la main, importé (imports.tf).
 module "dev_redirect" {
   source = "./modules/canonical-redirect"
