@@ -32,6 +32,11 @@ describe('analyse du code bloquante (code-scan.yml appelé par ci.yml)', () => {
     }
   });
 
+  it('ne lit que l’historique de la PR sur une PR, tout le dépôt ailleurs', () => {
+    const range = "LOG_OPTS: ${{ github.event_name == 'pull_request' && 'HEAD' || '--all' }}";
+    expect(job(scan, 'gitleaks')).toContain(range);
+  });
+
   it('garde une seule catégorie CodeQL, pour comparer une PR à sa base', () => {
     expect(job(scan, 'codeql')).toContain('category: .github/workflows/security.yml:codeql');
   });

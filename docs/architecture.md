@@ -100,7 +100,7 @@ Everything is in `.github/workflows/`; the site is **built once** and the **same
 | `live.yml` | weekly cron (after the redeploy), manual | `npm run check:live` on production: redirects, 8 security headers (exact), robots, AI bots, `security.txt`, real 404, and `paulperigault.github.io` answering 404 (`scripts/lib/retired-host.mjs`) (#208) |
 | `browsers.yml` | weekly cron, manual | e2e on Chromium + Firefox + WebKit (Firefox runs under `xvfb-run` with Mesa, `FIREFOX_XVFB=1`: headless Firefox has no GL driver on a GPU-less runner, so the 3D scene never starts), `check:links -- --external` |
 | `security.yml` | PR + push + weekly | `npm audit`, SBOM |
-| `code-scan.yml` | called by `ci.yml` on PRs, push, weekly | CodeQL and `gitleaks`, blocking on PRs through **`ci`** |
+| `code-scan.yml` | called by `ci.yml` on PRs, push, weekly | CodeQL and `gitleaks`, blocking on PRs through **`ci`**. CodeQL blocks when the analysis fails; a new alert only fails the separate `CodeQL` check, which no ruleset requires |
 | `scorecard.yml` | push develop, weekly, branch-protection change | OpenSSF Scorecard (pinned, `publish_results`, SARIF → Security tab, README badge); single job, no global `env`/`defaults` (Scorecard's own check) |
 | `gitleaks-watch.yml` | weekly cron, manual | opens one issue when a gitleaks release is newer than the pinned one, with version + SHA-256 to copy (`scripts/gitleaks-watch.mjs`, #204) |
 | `registrar-drift.yml` | daily cron, manual | read-only `tofu plan` of `infra/registrar/` (OVH read service account, R2 read keys); drift (code 2) opens one issue; skipped green without secrets |
