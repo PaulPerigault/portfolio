@@ -5,7 +5,7 @@ import { X509Certificate } from 'node:crypto';
 import { connect } from 'node:tls';
 
 /** Tous les hôtes proxifiés des deux zones : chacun peut avoir son propre certificat. */
-const HOSTS = [
+export const HOSTS = [
   'paulperigault.fr',
   'www.paulperigault.fr',
   'paulperigault.dev',

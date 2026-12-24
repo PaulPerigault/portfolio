@@ -1,0 +1,246 @@
+{
+  "paulperigault.fr": {
+    "caa": {
+      "code": "ENODATA"
+    },
+    "dmarc": {
+      "code": "ENODATA"
+    },
+    "query": {
+      "1.1.1.1": {
+        "DS": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [
+            {
+              "name": "paulperigault.fr",
+              "type": 43,
+              "target": null,
+              "keyTag": 2371
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        },
+        "A": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [
+            {
+              "name": "paulperigault.fr",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        }
+      },
+      "8.8.8.8": {
+        "DS": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [
+            {
+              "name": "paulperigault.fr",
+              "type": 43,
+              "target": null,
+              "keyTag": 2371
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        },
+        "A": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [
+            {
+              "name": "paulperigault.fr",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.fr",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        }
+      },
+      "9.9.9.9": {
+        "DS": {
+          "rcode": 5,
+          "ad": false,
+          "answer": [],
+          "authority": []
+        },
+        "A": {
+          "rcode": 5,
+          "ad": false,
+          "answer": [],
+          "authority": []
+        }
+      }
+    }
+  },
+  "paulperigault.dev": {
+    "caa": {
+      "code": "ENODATA"
+    },
+    "dmarc": {
+      "value": [["v=DMARC1; p=none; rua=mailto:contact@paulperigault.fr"]]
+    },
+    "query": {
+      "1.1.1.1": {
+        "DS": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [],
+          "authority": [
+            {
+              "name": "dev",
+              "type": 6,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "dev",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "61ae0lduv82sivmq0ssg6vlg42177mv1.dev",
+              "type": 50,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "61ae0lduv82sivmq0ssg6vlg42177mv1.dev",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ]
+        },
+        "A": {
+          "rcode": 0,
+          "ad": false,
+          "answer": [
+            {
+              "name": "paulperigault.dev",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.dev",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        }
+      },
+      "8.8.8.8": {
+        "DS": {
+          "rcode": 0,
+          "ad": true,
+          "answer": [],
+          "authority": [
+            {
+              "name": "dev",
+              "type": 6,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "dev",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "61ae0lduv82sivmq0ssg6vlg42177mv1.dev",
+              "type": 50,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "61ae0lduv82sivmq0ssg6vlg42177mv1.dev",
+              "type": 46,
+              "target": null,
+              "keyTag": null
+            }
+          ]
+        },
+        "A": {
+          "rcode": 0,
+          "ad": false,
+          "answer": [
+            {
+              "name": "paulperigault.dev",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            },
+            {
+              "name": "paulperigault.dev",
+              "type": 1,
+              "target": null,
+              "keyTag": null
+            }
+          ],
+          "authority": []
+        }
+      },
+      "9.9.9.9": {
+        "DS": {
+          "rcode": 5,
+          "ad": false,
+          "answer": [],
+          "authority": []
+        },
+        "A": {
+          "rcode": 5,
+          "ad": false,
+          "answer": [],
+          "authority": []
+        }
+      }
+    }
+  }
+}

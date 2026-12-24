@@ -1,0 +1,34 @@
+name: Transport watch
+
+# TLS, échange de clés, certificats, en-têtes, CAA, DNSSEC et DMARC des sites publiés
+# (scripts/check-transport.mjs, docs/infra.md §5). Chaque jour et à la demande : un écart non prévu
+# fait échouer le run et ouvre une issue (une seule). Mesure par testssl.sh, image épinglée.
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  check-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+      # Aucun `npm ci` : le contrôle n'utilise que Node et Docker.
+      - run: npm run check:transport -- --report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
