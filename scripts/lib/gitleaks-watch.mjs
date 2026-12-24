@@ -1,11 +1,11 @@
-// Veille des versions de gitleaks : le binaire est épinglé à la main dans security.yml
+// Veille des versions de gitleaks : le binaire est épinglé à la main dans code-scan.yml
 // (version + SHA-256), Dependabot ne le voit pas. Logique pure, réseau injecté par l'appelant.
 
 const VERSION_PIN = /GITLEAKS_VERSION:\s*([\d.]+)/;
 const VERSION_FORMAT = /^\d+\.\d+\.\d+$/;
 const ARCHIVE = (version) => `gitleaks_${version}_linux_x64.tar.gz`;
 
-/** Version épinglée dans le texte de security.yml, ou null. */
+/** Version épinglée dans le texte de code-scan.yml, ou null. */
 export const pinnedVersion = (workflow) => VERSION_PIN.exec(workflow)?.[1] ?? null;
 
 /** `true` si `candidate` (x.y.z) est strictement plus récente que `current`. */
@@ -39,7 +39,7 @@ export const issueBody = ({ current, version, sha256, url }) =>
   [
     `Nouvelle version de gitleaks : **${version}** (épinglée : ${current}). Notes : ${url}`,
     '',
-    'Dans `.github/workflows/security.yml`, job `gitleaks` :',
+    'Dans `.github/workflows/code-scan.yml`, job `gitleaks` :',
     '',
     '```yaml',
     `GITLEAKS_VERSION: ${version}`,

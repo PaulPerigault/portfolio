@@ -14,7 +14,7 @@ const text = (name) => workflows.find((w) => w.name === name)?.text ?? '';
 describe('chaîne d’approvisionnement de la CI', () => {
   it('cherchent des secrets dans tout l’historique Git avec un binaire vérifié', () => {
     const gitleaks =
-      text('security.yml')
+      text('code-scan.yml')
         .split(/^ {2}gitleaks:\n/m)[1]
         ?.split(/^ {2}\w/m)[0] ?? '';
     expect(gitleaks).toContain('fetch-depth: 0');
@@ -44,6 +44,7 @@ describe('chaîne d’approvisionnement de la CI', () => {
       'build.yml',
       'deploy.yml',
       'security.yml',
+      'code-scan.yml',
       'deploy-worker.yml',
     ]) {
       const checkouts = (text(name).match(/actions\/checkout@/g) ?? []).length;

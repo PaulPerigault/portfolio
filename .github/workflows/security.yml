@@ -7,25 +7,18 @@ on:
     branches: [main, develop, 'feat/**']
   schedule:
     - cron: '0 8 * * 1'
-  workflow_call:
-    inputs:
-      gate:
-        description: Appel par ci.yml, seuls les contrôles bloquants tournent
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: security-${{ github.event_name }}-${{ inputs.gate && 'gate' || 'direct' }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   # Site et Worker (deux lockfiles), dès la sévérité modérée (constat S8 du lot 8). `npm audit` lit
   # le lockfile : aucune installation ni script de paquet n'est nécessaire.
   audit:
-    if: ${{ !inputs.gate }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -42,31 +35,7 @@ jobs:
       - run: npm audit --audit-level=moderate
         working-directory: ${{ matrix.directory }}
 
-  # Tout l'historique Git (secretlint, dans `npm run guard`, ne voit que l'arbre courant).
-  # Binaire officiel vérifié par sa somme SHA-256 : pas d'action tierce, aucun droit d'écriture.
-  gitleaks:
-    if: ${{ github.event_name != 'pull_request' || inputs.gate }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      GITLEAKS_VERSION: 8.30.1
-      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Install gitleaks
-        run: |
-          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
-          echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum -c -
-          tar -xzf "${archive}" gitleaks
-      - name: Scan Git history
-        run: ./gitleaks git . --redact --no-banner --verbose
-
   sbom:
-    if: ${{ !inputs.gate }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -85,25 +54,3 @@ jobs:
           name: sbom
           path: sbom.json
           retention-days: 90
-
-  codeql:
-    if: ${{ github.event_name != 'pull_request' || inputs.gate }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      security-events: write
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
-        with:
-          languages: javascript
-      - uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
-      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
-        with:
-          # Même catégorie que l'analyse de develop et main : par défaut elle dépend du workflow appelant,
-          # et GitHub ne saurait plus comparer les alertes d'une PR à celles de sa base.
-          category: .github/workflows/security.yml:codeql

@@ -77,12 +77,12 @@ describe('watchGitleaks', () => {
 describe('workflow gitleaks-watch.yml', () => {
   const workflow = readFileSync('.github/workflows/gitleaks-watch.yml', 'utf8');
 
-  it('tourne chaque semaine, ne peut qu’ouvrir des issues et lit la version de security.yml', () => {
+  it('tourne chaque semaine, ne peut qu’ouvrir des issues et lit la version de code-scan.yml', () => {
     expect(workflow).toMatch(/schedule:\n\s+- cron: '\d+ \d+ \* \* \d'/);
     expect(workflow).toMatch(/^permissions: \{\}$/m);
     expect(workflow).toMatch(/permissions:\n {6}contents: read\n {6}issues: write\n/);
     expect(workflow).toContain('run: node scripts/gitleaks-watch.mjs');
-    expect(pinnedVersion(readFileSync('.github/workflows/security.yml', 'utf8'))).toMatch(
+    expect(pinnedVersion(readFileSync('.github/workflows/code-scan.yml', 'utf8'))).toMatch(
       /^\d+\.\d+\.\d+$/,
     );
   });
