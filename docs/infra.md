@@ -27,6 +27,22 @@ Les en-têtes de sécurité viennent de `public/_headers` (servi par Cloudflare 
 
 **Certificats** : Cloudflare les émet et les renouvelle seul, rien n'est à commander ni à changer. Il réémet en P-384 toute chaîne qui contient une CA P-256 d'ici au 15 janvier 2027 ([annonce](https://blog.cloudflare.com/pq-your-domain/)), avant que Windows (23 février) puis Chrome, Edge et Apple (15 mars) la refusent. `npm run check:cert-chain` (chaque jour, `cert-chain.yml`) lit la chaîne des six hôtes publics : une CA P-256 donne un avertissement jusqu'au 15 janvier 2027, un échec ensuite. En cas d'échec, regarder _SSL/TLS → Edge Certificates_ dans la zone (et le domaine personnalisé dans _Workers & Pages_ pour un hôte Pages), puis ouvrir un ticket chez Cloudflare. P-384 n'est pas post-quantique : c'est une marge, en attendant des CA post-quantiques.
 
+**Part de TLS 1.2** (`npm run infra:tls-stats`, lecture seule) : par hôte des deux zones, sur les 7 derniers jours UTC complets, avec les premiers user agents vus en TLS 1.2. Les comptes sont des estimations échantillonnées, et un user agent peut être imité. Le propriétaire :
+
+1. crée un jeton personnalisé (_My Profile → API Tokens → Create Custom Token_) : _Zone / Analytics / Read_ et _Zone / Zone / Read_ (pour lire l'identifiant des zones), sur les zones `paulperigault.fr` et `paulperigault.dev` seulement, expiration à un jour ;
+2. le saisit sans l'écrire dans un fichier ni dans l'historique du shell :
+
+   ```shell
+   read -rs CLOUDFLARE_ANALYTICS_TOKEN   # coller, puis Entrée : rien ne s'affiche
+   export CLOUDFLARE_ANALYTICS_TOKEN
+   npm run infra:tls-stats
+   unset CLOUDFLARE_ANALYTICS_TOKEN
+   ```
+
+3. révoque le jeton dans la même page.
+
+**Règle de décision**, écrite avant la mesure (`scripts/lib/tls-stats.mjs`), pour chaque hôte : « garder » si un robot utile (Googlebot, Bingbot, DuckDuckBot, Applebot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, LinkedInBot, facebookexternalhit, Slackbot, Twitterbot) est vu en TLS 1.2 ; sinon « données insuffisantes » sous 1000 requêtes TLS ; sinon « Refuser TLS 1.2 » si sa part est sous 1 %, « garder » autrement. On ne sait rien des robots jamais vus. Un refus serait une règle WAF personnalisée sur `cf.tls_version`, qui répond 403 après la négociation : elle ne ferme pas TLS 1.2, elle refuse la page.
+
 ## 4. Moteurs de recherche
 
 - **Google Search Console** : propriété de type **Domaine** (`paulperigault.fr`) vérifiée par un enregistrement DNS `TXT` (module `zone-fr`, variable `google_site_verification` ; couvre aussi les sous-domaines, sans toucher au code). Soumettre `https://paulperigault.fr/sitemap-index.xml`.

@@ -84,6 +84,14 @@ module "fr_www_redirect" {
   target_origin = local.canonical_origin
 }
 
+# DNSSEC du `.dev`. Son registrar est Cloudflare (RDAP, 2026-12-24) : il publie le DS lui-même, un à
+# deux jours après la signature. Aucune étape chez OVH, à la différence du `.fr`.
+module "dev_dnssec" {
+  source = "./modules/zone-dnssec"
+
+  zone_id = data.cloudflare_zone.services.zone_id
+}
+
 # Documentation du design system (#268) : projet Pages dédié, construit par Cloudflare depuis
 # PaulPerigault/design-system (production `main`, une preview par PR, D-036), servi sur `design.paulperigault.dev` par un CNAME proxifié. Hôte
 # exact : la redirection `.dev` → `.fr` ne le capture pas (`dev_redirect`, hôtes listés).
