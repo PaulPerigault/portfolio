@@ -25,6 +25,8 @@ Les en-têtes de sécurité viennent de `public/_headers` (servi par Cloudflare 
 - _Speed → Rocket Loader_ : script tiers, contraire à la CSP. _Auto Minify_ n'existe plus ; l'injection automatique de _Web Analytics_ (réglage du site, hors zone) reste à vérifier dans le tableau de bord : contraire à la mention « aucune mesure d'audience ».
 - _Security → Bots → Block AI bots_ et _AI Crawl Control / Managed robots.txt_ : Cloudflare bloquerait GPTBot, ClaudeBot, etc. ou réécrirait `robots.txt`, à l'opposé du but (être connu des assistants IA).
 
+**Certificats** : Cloudflare les émet et les renouvelle seul, rien n'est à commander ni à changer. Il réémet en P-384 toute chaîne qui contient une CA P-256 d'ici au 15 janvier 2027 ([annonce](https://blog.cloudflare.com/pq-your-domain/)), avant que Windows (23 février) puis Chrome, Edge et Apple (15 mars) la refusent. `npm run check:cert-chain` (chaque jour, `cert-chain.yml`) lit la chaîne des six hôtes publics : une CA P-256 donne un avertissement jusqu'au 15 janvier 2027, un échec ensuite. En cas d'échec, regarder _SSL/TLS → Edge Certificates_ dans la zone (et le domaine personnalisé dans _Workers & Pages_ pour un hôte Pages), puis ouvrir un ticket chez Cloudflare. P-384 n'est pas post-quantique : c'est une marge, en attendant des CA post-quantiques.
+
 ## 4. Moteurs de recherche
 
 - **Google Search Console** : propriété de type **Domaine** (`paulperigault.fr`) vérifiée par un enregistrement DNS `TXT` (module `zone-fr`, variable `google_site_verification` ; couvre aussi les sous-domaines, sans toucher au code). Soumettre `https://paulperigault.fr/sitemap-index.xml`.
