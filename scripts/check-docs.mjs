@@ -34,7 +34,13 @@ export function checkDocs({ files, scripts, exists }) {
 }
 
 export function run() {
-  const paths = ['README.md', 'CLAUDE.md', 'ROADMAP.md', ...walk('docs', ['.md'])];
+  const paths = [
+    'README.md',
+    'CLAUDE.md',
+    'ROADMAP.md',
+    ...walk('.claude/rules', ['.md']),
+    ...walk('docs', ['.md']),
+  ];
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
   return checkDocs({
     files: paths.map((path) => ({ path, text: readFileSync(path, 'utf8') })),

@@ -11,7 +11,7 @@ paths:
 
 Read `docs/architecture.md`, section « Infrastructure », and the README of the brick (`infra/README.md`).
 
-- The assistant writes, formats, validates and plans through `npm run infra:*`. The owner applies a saved, reviewed plan. CI
+- The assistant writes, formats, validates and plans through the `infra:*` npm scripts. The owner applies a saved, reviewed plan. CI
   never applies.
 - Never run `tofu show`, `state show`, `state pull`, `console` or a bare or JSON `output`: they print secrets.
 - A plan that deletes or replaces a resource is refused unless the address is in the `allowed-destroys.txt` of the brick,
