@@ -156,7 +156,7 @@ jobs:
           name: site
           path: dist
       - name: Lighthouse CI (budgets stricts, .lighthouserc.json)
-        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           uploadArtifacts: true
           artifactName: lighthouse-${{ matrix.name }}
@@ -185,7 +185,7 @@ jobs:
           path: dist
       - name: Lighthouse mobile (.lighthouserc.mobile.json)
         id: lhci
-        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           uploadArtifacts: true
           artifactName: lighthouse-mobile
@@ -276,7 +276,7 @@ jobs:
           PREVIEW_URL: ${{ needs.pages-preview.outputs.url }}
         run: node scripts/lighthouse-preview-config.mjs "$PREVIEW_URL" lighthouserc.preview.json
       - name: Lighthouse sur la preview (budgets stricts)
-        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           uploadArtifacts: true
           artifactName: lighthouse-preview
